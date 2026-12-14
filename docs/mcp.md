@@ -1,0 +1,120 @@
+# CutOptimizer and AI agents (MCP)
+
+From version 2.8, an AI assistant on your computer can work with CutOptimizer for you: load the model you have open in SOLIDWORKS, look at the cutting plan, exclude profiles, change the bar stock and the sheet formats, change the cutting settings and export the reports and the laser DXF. It uses the **Model Context Protocol (MCP)**, which Claude Desktop, Claude Code, Cursor and other AI clients support.
+
+Example requests:
+
+- *"Load the model, leave out all the RHS 40x40x3 pieces and give me the material specification as a PDF in German."*
+- *"Add the standard sheet formats for 2, 3 and 5 mm, use guillotine cuts and tell me how many sheets I need."*
+- *"We have 6 bars of IPE 160, 6 m, in stock. Add them, optimise again and export the laser DXF into the project folder."*
+
+## What the agent can and cannot do
+
+- The agent **never opens or saves a SOLIDWORKS model**. It works on what you see in the CutOptimizer task pane.
+  The only changes to models (v2.9) are custom properties: `set_cut_list_properties` (cut-list *Description*, weight link,
+  folder name) and `apply_property_rules` / `revert_property_changes` (drawing numbers and file properties from rules).
+  They write only when you allowed it (*Settings → General → AI agents → Agents may write properties into the open models*,
+  off by default) and after you agreed to the previewed list. You save the models yourself. The old values of every
+  property write are kept in `%APPDATA%\CutOptimizer\undo\` (`revert_property_changes`, *Undo last write* in the dialog).
+- Changes to the bar stock, sheet stock and cutting settings are **saved in CutOptimizer's settings**, the same as when you change them yourself. Excluding pieces is temporary and lasts until the next load.
+- Exports need an active licence or trial. During the trial, exports carry the TRIAL watermark, the same as exports you make yourself.
+- The agent does not replace an existing file unless it says so (`overwrite`). It is good practice to ask the assistant to confirm before it overwrites anything.
+- Every action of the agent is written to `%APPDATA%\CutOptimizer\agent_log.txt` (*Settings → General → AI agents → Open log*). The status line of the task pane shows what the agent is doing.
+- The connection is local only. It uses a named pipe that only your Windows user can open, with no network port.
+
+## Setting it up
+
+1. **Allow AI agents:** *CutOptimizer → Settings (⚙) → General → AI agents (MCP) → Allow AI agents …*. The switch is off by default. You can turn it off again at any time, and it takes effect immediately.
+2. **Connect your AI client.** The MCP server is `CutOptimizerMcp.exe` in the installation folder (normally `C:\Program Files\CutOptimizer\`).
+
+### Claude Desktop
+
+The easiest way is the setup option **Connect CutOptimizer with Claude Desktop**. It switches agents on and adds CutOptimizer to Claude Desktop for the Windows user who runs the setup. You can do the same later from a command prompt:
+
+```
+"C:\Program Files\CutOptimizer\CutOptimizerMcp.exe" --setup-claude
+```
+
+Then quit Claude Desktop completely (tray icon → Quit) and start it again. *cutoptimizer* appears in the connector list (the tools menu in the chat box).
+
+To do it by hand, open *Claude Desktop → Settings → Developer → Edit Config* and add the entry below. Depending on the version, the file is `%LOCALAPPDATA%\Claude-Data\<id>\claude_desktop_config.json` (current versions), `%APPDATA%\Claude\claude_desktop_config.json` or, for older Microsoft Store versions, `%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude\claude_desktop_config.json`.
+
+```json
+{
+  "mcpServers": {
+    "cutoptimizer": {
+      "command": "C:\\Program Files\\CutOptimizer\\CutOptimizerMcp.exe",
+      "args": []
+    }
+  }
+}
+```
+
+### Claude Code
+
+```
+claude mcp add cutoptimizer -- "C:\Program Files\CutOptimizer\CutOptimizerMcp.exe"
+```
+
+### Cursor
+
+`"C:\Program Files\CutOptimizer\CutOptimizerMcp.exe" --setup-cursor` writes the same entry to `%USERPROFILE%\.cursor\mcp.json`. You can also add it by hand under *Settings → MCP*.
+
+### Other MCP clients
+
+Any client that can start a local (stdio) MCP server works: command `CutOptimizerMcp.exe`, no arguments.
+
+### Removing
+
+`CutOptimizerMcp.exe --remove` removes the *cutoptimizer* entry from the Claude Desktop and Cursor configurations and keeps everything else. Uninstalling CutOptimizer does the same. `--disable` switches agents off.
+
+## Tools
+
+All lengths are in millimetres, even when CutOptimizer shows inches.
+
+| Tool | What it does |
+|---|---|
+| `get_status` | Version, licence, the active SOLIDWORKS document, the loaded model, whether the result is current, shared stock (`stock_storage`) |
+| `load_model` | Loads the active part or assembly (like *Load model*) and computes the cutting plan |
+| `get_pieces` | Profile pieces (id, profile, material, length, angles, quantity) and plates |
+| `set_pieces` | Exclude, include, or set the quantity of pieces (by id, profile, material; `*` = wildcard) |
+| `get_stock` / `set_stock` | Bar stock: add, update, remove, set aside and put back (with a shared stock in a network folder: `storage`, merged with the other computers, read-only while the folder cannot be reached) |
+| `get_sheet_stock` / `set_sheet_stock` | Sheet stock rows |
+| `add_sheet_formats` | Standard metric or US formats, or your own sizes, per thickness and material |
+| `get_settings` / `set_settings` | Kerf, allowance, minimum remnant, cut angles, number of assemblies, sheet gap and margin, cutting method (contour, rectangles, guillotine), offcuts, common-line cuts, detection mode, report language |
+| `optimize` | Computes the cutting plan again |
+| `get_result` | Bars per profile with utilisation and waste, remnants, unassigned pieces, sheets with utilisation; `details` lists every cutting pattern |
+| `export_report` | PDF (material specification and cutting plans) or Excel; folder, file name, language. With *Cutting plan on the phone* switched on (v2.10) the PDF result has `plan_on_phone` (the page address, never the key) or a `warning` when publishing failed and the PDF has no QR code |
+| `export_laser_dxf` | Laser DXF of all plates and sheet-metal parts, optionally with the PDF cutting list |
+| `export_saw` | v2.10: DSTV NC1 files (default: folder `NC1` next to the model; header, AK, IK, BO, marking lines KO and the piece mark SI, `marking` overrides the Export menu switch for this call, `preview: true` also writes `NC1_preview.pdf` drawn back from the files) or the saw list CSV; counts of holes, cut-outs, outer contours, marked files and openings not written |
+| `get_cut_list_items` | Cut-list items with their *Description* and weight property; by default only the incomplete ones; `context: true` adds size, position in the part, openings and touching items so the agent can name them ("rename the weldment parts to something meaningful") (v2.9) |
+| `set_cut_list_properties` | Preview, then (after you agree, with the switch on) write *Description*, optionally rename the cut-list folder, add the missing weight link; never saves (v2.9) |
+| `get_model_tree` | Components of the open assembly in tree order with the drawing number the numbering would give and the current property values (v2.9) |
+| `get_property_rules` / `set_property_rules` | Numbering (number of the top assembly, separator, sub-assembly suffix …) and the rules *property ← expression*, saved in CutOptimizer's settings (v2.9) |
+| `apply_property_rules` | Preview, then (after you agree, with the switch on) write drawing numbers and rule values into the files; never saves (v2.9) |
+| `revert_property_changes` | Puts back the values of the last write (v2.9) |
+| `export_3d_preview` | One HTML file with the model in 3D; `file.html#p=<position>` shows that position in red, the rest grey (QR 3D preview, prototype) |
+| `compare_revision` | What changed since the last export of the model: new / removed positions, quantities, lengths, angles, profiles, materials, plates and purchased parts, with before and after (v2.10) |
+| `import_project_info` | Project data (project number, customer, work order …) from an ERP / PDM / spreadsheet file (CSV, XLSX, XML, JSON): a preview of which column fills which field, then `apply: true` writes the ticked values into the Project tab; `row` picks the project of a multi-row file, `columns` changes the mapping (v2.10) |
+
+Loading a large assembly can take minutes. The tool then answers *running*, and the agent calls `get_status` until the result is there.
+
+## Troubleshooting
+
+`CutOptimizerMcp.exe --status` shows whether agents are allowed, whether CutOptimizer is running in SOLIDWORKS and in which client configurations it is registered.
+
+| Message to the agent | Cause |
+|---|---|
+| *CutOptimizer is not running* | SOLIDWORKS is closed, or the add-in is not loaded (*Tools → Add-Ins*) |
+| *AI agents are turned off* | The switch in *Settings → General* is off |
+| *waiting for an open dialog* | A CutOptimizer window (settings, licence, …) is open in SOLIDWORKS: close it |
+| *needs an active licence or trial* | Start the trial or activate the licence (*CutOptimizer → Licence*) |
+| *Access … denied* | SOLIDWORKS runs as administrator or as another user, but the AI client does not |
+
+If more than one SOLIDWORKS is running, the agent works with the one started last. A specific instance can be chosen with the environment variable `CUTOPTIMIZER_PIPE=CutOptimizer.Agent.<session>.<process id>`.
+
+For scripts and tests you can make a single call from the command line, for example `CutOptimizerMcp.exe --call get_result "{\"details\":true}"`.
+
+`CutOptimizerMcp.exe --upload-preview` is not for agents: the add-in starts it to send an encrypted 3D preview for QR codes when a
+firewall rule blocks SOLIDWORKS itself from the internet. It reads the address and the licence token from its input (never from the
+command line), sends only to https addresses and is the only network use of this program.

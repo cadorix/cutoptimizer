@@ -1,0 +1,644 @@
+[
+  {
+    "name": "get_status",
+    "title": "CutOptimizer status",
+    "description": "State of CutOptimizer inside SOLIDWORKS: add-in version, licence (Trial exports carry a TRIAL watermark), the active SOLIDWORKS document, the loaded model, counts of pieces and plates, whether the cutting result is current, and 'stock_storage': whether the stock is shared in a network folder (company licence), whether that folder can be reached and who changed it last. If a previous call is still running, says so; when such a call has finished, 'last_job' holds its result. Call this first.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true }
+  },
+  {
+    "name": "load_model",
+    "title": "Load the active model",
+    "description": "Loads the part or assembly that is active in SOLIDWORKS into CutOptimizer (weldment cut lists, plates and sheet metal, purchased parts) and computes the cutting plan right away. Same as the 'Load model' button. Never opens, changes or saves the model; the user must have activated the model in SOLIDWORKS. Large assemblies can take minutes: if the answer says 'running', poll get_status. Undoes earlier exclusions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "detection_mode": { "type": "string", "description": "How profiles are recognised, e.g. 'Auto' (default, as in the task pane). get_settings lists the allowed values." }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_pieces",
+    "title": "List pieces and plates",
+    "description": "Profile pieces of the loaded model (id, profile, type, material, length_mm, cut angles, quantity, group, excluded) and the plates / sheet-metal parts. Paged with offset / limit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "profile": { "type": "string", "description": "Only this profile (case-insensitive, * = wildcard, e.g. 'RHS 40*')." },
+        "offset": { "type": "integer", "minimum": 0, "default": 0 },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 200 },
+        "include_plates": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true }
+  },
+  {
+    "name": "set_pieces",
+    "title": "Exclude / include pieces or change quantities",
+    "description": "Excludes profile pieces from the cutting plan (quantity 0), includes them again, or sets their quantity. Changes are temporary (until the next load_model) and never touch the SOLIDWORKS model. Select by ids, profile, material (* = wildcard) or all. Call optimize afterwards.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["exclude", "include", "set_quantity"] },
+        "ids": { "type": "array", "items": { "type": "string" }, "description": "Piece ids from get_pieces." },
+        "profile": { "type": "string" },
+        "material": { "type": "string" },
+        "all": { "type": "boolean", "description": "true = every piece (e.g. include all again)." },
+        "quantity": { "type": "integer", "minimum": 0, "description": "For set_quantity: pieces per assembly." }
+      },
+      "required": ["action"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_stock",
+    "title": "List bar stock",
+    "description": "Bar stock of CutOptimizer (Stock tab): profile, material, length_mm, quantity, source (Purchase = bought as needed, quantity 0 means unlimited; Inventory = bars in stock), purchasable, cost. Rows are numbered for set_stock. With a shared stock in a network folder the stock is read again first and 'storage' says so; changes made with set_stock are merged with those of the other computers. When the folder cannot be reached the stock is read-only.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true }
+  },
+  {
+    "name": "set_stock",
+    "title": "Change bar stock",
+    "description": "Adds, updates or removes bar stock rows (saved in CutOptimizer's settings, like editing the Stock tab). 'exclude' sets rows aside until 'include' (or the next load_model). Select rows by 'row' (from get_stock) or by profile / material / length_mm. Call optimize afterwards.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["add", "update", "remove", "exclude", "include"] },
+        "row": { "type": "integer", "minimum": 1 },
+        "profile": { "type": "string", "description": "Profile name exactly as in get_pieces (for add), or a filter (* = wildcard)." },
+        "profile_type": { "type": "string" },
+        "material": { "type": "string" },
+        "length_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "quantity": { "type": "integer", "minimum": 0 },
+        "source": { "type": "string", "enum": ["Purchase", "Inventory"] },
+        "purchasable": { "type": "boolean" },
+        "cost": { "type": "number", "minimum": 0 },
+        "note": { "type": "string" }
+      },
+      "required": ["action"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_sheet_stock",
+    "title": "List sheet stock",
+    "description": "Sheet formats and sheets in stock for 2D nesting (thickness_mm and material 'any' = used for every plate), plus the standard formats CutOptimizer knows.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true }
+  },
+  {
+    "name": "add_sheet_formats",
+    "title": "Add sheet formats",
+    "description": "Adds sheet formats to the sheet stock, e.g. the standard metric ones (2000x1000, 2500x1250, 3000x1500) or the US ones (96x48, 120x48, 120x60 in). Existing identical rows are skipped. Saved in CutOptimizer's settings. Call optimize afterwards.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "standard": { "type": "string", "enum": ["metric", "inch"] },
+        "formats": { "type": "array", "items": { "type": "string" }, "description": "Sizes in mm, e.g. [\"3000x1500\", \"4000x2000\"]." },
+        "thickness_mm": { "description": "One thickness or a list; omitted = any thickness.", "anyOf": [ { "type": "number" }, { "type": "array", "items": { "type": "number" } } ] },
+        "material": { "type": "string", "description": "Omitted = any material." },
+        "source": { "type": "string", "enum": ["Purchase", "Inventory"], "default": "Purchase" },
+        "quantity": { "type": "integer", "minimum": 0, "description": "Sheets in stock (Inventory only)." },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_sheet_stock",
+    "title": "Change sheet stock",
+    "description": "Adds one sheet row, or updates / removes rows chosen by 'row' (from get_sheet_stock) or by thickness_mm / material / length_mm / width_mm.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["add", "update", "remove"] },
+        "row": { "type": "integer", "minimum": 1 },
+        "thickness_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "material": { "type": "string" },
+        "length_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "width_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "quantity": { "type": "integer", "minimum": 0 },
+        "source": { "type": "string", "enum": ["Purchase", "Inventory"] },
+        "note": { "type": "string" }
+      },
+      "required": ["action"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_settings",
+    "title": "Cutting settings",
+    "description": "Cutting and nesting settings of the task pane (all lengths in mm) and the allowed values of the choice settings.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true }
+  },
+  {
+    "name": "set_settings",
+    "title": "Change cutting settings",
+    "description": "Changes cutting / nesting settings exactly like the boxes on the task pane (saved in CutOptimizer's settings). Give only the settings to change. Call optimize afterwards.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kerf_mm": { "type": "number", "minimum": 0, "description": "Saw blade width for bars." },
+        "allowance_mm": { "type": "number", "minimum": 0, "description": "Extra length added to every piece." },
+        "min_remnant_mm": { "type": "number", "minimum": 0, "description": "Shortest bar rest that counts as a usable remnant." },
+        "include_cut_angles": { "type": "boolean", "description": "Mitre cuts share the angled cut (nest angled ends)." },
+        "fit_to_section": { "type": "boolean", "description": "Place pieces inside a larger solid stock section." },
+        "round_up_lengths": { "type": "boolean" },
+        "assembly_count": { "type": "integer", "minimum": 1, "description": "How many assemblies are built (multiplies all quantities)." },
+        "sheet_gap_mm": { "type": "number", "minimum": 0, "description": "Gap between nested plates." },
+        "sheet_margin_mm": { "type": "number", "minimum": 0, "description": "Edge margin of the sheet." },
+        "sheet_cut_mode": { "type": "string", "enum": ["Contour", "Rectangle", "Guillotine"], "description": "Contour = laser/plasma true shape; Rectangle = bounding boxes; Guillotine = straight through cuts (saw / shear)." },
+        "guillotine_kerf_mm": { "type": "number", "minimum": 0 },
+        "sheet_remnant_min_mm": { "type": "number", "minimum": 0, "description": "Shorter side of a sheet offcut worth keeping; 0 = offcuts not listed." },
+        "common_line_cut": { "type": "boolean", "description": "Laser: rectangular parts share one cut." },
+        "detection_mode": { "type": "string" },
+        "report_language": { "type": "string", "description": "Language code of the reports, e.g. en, de, fr, it, es, hr." }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "optimize",
+    "title": "Compute the cutting plan",
+    "description": "Computes the cutting plan (bars and sheet nesting) with the current pieces, stock and settings and returns the summary (same as get_result).",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+  },
+  {
+    "name": "get_result",
+    "title": "Cutting plan summary",
+    "description": "Summary of the current cutting plan: bars used per profile and length with utilisation and waste, usable remnants, unassigned pieces, sheets used per thickness with utilisation, unplaced plates. details: true adds every cutting pattern.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "details": { "type": "boolean", "default": false } },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true }
+  },
+  {
+    "name": "export_report",
+    "title": "Export PDF / Excel report",
+    "description": "Writes the report of the current cutting plan: PDF (material specification and cutting plans, as set in CutOptimizer Settings > Reports) or Excel. Default folder = the model's folder, default name = the one the export dialog offers. An existing file is only replaced with overwrite: true. Needs a licence or trial (trial = TRIAL watermark).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "format": { "type": "string", "enum": ["pdf", "excel"], "default": "pdf" },
+        "path": { "type": "string", "description": "Full output path. Alternative: folder + file_name." },
+        "folder": { "type": "string", "description": "Absolute folder." },
+        "file_name": { "type": "string" },
+        "language": { "type": "string", "description": "Report language for this export only (en, de, fr, it, es, hr, …)." },
+        "overwrite": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "export_laser_dxf",
+    "title": "Export laser DXF",
+    "description": "Writes all plates and sheet-metal parts of the loaded model into one laser DXF (mm 1:1, closed contours; cut, bend lines, engraving and labels on separate layers), optionally with a PDF cutting list next to it. Default folder = the model's folder. An existing file is only replaced with overwrite: true. Needs a licence or trial.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "folder": { "type": "string" },
+        "file_name": { "type": "string" },
+        "pdf_cutting_list": { "type": "boolean", "description": "Also write the PDF cutting list (default: as in the settings)." },
+        "pdf_only": { "type": "boolean", "default": false, "description": "Only the PDF cutting list, no DXF." },
+        "overwrite": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "export_saw",
+    "title": "Export saw list or DSTV NC1",
+    "description": "Writes the bars of the last result for the saw or drill line: format 'nc1' (default) = one DSTV NC1 file per distinct piece in a folder (default: an NC1 folder next to the model), with the profile, length, section, cut angles and quantity, plus the holes and slots (BO), cut-outs (IK) and outer contour of notched pieces (AK) read from the open model the marking lines of parts welded on (KO) and the piece mark (SI, see marking), optionally drawn back as a PDF (preview); format 'csv' = saw list, one row per cut. Existing files are only replaced with overwrite: true. Needs an optimization result (optimize).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "format": { "type": "string", "enum": ["nc1", "csv"], "default": "nc1" },
+        "folder": { "type": "string", "description": "Absolute folder. For nc1 the files go straight into it." },
+        "path": { "type": "string", "description": "csv only: full path of the file." },
+        "file_name": { "type": "string", "description": "csv only." },
+        "marking": { "type": "boolean", "description": "nc1 only: write the marking for the marking unit: piece mark (SI) and the footprints of the parts welded on (KO). Default: the switch in the Export menu. Not saved." },
+        "preview": { "type": "boolean", "default": false, "description": "nc1 only: also draw the written files back as a PDF (NC1_preview.pdf in the folder, one page per piece: views to scale with contours, holes, slots, marking lines and the piece mark) to check them." },
+        "overwrite": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_cut_list_items",
+    "title": "Cut-list items and their Description / weight",
+    "description": "Cut-list items (folders with bodies) of the parts in the loaded model, with their Description and whether the weight property (default WEIGHT, a link to SW-Mass) exists. By default only the incomplete ones (missing Description or weight); all: true lists every item. 'proposed_description' is the folder name the user gave, empty when the folder still has a default name (Sheet, Cut-List-Item3): then you have to suggest a meaningful name. For 'rename the weldment parts to something meaningful' call it with all: true and context: true: every item then also has its size, position in the part, the openings in its largest face and the items it touches, so you can name a plate after what it does (e.g. 'Poklopac cijevi roga' = the cover on the end of the 'Cijev roga' tube). Answer in the language of the existing names. Read only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "all": { "type": "boolean", "default": false, "description": "Also the complete items (e.g. to rename them)." },
+        "context": { "type": "boolean", "default": false, "description": "Add the geometry of each item (box size, position in the part, openings, touching items). Slower on large parts." }
+      },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true }
+  },
+  {
+    "name": "set_cut_list_properties",
+    "title": "Write Description / weight into cut-list items",
+    "description": "Writes Description, optionally renames the cut-list folder (folder_name) and adds the missing weight link (\"SW-Mass@@@<folder>@<part>\") into cut-list items of the open parts. Two steps: first call without apply to get the list of changes and a token, show it to the user and ask; only after the user agrees call again with the same items, apply: true and the token. Writing needs the user's switch 'Agents may write cut-list properties' (Settings > General > AI agents). The parts are changed in SOLIDWORKS but never saved: tell the user to save them. fill_missing: true takes every incomplete item with its proposed Description.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "part": { "type": "string", "description": "Part file name from get_cut_list_items (needed when the folder name exists in several parts)." },
+              "folder": { "type": "string", "description": "Cut-list folder name exactly as get_cut_list_items gives it." },
+              "description": { "type": "string", "description": "New Description (replaces the current one)." },
+              "add_weight": { "type": "boolean", "description": "Add the weight link when it is missing (default: yes when missing)." },
+              "folder_name": { "type": "string", "description": "Also rename the cut-list folder in the FeatureManager tree (only when the user wants it; no @ / \\ \" : * ? |). SOLIDWORKS keeps the weight link pointing at the renamed folder." }
+            },
+            "required": ["folder"],
+            "additionalProperties": false
+          }
+        },
+        "fill_missing": { "type": "boolean", "default": false },
+        "apply": { "type": "boolean", "default": false },
+        "token": { "type": "string", "description": "Token of the preview, required with apply: true." }
+      },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true }
+  },
+  {
+    "name": "get_model_tree",
+    "title": "Assembly tree with proposed drawing numbers",
+    "description": "Components of the model open in SOLIDWORKS (the loaded one, else the active document) in FeatureManager order: level, file, configuration, part/assembly, quantity, the drawing number the numbering would give (prefix = number of the top assembly), whether it is included (Toolbox, Exclude from BOM and lightweight components are not) and the current values of the rules' properties. Arguments change only this call. Read only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "prefix": {
+          "type": "string",
+          "description": "Number of the top assembly, e.g. 263D045 (parts 263D045-1, sub-assemblies 263D045-2-0 with parts 263D045-2-1). Empty = no numbering."
+        },
+        "start_index": {
+          "type": "integer",
+          "description": "First position (default 1)."
+        },
+        "separator": {
+          "type": "string",
+          "description": "Between the positions (default -)."
+        },
+        "assembly_suffix": {
+          "type": "string",
+          "description": "Added to sub-assembly numbers (default 0: 263D045-2-0; empty: 263D045-2)."
+        },
+        "pad_digits": {
+          "type": "integer",
+          "description": "0 = 1, 2, 3 …; 2 = 01, 02 …"
+        },
+        "repeats_take_position": {
+          "type": "boolean",
+          "description": "A file used again keeps its first number but still takes a position (default true)."
+        },
+        "skip_toolbox": {
+          "type": "boolean"
+        },
+        "skip_excluded_from_bom": {
+          "type": "boolean"
+        },
+        "include_root": {
+          "type": "boolean",
+          "description": "The top assembly gets the prefix and the rules too (default true)."
+        },
+        "only": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only these files (names with or without extension, * = anything)."
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Leave out these files (and they take no position)."
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Further file properties to show (the rules' properties are always shown)."
+        },
+        "max_nodes": {
+          "type": "integer",
+          "default": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_property_rules",
+    "title": "Saved numbering and property rules",
+    "description": "The saved numbering options and the rules 'file property <- expression' (default: Drawing number <- {Number}), with the list of expression tokens. Read only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "set_property_rules",
+    "title": "Save numbering and property rules",
+    "description": "Saves numbering options and/or the whole list of rules in CutOptimizer's settings (does not touch any model). Example rules: Drawing number <- {Number}; Project <- {Root:Project}; Naziv <- {Description}; Masa <- \"SW-Mass@{FileExt}\" (only_if_empty). Tell the user what you saved.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "numbering": {
+          "type": "object",
+          "properties": {
+            "prefix": {
+              "type": "string",
+              "description": "Number of the top assembly, e.g. 263D045 (parts 263D045-1, sub-assemblies 263D045-2-0 with parts 263D045-2-1). Empty = no numbering."
+            },
+            "start_index": {
+              "type": "integer",
+              "description": "First position (default 1)."
+            },
+            "separator": {
+              "type": "string",
+              "description": "Between the positions (default -)."
+            },
+            "assembly_suffix": {
+              "type": "string",
+              "description": "Added to sub-assembly numbers (default 0: 263D045-2-0; empty: 263D045-2)."
+            },
+            "pad_digits": {
+              "type": "integer",
+              "description": "0 = 1, 2, 3 …; 2 = 01, 02 …"
+            },
+            "repeats_take_position": {
+              "type": "boolean",
+              "description": "A file used again keeps its first number but still takes a position (default true)."
+            },
+            "skip_toolbox": {
+              "type": "boolean"
+            },
+            "skip_excluded_from_bom": {
+              "type": "boolean"
+            },
+            "include_root": {
+              "type": "boolean",
+              "description": "The top assembly gets the prefix and the rules too (default true)."
+            }
+          },
+          "additionalProperties": false
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "property": {
+                "type": "string",
+                "description": "File custom property to write, e.g. Drawing number."
+              },
+              "expression": {
+                "type": "string",
+                "description": "Text with {Number} {Position} {Prefix} {File} {FileExt} {Config} {Count} {ParentNumber} {Root:Prop} {Parent:Prop} {Prop}; \"SW-Mass@{FileExt}\" = link."
+              },
+              "applies_to": {
+                "type": "string",
+                "enum": [
+                  "All",
+                  "Parts",
+                  "Assemblies"
+                ]
+              },
+              "only_if_empty": {
+                "type": "boolean",
+                "description": "Keep a value that is already there."
+              }
+            },
+            "required": [
+              "property",
+              "expression"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true
+    }
+  },
+  {
+    "name": "apply_property_rules",
+    "title": "Write drawing numbers and properties into the models",
+    "description": "Numbers the assembly tree and evaluates the rules for every included file (each file once). Two steps: without apply it returns every change (file, number, property, before -> after), what was skipped and a token; show that to the user as a table and ask. Only after the user agrees call again with the same arguments, apply: true and the token. Writing needs the user's switch 'Agents may write properties into the open models' (Settings > General > AI agents). Values that come out empty are never written. The models are changed in SOLIDWORKS but never saved: tell the user to save them (File > Save All). The old values are kept for revert_property_changes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "prefix": {
+          "type": "string",
+          "description": "Number of the top assembly, e.g. 263D045 (parts 263D045-1, sub-assemblies 263D045-2-0 with parts 263D045-2-1). Empty = no numbering."
+        },
+        "start_index": {
+          "type": "integer",
+          "description": "First position (default 1)."
+        },
+        "separator": {
+          "type": "string",
+          "description": "Between the positions (default -)."
+        },
+        "assembly_suffix": {
+          "type": "string",
+          "description": "Added to sub-assembly numbers (default 0: 263D045-2-0; empty: 263D045-2)."
+        },
+        "pad_digits": {
+          "type": "integer",
+          "description": "0 = 1, 2, 3 …; 2 = 01, 02 …"
+        },
+        "repeats_take_position": {
+          "type": "boolean",
+          "description": "A file used again keeps its first number but still takes a position (default true)."
+        },
+        "skip_toolbox": {
+          "type": "boolean"
+        },
+        "skip_excluded_from_bom": {
+          "type": "boolean"
+        },
+        "include_root": {
+          "type": "boolean",
+          "description": "The top assembly gets the prefix and the rules too (default true)."
+        },
+        "only": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only these files (names with or without extension, * = anything)."
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Leave out these files (and they take no position)."
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "property": {
+                "type": "string",
+                "description": "File custom property to write, e.g. Drawing number."
+              },
+              "expression": {
+                "type": "string",
+                "description": "Text with {Number} {Position} {Prefix} {File} {FileExt} {Config} {Count} {ParentNumber} {Root:Prop} {Parent:Prop} {Prop}; \"SW-Mass@{FileExt}\" = link."
+              },
+              "applies_to": {
+                "type": "string",
+                "enum": [
+                  "All",
+                  "Parts",
+                  "Assemblies"
+                ]
+              },
+              "only_if_empty": {
+                "type": "boolean",
+                "description": "Keep a value that is already there."
+              }
+            },
+            "required": [
+              "property",
+              "expression"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Rules for this call only (default: the saved rules)."
+        },
+        "apply": {
+          "type": "boolean",
+          "default": false
+        },
+        "token": {
+          "type": "string",
+          "description": "Token of the preview, required with apply: true."
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true
+    }
+  },
+  {
+    "name": "revert_property_changes",
+    "title": "Undo the last property write",
+    "description": "Puts back the values the last apply_property_rules (or the dialog in the task pane) replaced; a property that did not exist is deleted again; a property changed since is left alone. Two steps like apply_property_rules (preview, then apply: true with the token). Never saves.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "apply": {
+          "type": "boolean",
+          "default": false
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false
+    }
+  },
+  {
+    "name": "export_3d_preview",
+    "title": "Export 3D preview (HTML)",
+    "description": "Writes one HTML file with the model open in SOLIDWORKS (the loaded one, else the active document) in 3D: every position (a cut-list item of a weldment / sheet-metal part, or a whole part) can be shown in red with the rest grey; opens in any browser, also on a phone, no internet needed. Purchased parts (Toolbox and parts marked purchased) are left out. Returns the positions with their index p: the address file.html#p=<p> shows that position. Default folder = the model's folder; an existing file is only replaced with overwrite: true. Does not change the model. Needs a licence or trial.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Full output path (.html). Alternative: folder + file_name."
+        },
+        "folder": {
+          "type": "string",
+          "description": "Absolute folder."
+        },
+        "file_name": {
+          "type": "string"
+        },
+        "overwrite": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true
+    }
+  },
+  {
+    "name": "compare_revision",
+    "title": "Changes since the last export",
+    "description": "Compares the loaded model with its last export (every export of a report, laser DXF, labels, saw list or production package saves what was sent to the workshop). Lists new and removed positions, changed quantities, lengths, cut angles, profiles and materials, new / removed / changed plates (thickness, size, quantity) and purchased parts, each with before and after. has_reference false = the model has not been exported yet. The same changes are printed as a page in the PDF and a sheet in Excel (printed_on_reports). Read-only. Needs a loaded model.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true
+    }
+  },
+  {
+    "name": "import_project_info",
+    "title": "Import project data from a file",
+    "description": "Fills the project fields on the Project tab (project number, name, customer, work order, ... - the fields the user defined in Settings > Project data) from a CSV, XLSX, XML or JSON file, e.g. an ERP or PDM export. Without apply it is a preview and changes nothing: every column of the file with its value, the field it fills (field key, matched_by: key, label, alias or name), what the field holds now and whether it would be imported (only values that differ). Show the preview to the user; call again with apply: true to write the ticked values (kept for the loaded model as imported values). A file with one project per row: the row whose match field (normally the project number) equals the Project tab is taken; when none matches, the answer lists the records and you ask the user, then call with row. columns {\"column name\": \"field key\" or \"\"} points a column at another field or leaves it out. The author is never imported. Never changes SOLIDWORKS models or the field definitions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string", "description": "Full path of the .csv, .txt, .xlsx, .xml or .json file." },
+        "row": { "type": "integer", "minimum": 1, "description": "Row (project) to import from a file with several rows, 1-based. Default: the row that matches the Project tab." },
+        "columns": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Mapping changes: column name -> field key from fields, or \"\" to leave the column out." },
+        "apply": { "type": "boolean", "default": false, "description": "Write the ticked values into the Project tab (only after the user agreed to the preview)." }
+      },
+      "required": ["path"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true }
+  }
+]

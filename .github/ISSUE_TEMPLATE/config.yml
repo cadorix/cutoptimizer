@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Licence and payment questions
+    url: mailto:licence@cadorix.com
+    about: Keys, invoices and subscriptions are handled by e-mail, not in public issues.

@@ -1,0 +1,100 @@
+<p align="center"><img src="images/icon.png" width="96" alt="CutOptimizer icon"></p>
+
+# CutOptimizer by Cadorix
+
+Cutting plans straight from the SOLIDWORKS model: 1D bar cutting for weldment profiles, 2D sheet nesting, laser DXF, material specification, and an MCP server so AI agents can run all of it.
+
+> **What is in this repository.** CutOptimizer is a commercial SOLIDWORKS add-in with a 7 day trial. Its source code is not here. This repository holds the open parts around it: the MCP server source (MIT), the translation files, the documentation, the changelog and the issue tracker.
+
+| Cutting plan in the SOLIDWORKS task pane | Sheet nested by true contour |
+|---|---|
+| ![Task pane with the bar cutting plan and mitre cuts](images/task-pane-cutting-plan.png) | ![Sheet 2000 x 1000 mm nested by true contour, 76 % utilisation](images/sheet-nesting.jpg) |
+
+| Material specification (PDF) | Laser DXF grouped by thickness |
+|---|---|
+| ![PDF material specification with profiles, sheets and purchased parts](images/material-specification.jpg) | ![Laser DXF with parts grouped by sheet thickness and QR codes for engraving](images/laser-dxf.jpg) |
+
+## What the add-in does
+
+- **Profiles (1D):** reads weldment cut lists or plain solid bodies (STEP imports too), groups identical pieces, and cuts them from purchased bars and remnants in stock. Mitre angles, kerf, allowance, minimum usable remnant, bent (rolled) profiles.
+- **Sheets (2D):** nests plates and sheet metal parts by true contour, as rectangles, or with guillotine cuts for panel saws and shears. Several sheet formats, remnants of any shape, defects on a sheet.
+- **Laser DXF:** real contours in mm 1:1, bend lines and engraving on their own layers, one DXF grouped by thickness, optional PDF cutting list.
+- **Saw files:** saw list as CSV and DSTV NC1 files with holes, cut-outs and marking.
+- **Reports:** material specification and cutting plans as PDF and Excel, in 15 languages, with your company header and project data.
+- **Purchased parts:** Toolbox detection, bolts, nuts and washers with grade and coating, bearings.
+- **Stock:** bars and sheets with remnants, import from CSV or Excel, shared stock in a network folder.
+- **AI agents:** 26 MCP tools for Claude Desktop, Claude Code, Cursor and any other MCP client.
+
+The full description is in the [user manual](docs/manual.md). What changed in each version is in the [changelog](CHANGELOG.md).
+
+## Requirements and install
+
+- 64-bit Windows 10 or 11, SOLIDWORKS 2026, .NET Framework 4.8.
+- Download the setup from [cadorix.com](https://cadorix.com). The first click on **Load model** starts a 7 day trial with full function. Trial exports carry a TRIAL watermark.
+- After the trial the add-in still loads models and shows every result. Exports need a subscription.
+
+## MCP server for AI agents
+
+`CutOptimizerMcp.exe` is a local stdio MCP server. It forwards every tool call over a named pipe to the add-in running inside SOLIDWORKS. It has no logic of its own and opens no network port. It is installed with the add-in, so you do not need to build it.
+
+```
+claude mcp add cutoptimizer -- "C:\Program Files\CutOptimizer\CutOptimizerMcp.exe"
+```
+
+Claude Desktop, Cursor and other clients:
+
+```json
+{
+  "mcpServers": {
+    "cutoptimizer": {
+      "command": "C:\\Program Files\\CutOptimizer\\CutOptimizerMcp.exe",
+      "args": []
+    }
+  }
+}
+```
+
+Example requests:
+
+- "Load the model, leave out all the RHS 40x40x3 pieces and give me the material specification as a PDF in German."
+- "Add the standard sheet formats for 2, 3 and 5 mm, use guillotine cuts and tell me how many sheets I need."
+- "We have 6 bars of IPE 160, 6 m, in stock. Add them, optimise again and export the laser DXF."
+
+| Tools | Purpose |
+|---|---|
+| `get_status`, `load_model` | State of the add-in, load the active part or assembly |
+| `get_pieces`, `set_pieces` | Profile pieces and plates, exclude or change quantities |
+| `get_stock`, `set_stock`, `get_sheet_stock`, `set_sheet_stock`, `add_sheet_formats` | Bar and sheet stock |
+| `get_settings`, `set_settings`, `optimize`, `get_result` | Cutting settings and the cutting plan |
+| `export_report`, `export_laser_dxf`, `export_saw`, `export_3d_preview` | PDF, Excel, laser DXF, NC1, CSV, 3D preview |
+| `get_cut_list_items`, `set_cut_list_properties` | Cut-list descriptions and weight links |
+| `get_model_tree`, `get_property_rules`, `set_property_rules`, `apply_property_rules`, `revert_property_changes` | Drawing numbers and file properties from rules |
+| `compare_revision`, `import_project_info` | Changes since the last export, project data from ERP files |
+
+The agent never opens or saves a SOLIDWORKS model. Agents are off until you allow them in the settings, and every call is logged. Set-up for each client, all tools and troubleshooting: [docs/mcp.md](docs/mcp.md). Tool schemas: [mcp/tools.json](mcp/tools.json).
+
+The server needs the add-in running in SOLIDWORKS with an active trial or subscription.
+
+### Building the server from source
+
+The source is in [mcp/](mcp/). It needs only the C# compiler that ships with Windows (.NET Framework 4):
+
+```
+mcp\build.cmd
+```
+
+## Translations
+
+Six languages are built in (English, German, French, Italian, Spanish, Croatian). Nine more come from the plain text files in [lang/](lang/): Polish, Czech, Portuguese, Turkish, Russian, Chinese Simplified, Chinese Traditional, Japanese and Korean.
+
+Corrections and new languages are welcome as pull requests. You can test a file without a build by putting it in `%APPDATA%\CutOptimizer\lang\`. See [docs/translations.md](docs/translations.md).
+
+## Bugs and ideas
+
+Open an [issue](../../issues). For a bug, add the CutOptimizer version, the SOLIDWORKS version and, if you can, a small model that shows it. Please do not attach customer models or licence keys. For licence and payment questions write to licence@cadorix.com.
+
+## Licence
+
+The contents of this repository (MCP server source, translation files, documentation) are under the [MIT licence](LICENSE). The CutOptimizer add-in itself is proprietary software under its own end user licence agreement, shown by the setup program.
+
+SOLIDWORKS is a registered trademark of Dassault Systèmes SolidWorks Corporation. CutOptimizer is an independent product and is not affiliated with or endorsed by Dassault Systèmes.

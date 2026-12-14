@@ -75,6 +75,10 @@ The agent never opens or saves a SOLIDWORKS model. Agents are off until you allo
 
 The server needs the add-in running in SOLIDWORKS with an active trial or subscription.
 
+The server is listed on Glama, where you can browse its tools:
+
+[![cadorix/cutoptimizer MCP server](https://glama.ai/mcp/servers/cadorix/cutoptimizer/badges/score.svg)](https://glama.ai/mcp/servers/cadorix/cutoptimizer)
+
 ### Building the server from source
 
 The source is in [mcp/](mcp/). It needs only the C# compiler that ships with Windows (.NET Framework 4):
@@ -82,6 +86,8 @@ The source is in [mcp/](mcp/). It needs only the C# compiler that ships with Win
 ```
 mcp\build.cmd
 ```
+
+The [Dockerfile](Dockerfile) builds the same source with Mono on Linux. That is enough to start the server and list its tools (registries and CI use it). The tools themselves need Windows with SOLIDWORKS.
 
 ## Translations
 

@@ -378,6 +378,7 @@ namespace CutOptimizerAddin
             List<string> names = new List<string>();
             string forced = System.Environment.GetEnvironmentVariable("CUTOPTIMIZER_PIPE");
             if (!String.IsNullOrEmpty(forced)) { names.Add(forced); return names; }
+            if (System.Environment.OSVersion.Platform != PlatformID.Win32NT) return names;   // Linux / macOS (registry checks in a container): no SOLIDWORKS
             string prefix = PipePrefix + Process.GetCurrentProcess().SessionId.ToString(CultureInfo.InvariantCulture) + ".";
             WIN32_FIND_DATA data;
             IntPtr handle = FindFirstFile(@"\\.\pipe\*", out data);

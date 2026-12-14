@@ -1145,8 +1145,8 @@ UxPRPreview = 预览
 UxPRRevertedFormat = 已恢复 {0} 个属性。模型未保存。
 UxPRSkippedFormat = 已跳过：{0}
 UxPRStart = 起始序号
-UxPRTipMenu = 沿装配体树分配图号（263D045、263D045-1、263D045-2-0 …）并按规则设置文件属性。先显示所有更改；模型不会被保存。
-UxPRTipPrefix = 例如 263D045。零件获得 263D045-1、263D045-2 …，子装配体获得 263D045-3-0，其零件为 263D045-3-1 … 重复使用的文件保留其第一个编号。为空 = 不编号（{Number} 保持为空）。
+UxPRTipMenu = 沿装配体树分配图号（CX045、CX045-1、CX045-2-0 …）并按规则设置文件属性。先显示所有更改；模型不会被保存。
+UxPRTipPrefix = 例如 CX045。零件获得 CX045-1、CX045-2 …，子装配体获得 CX045-3-0，其零件为 CX045-3-1 … 重复使用的文件保留其第一个编号。为空 = 不编号（{Number} 保持为空）。
 UxPRTitle = 编号和文件属性
 UxPRUndo = 撤消上次写入
 UxPRUndoAskFormat = 恢复上次写入之前的旧值（{0} 个属性）？

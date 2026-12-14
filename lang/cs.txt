@@ -1145,8 +1145,8 @@ UxPRPreview = Náhled
 UxPRRevertedFormat = Obnovené vlastnosti: {0}. Modely nejsou uloženy.
 UxPRSkippedFormat = Přeskočeno: {0}
 UxPRStart = První pozice
-UxPRTipMenu = Čísla výkresů podle stromu sestavy (263D045, 263D045-1, 263D045-2-0 …) a vlastnosti souborů podle pravidel. Nejprve zobrazí každou změnu; modely se neukládají.
-UxPRTipPrefix = Např. 263D045. Díly dostanou 263D045-1, 263D045-2 …, podsestavy 263D045-3-0 a jejich díly 263D045-3-1 … Znovu použitý soubor si ponechá své první číslo. Prázdné = bez číslování ({Number} zůstane prázdné).
+UxPRTipMenu = Čísla výkresů podle stromu sestavy (CX045, CX045-1, CX045-2-0 …) a vlastnosti souborů podle pravidel. Nejprve zobrazí každou změnu; modely se neukládají.
+UxPRTipPrefix = Např. CX045. Díly dostanou CX045-1, CX045-2 …, podsestavy CX045-3-0 a jejich díly CX045-3-1 … Znovu použitý soubor si ponechá své první číslo. Prázdné = bez číslování ({Number} zůstane prázdné).
 UxPRTitle = Číslování a vlastnosti souborů
 UxPRUndo = Vrátit poslední zápis
 UxPRUndoAskFormat = Vrátit staré hodnoty posledního zápisu (vlastnosti: {0})?

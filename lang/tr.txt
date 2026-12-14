@@ -1145,8 +1145,8 @@ UxPRPreview = Önizleme
 UxPRRevertedFormat = {0} özellik geri yüklendi. Modeller kaydedilmedi.
 UxPRSkippedFormat = Atlandı: {0}
 UxPRStart = İlk pozisyon
-UxPRTipMenu = Montaj ağacı boyunca çizim numaraları (263D045, 263D045-1, 263D045-2-0 …) ve kurallardan dosya özellikleri. Önce her değişikliği gösterir; modeller kaydedilmez.
-UxPRTipPrefix = Ör. 263D045. Parçalar 263D045-1, 263D045-2 … alır, alt montajlar 263D045-3-0 ve onların parçaları 263D045-3-1 … Tekrar kullanılan bir dosya ilk numarasını korur. Boş = numaralandırma yok ({Number} boş kalır).
+UxPRTipMenu = Montaj ağacı boyunca çizim numaraları (CX045, CX045-1, CX045-2-0 …) ve kurallardan dosya özellikleri. Önce her değişikliği gösterir; modeller kaydedilmez.
+UxPRTipPrefix = Ör. CX045. Parçalar CX045-1, CX045-2 … alır, alt montajlar CX045-3-0 ve onların parçaları CX045-3-1 … Tekrar kullanılan bir dosya ilk numarasını korur. Boş = numaralandırma yok ({Number} boş kalır).
 UxPRTitle = Numaralandırma ve dosya özellikleri
 UxPRUndo = Son yazmayı geri al
 UxPRUndoAskFormat = Son yazmanın eski değerleri geri yüklensin mi ({0} özellik)?

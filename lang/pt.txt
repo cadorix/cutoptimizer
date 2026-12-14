@@ -1145,8 +1145,8 @@ UxPRPreview = Visualizar
 UxPRRevertedFormat = {0} propriedade(s) restaurada(s). Os modelos não são salvos.
 UxPRSkippedFormat = Ignorados: {0}
 UxPRStart = Primeira posição
-UxPRTipMenu = Números de desenho ao longo da árvore da montagem (263D045, 263D045-1, 263D045-2-0 …) e propriedades de arquivo a partir de regras. Mostra cada alteração primeiro; os modelos não são salvos.
-UxPRTipPrefix = Ex.: 263D045. As peças recebem 263D045-1, 263D045-2 …, as submontagens 263D045-3-0 com as suas peças 263D045-3-1 … Um arquivo usado novamente mantém o seu primeiro número. Vazio = sem numeração ({Number} fica vazio).
+UxPRTipMenu = Números de desenho ao longo da árvore da montagem (CX045, CX045-1, CX045-2-0 …) e propriedades de arquivo a partir de regras. Mostra cada alteração primeiro; os modelos não são salvos.
+UxPRTipPrefix = Ex.: CX045. As peças recebem CX045-1, CX045-2 …, as submontagens CX045-3-0 com as suas peças CX045-3-1 … Um arquivo usado novamente mantém o seu primeiro número. Vazio = sem numeração ({Number} fica vazio).
 UxPRTitle = Numeração e propriedades de arquivo
 UxPRUndo = Desfazer a última gravação
 UxPRUndoAskFormat = Restaurar os valores antigos da última gravação ({0} propriedades)?

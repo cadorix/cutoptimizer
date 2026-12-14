@@ -1145,8 +1145,8 @@ UxPRPreview = Podgląd
 UxPRRevertedFormat = Przywrócono właściwości: {0}. Modele nie są zapisane.
 UxPRSkippedFormat = Pominięto: {0}
 UxPRStart = Pierwsza pozycja
-UxPRTipMenu = Numery rysunków według drzewa złożenia (263D045, 263D045-1, 263D045-2-0 …) i właściwości plików według reguł. Najpierw pokazuje każdą zmianę; modele nie są zapisywane.
-UxPRTipPrefix = Np. 263D045. Części otrzymują 263D045-1, 263D045-2 …, podzłożenia 263D045-3-0 z częściami 263D045-3-1 … Plik użyty ponownie zachowuje swój pierwszy numer. Puste = bez numeracji ({Number} pozostaje puste).
+UxPRTipMenu = Numery rysunków według drzewa złożenia (CX045, CX045-1, CX045-2-0 …) i właściwości plików według reguł. Najpierw pokazuje każdą zmianę; modele nie są zapisywane.
+UxPRTipPrefix = Np. CX045. Części otrzymują CX045-1, CX045-2 …, podzłożenia CX045-3-0 z częściami CX045-3-1 … Plik użyty ponownie zachowuje swój pierwszy numer. Puste = bez numeracji ({Number} pozostaje puste).
 UxPRTitle = Numeracja i właściwości plików
 UxPRUndo = Cofnij ostatni zapis
 UxPRUndoAskFormat = Przywrócić poprzednie wartości ostatniego zapisu (właściwości: {0})?

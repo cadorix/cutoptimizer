@@ -283,7 +283,7 @@
       "properties": {
         "prefix": {
           "type": "string",
-          "description": "Number of the top assembly, e.g. 263D045 (parts 263D045-1, sub-assemblies 263D045-2-0 with parts 263D045-2-1). Empty = no numbering."
+          "description": "Number of the top assembly, e.g. CX045 (parts CX045-1, sub-assemblies CX045-2-0 with parts CX045-2-1). Empty = no numbering."
         },
         "start_index": {
           "type": "integer",
@@ -295,7 +295,7 @@
         },
         "assembly_suffix": {
           "type": "string",
-          "description": "Added to sub-assembly numbers (default 0: 263D045-2-0; empty: 263D045-2)."
+          "description": "Added to sub-assembly numbers (default 0: CX045-2-0; empty: CX045-2)."
         },
         "pad_digits": {
           "type": "integer",
@@ -372,7 +372,7 @@
           "properties": {
             "prefix": {
               "type": "string",
-              "description": "Number of the top assembly, e.g. 263D045 (parts 263D045-1, sub-assemblies 263D045-2-0 with parts 263D045-2-1). Empty = no numbering."
+              "description": "Number of the top assembly, e.g. CX045 (parts CX045-1, sub-assemblies CX045-2-0 with parts CX045-2-1). Empty = no numbering."
             },
             "start_index": {
               "type": "integer",
@@ -384,7 +384,7 @@
             },
             "assembly_suffix": {
               "type": "string",
-              "description": "Added to sub-assembly numbers (default 0: 263D045-2-0; empty: 263D045-2)."
+              "description": "Added to sub-assembly numbers (default 0: CX045-2-0; empty: CX045-2)."
             },
             "pad_digits": {
               "type": "integer",
@@ -458,7 +458,7 @@
       "properties": {
         "prefix": {
           "type": "string",
-          "description": "Number of the top assembly, e.g. 263D045 (parts 263D045-1, sub-assemblies 263D045-2-0 with parts 263D045-2-1). Empty = no numbering."
+          "description": "Number of the top assembly, e.g. CX045 (parts CX045-1, sub-assemblies CX045-2-0 with parts CX045-2-1). Empty = no numbering."
         },
         "start_index": {
           "type": "integer",
@@ -470,7 +470,7 @@
         },
         "assembly_suffix": {
           "type": "string",
-          "description": "Added to sub-assembly numbers (default 0: 263D045-2-0; empty: 263D045-2)."
+          "description": "Added to sub-assembly numbers (default 0: CX045-2-0; empty: CX045-2)."
         },
         "pad_digits": {
           "type": "integer",

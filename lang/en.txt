@@ -1148,8 +1148,8 @@ UxPRPreview = Preview
 UxPRRevertedFormat = {0} propertie(s) restored. The models are not saved.
 UxPRSkippedFormat = Skipped: {0}
 UxPRStart = First position
-UxPRTipMenu = Drawing numbers along the assembly tree (263D045, 263D045-1, 263D045-2-0 …) and file properties from rules. Shows every change first; the models are not saved.
-UxPRTipPrefix = E.g. 263D045. Parts get 263D045-1, 263D045-2 …, sub-assemblies 263D045-3-0 with their parts 263D045-3-1 … A file used again keeps its first number. Empty = no numbering ({Number} stays empty).
+UxPRTipMenu = Drawing numbers along the assembly tree (CX045, CX045-1, CX045-2-0 …) and file properties from rules. Shows every change first; the models are not saved.
+UxPRTipPrefix = E.g. CX045. Parts get CX045-1, CX045-2 …, sub-assemblies CX045-3-0 with their parts CX045-3-1 … A file used again keeps its first number. Empty = no numbering ({Number} stays empty).
 UxPRTitle = Numbering and file properties
 UxPRUndo = Undo last write
 UxPRUndoAskFormat = Put back the old values of the last write ({0} properties)?

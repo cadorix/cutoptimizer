@@ -1145,8 +1145,8 @@ UxPRPreview = 預覽
 UxPRRevertedFormat = 已還原 {0} 個屬性。模型未儲存。
 UxPRSkippedFormat = 已略過：{0}
 UxPRStart = 起始序號
-UxPRTipMenu = 沿組合件樹指定圖號（263D045、263D045-1、263D045-2-0 …），並依規則設定檔案屬性。先顯示每項變更；模型不會儲存。
-UxPRTipPrefix = 例如 263D045。零件為 263D045-1、263D045-2 …，次組合件為 263D045-3-0，其零件為 263D045-3-1 … 重複使用的檔案保留其第一個編號。空白 = 不編號（{Number} 保持為空）。
+UxPRTipMenu = 沿組合件樹指定圖號（CX045、CX045-1、CX045-2-0 …），並依規則設定檔案屬性。先顯示每項變更；模型不會儲存。
+UxPRTipPrefix = 例如 CX045。零件為 CX045-1、CX045-2 …，次組合件為 CX045-3-0，其零件為 CX045-3-1 … 重複使用的檔案保留其第一個編號。空白 = 不編號（{Number} 保持為空）。
 UxPRTitle = 編號和檔案屬性
 UxPRUndo = 復原上次寫入
 UxPRUndoAskFormat = 還原上次寫入前的舊值（{0} 個屬性）？

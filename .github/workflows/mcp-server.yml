@@ -1,9 +1,7 @@
 name: MCP server
 on:
   push:
-    paths: ["mcp/**", "Dockerfile", ".github/workflows/mcp-server.yml"]
   pull_request:
-    paths: ["mcp/**", "Dockerfile"]
   workflow_dispatch:
 permissions:
   contents: read

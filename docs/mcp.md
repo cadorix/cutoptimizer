@@ -7,6 +7,7 @@ Example requests:
 - *"Load the model, leave out all the RHS 40x40x3 pieces and give me the material specification as a PDF in German."*
 - *"Add the standard sheet formats for 2, 3 and 5 mm, use guillotine cuts and tell me how many sheets I need."*
 - *"We have 6 bars of IPE 160, 6 m, in stock. Add them, optimise again and export the laser DXF into the project folder."*
+- *"List the purchased parts without a manufacturer or article number, look them up in the manufacturers' catalogues and show me what you would fill in."*
 
 ## What the agent can and cannot do
 
@@ -17,6 +18,7 @@ Example requests:
   off by default) and after you agreed to the previewed list. You save the models yourself. The old values of every
   property write are kept in `%APPDATA%\CutOptimizer\undo\` (`revert_property_changes`, *Undo last write* in the dialog).
 - Changes to the bar stock, sheet stock and cutting settings are **saved in CutOptimizer's settings**, the same as when you change them yourself. Excluding pieces is temporary and lasts until the next load.
+- Purchased parts (v2.11): what the agent writes with `set_purchased_parts` is **remembered for those parts in every project**, the same as a value you type on the Components tab (and shared with the other computers when the shared stock folder is set). It first answers with a preview; ask the assistant to say where it found each value. The values appear in blue, so you see what was not read from the model. CutOptimizer itself never goes online for this: the assistant looks things up with its own web access.
 - Exports need an active licence or trial. During the trial, exports carry the TRIAL watermark, the same as exports you make yourself.
 - The agent does not replace an existing file unless it says so (`overwrite`). It is good practice to ask the assistant to confirm before it overwrites anything.
 - Every action of the agent is written to `%APPDATA%\CutOptimizer\agent_log.txt` (*Settings → General → AI agents → Open log*). The status line of the task pane shows what the agent is doing.
@@ -96,6 +98,8 @@ All lengths are in millimetres, even when CutOptimizer shows inches.
 | `export_3d_preview` | One HTML file with the model in 3D; `file.html#p=<position>` shows that position in red, the rest grey (QR 3D preview, prototype) |
 | `compare_revision` | What changed since the last export of the model: new / removed positions, quantities, lengths, angles, profiles, materials, plates and purchased parts, with before and after (v2.10) |
 | `import_project_info` | Project data (project number, customer, work order …) from an ERP / PDM / spreadsheet file (CSV, XLSX, XML, JSON): a preview of which column fills which field, then `apply: true` writes the ticked values into the Project tab; `row` picks the project of a multi-row file, `columns` changes the mapping (v2.10) |
+| `get_purchased_parts` | v2.11: purchased parts of the Components tab with designation, article number, manufacturer, material, quality, finish, note and quantity; `sources` says where each catalogue value comes from (`property`, `name` = recognised in the file name, `model`, `typed`); supplier and price; `needs_check: true` lists only the rows whose data should be looked at or that contradict each other |
+| `set_purchased_parts` | v2.11: fills in or corrects those rows (e.g. manufacturer and article number the assistant looked up in a catalogue) and adds / removes goods that are not in the model (`add_items`, `remove_ids`), also supplier and price. A preview with before and after unless `apply: true`; the values are remembered like the ones you type |
 
 Loading a large assembly can take minutes. The tool then answers *running*, and the agent calls `get_status` until the result is there.
 

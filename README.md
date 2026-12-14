@@ -21,9 +21,9 @@ Cutting plans straight from the SOLIDWORKS model: 1D bar cutting for weldment pr
 - **Laser DXF:** real contours in mm 1:1, bend lines and engraving on their own layers, one DXF grouped by thickness, optional PDF cutting list.
 - **Saw files:** saw list as CSV and DSTV NC1 files with holes, cut-outs and marking.
 - **Reports:** material specification and cutting plans as PDF and Excel, in 15 languages, with your company header and project data.
-- **Purchased parts:** Toolbox detection, bolts, nuts and washers with grade and coating, bearings.
+- **Purchased parts:** Toolbox detection, bolts, nuts and washers with grade and coating, bearings, manufacturer and article number read from catalogue models (CADENAS, TraceParts) and remembered across projects, supplier and price.
 - **Stock:** bars and sheets with remnants, import from CSV or Excel, shared stock in a network folder.
-- **AI agents:** 26 MCP tools for Claude Desktop, Claude Code, Cursor and any other MCP client.
+- **AI agents:** 28 MCP tools for Claude Desktop, Claude Code, Cursor and any other MCP client.
 
 The full description is in the [user manual](docs/manual.md). What changed in each version is in the [changelog](CHANGELOG.md).
 

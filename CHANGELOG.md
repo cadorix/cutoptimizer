@@ -1,9 +1,20 @@
 # Changelog
 
-## Version 2.10.1
+## Version 2.11
 
+- **Purchased parts - manufacturer, article number, material:** read from the file properties of downloaded catalogue models (CADENAS / PARTcommunity, TraceParts) or from catalogue codes and brand names in the name; such models are marked *Purchased* automatically. New editable columns in the *Components* tab, in the PDF / Excel material specification and in the supplier order; own rules in `manufacturers.txt`. See *Components and purchased parts*.
+- **Purchased parts remembered by article number:** decisions follow the part into every project folder and, with shared stock on, to every computer of the company licence (`CutOptimizer-purchased.xml`).
+- **Purchased parts - own items and easier editing:** *Add item* for goods that are not modelled (with a unit: `5 kg`), designation / manufacturer / material for several rows at once, colour and tooltip for the source of a value (file property, name, typed in).
+- **AI agents:** new tools `get_purchased_parts` and `set_purchased_parts` - an assistant with web access can look up missing manufacturers, article numbers and materials and fill them in after you agreed to its preview, and add goods that are not in the model; 28 tools in all (`docs/mcp.md`).
+- **Changes since the last export** now also list a changed manufacturer, article number, material and unit of purchased parts (*Article no.: 21311 EK → 21311-E1-K; Manufacturer: SKF → FAG*). A reference saved by an older version has no such data, so these fields are compared from the next export on.
+- **Purchased parts - checking and purchasing:** filter *To check* with *Mark as checked*, warnings for contradicting rows, empty columns hidden, decimal quantities (`2,5 kg`) and frequently used hand-typed items, supplier and price (one supplier-order sheet per supplier, purchased goods in the offer), *Open in catalogue*, a dialog for the recognition rules and Excel export / import of the remembered parts.
+- **Export menu in groups:** the laser and sheet exports, the saw and NC1 files and the supplier order and offer are now three submenus (*Laser and sheets*, *Saw and NC1*, *Purchasing and offer*) under the production package and the reports, so the menu is half as long; *Laser and sheets* is greyed out without plates.
+- **Purchased parts table in the PDF: one text size.** The column widths follow the content (an empty *Note* column gives its room to *Description*) and a text that still does not fit wraps onto a second line, instead of being drawn smaller; in the compact layout such a row gets taller and the pages are split by height.
+- *Surface to paint* is now called **Surface for surface treatment** (status line, PDF and Excel specification), as not every part is painted.
+- **Purchased parts - links in the PDF:** the designation, name and article number of a row with a manufacturer or article number are links to the catalogue (blue, underlined), the same address as *Open in catalogue*.
 - **Bent pieces with long straight legs:** a flat bar or tube rolled to a half circle with long tangent legs in one body (e.g. the hoop of a ladder cage, R 267 with two 430 mm legs) was read as a straight piece (`546x50`) and missing from the bending list; it is now a bent piece whose developed length includes the legs. The arc of an exact half circle is also no longer taken from the wrong side.
 - **NC1 preview (PDF):** the page is now written in the language of the reports, like the other PDFs (before: the language of the add-in window); the scale no longer covers the cut angles when the line with length, material and cuts is long (it moves to its own line, and a very long line gets smaller); long lines of the hole and mark list are shortened with "…" to stay in their column, a long piece mark inside its quotes (the whole text stays on the drawing).
+- Fix (PDF): bold text with č, ć or đ (table headers such as *Proizvođač*, *Količina*) showed overlapping letters in some PDF viewers; it is now written with the embedded Arial Bold.
 
 ## Version 2.10
 

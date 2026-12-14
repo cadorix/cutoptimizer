@@ -612,7 +612,7 @@
   {
     "name": "compare_revision",
     "title": "Changes since the last export",
-    "description": "Compares the loaded model with its last export (every export of a report, laser DXF, labels, saw list or production package saves what was sent to the workshop). Lists new and removed positions, changed quantities, lengths, cut angles, profiles and materials, new / removed / changed plates (thickness, size, quantity) and purchased parts, each with before and after. has_reference false = the model has not been exported yet. The same changes are printed as a page in the PDF and a sheet in Excel (printed_on_reports). Read-only. Needs a loaded model.",
+    "description": "Compares the loaded model with its last export (every export of a report, laser DXF, labels, saw list or production package saves what was sent to the workshop). Lists new and removed positions, changed quantities, lengths, cut angles, profiles and materials, new / removed / changed plates (thickness, size, quantity) and purchased parts (quantity and unit, designation, strength class, finish, manufacturer, article number, material), each with before and after. has_reference false = the model has not been exported yet. The same changes are printed as a page in the PDF and a sheet in Excel (printed_on_reports). Read-only. Needs a loaded model.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -640,5 +640,84 @@
       "additionalProperties": false
     },
     "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true }
+  },
+  {
+    "name": "get_purchased_parts",
+    "title": "List purchased parts",
+    "description": "Purchased parts of the loaded model as on the Components tab: id, part (file name), configuration, kind, designation, article_number, manufacturer, material, quality, finish, note, description, quantity_per_assembly (+ unit on rows added by hand). sources says where article_number / manufacturer / material come from: property = file property of the downloaded model (reliable), name = recognised in the file name (check it), model = SOLIDWORKS material, typed = entered by the user or an agent. supplier and price (per unit) when the user gave them. needs_check marks rows whose catalogue data should be looked at (manufacturer or article number missing or only recognised in the name), conflict names a contradiction with another row, checked_by_user rows were confirmed by the user and need no more work. Call with needs_check: true to get just the rows to work on. Paged with offset / limit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "filter": { "type": "string", "description": "Only rows whose part name, designation, description, manufacturer or article number contains this text." },
+        "include_manufactured": { "type": "boolean", "default": false, "description": "Also list the components marked as manufactured (e.g. to find purchased parts that were not recognised)." },
+        "needs_check": { "type": "boolean", "default": false, "description": "Only the rows marked needs_check or with a conflict." },
+        "offset": { "type": "integer", "minimum": 0, "default": 0 },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 200 }
+      },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true }
+  },
+  {
+    "name": "set_purchased_parts",
+    "title": "Fill in purchased parts",
+    "description": "Fills in or corrects the purchased parts of the Components tab, e.g. manufacturer, article number and material you looked up in a manufacturer's catalogue. Without apply it is a preview and changes nothing: it answers every change with before and after. Show the preview to the user, say for every value where you found it, never invent an article number or a material, and call again with apply: true only after they agreed. items changes rows by id from get_purchased_parts; add_items adds goods that are not in the model (glue, paint, cable), saved for this model; remove_ids removes rows added that way. Values of model components are remembered for those parts in every project and, with shared stock, on the other computers. For article_number, manufacturer and material \"\" goes back to the value read from the model and \"-\" means none. Never changes SOLIDWORKS models.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "Changes of existing rows; only the given fields change.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "description": "Row id from get_purchased_parts, e.g. C12." },
+              "category": { "type": "string", "enum": ["purchased", "manufactured"] },
+              "kind": { "type": "string", "description": "Kind of part as get_purchased_parts gives it (Bolt, Nut, Washer, Bearing, Other ...); an unknown value is refused with the allowed list." },
+              "designation": { "type": "string", "description": "Text printed as the designation, e.g. 'DIN 912 M8x30' or 'GN 615-M10-K'. Rows with equal designation and other fields are printed as one line." },
+              "article_number": { "type": "string" },
+              "manufacturer": { "type": "string" },
+              "material": { "type": "string" },
+              "quality": { "type": "string", "description": "Strength class from the fixed list (8.8, 10.9, A2-70 ...); an unknown value is refused with the allowed list." },
+              "finish": { "type": "string", "description": "Material / coating from the fixed list; an unknown value is refused with the allowed list." },
+              "note": { "type": "string" },
+              "quantity": { "type": "string", "description": "Whole number per assembly; on rows added by hand decimals and a unit are possible: '5 kg', '2.5 l'." },
+              "supplier": { "type": "string", "description": "Where the part is bought; the supplier order gets one sheet per supplier." },
+              "price": { "type": "string", "description": "Purchase price per unit in the currency of the cost settings ('12.50'), '' = unknown. Only a price you found at a named source or the user gave you; it goes into the offer." },
+              "name": { "type": "string", "description": "Only for rows added by hand: the name of the item." }
+            },
+            "required": ["id"],
+            "additionalProperties": false
+          }
+        },
+        "add_items": {
+          "type": "array",
+          "description": "Purchased goods that are not in the model.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "quantity": { "type": "string", "description": "Quantity per assembly, optionally with a unit: '5 kg', '2.5 l', '12 m'. Default 1." },
+              "supplier": { "type": "string" },
+              "price": { "type": "string" },
+              "kind": { "type": "string" },
+              "designation": { "type": "string" },
+              "article_number": { "type": "string" },
+              "manufacturer": { "type": "string" },
+              "material": { "type": "string" },
+              "quality": { "type": "string" },
+              "finish": { "type": "string" },
+              "note": { "type": "string" }
+            },
+            "required": ["name"],
+            "additionalProperties": false
+          }
+        },
+        "remove_ids": { "type": "array", "items": { "type": "string" }, "description": "Ids of rows added by hand that are to be removed." },
+        "apply": { "type": "boolean", "default": false, "description": "Write the changes (only after the user agreed to the preview)." }
+      },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": false }
   }
 ]

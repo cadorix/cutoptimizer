@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 2.13.1
+
+- **Fix:** reading the heat from a certificate PDF (Stock tab, or the AI tool `read_certificate`) could freeze SOLIDWORKS when a
+  SOLIDWORKS window such as *Welcome* was open; the reading now always ends within its time limit (usually 1 to 2 s).
+
 ## Version 2.13
 
 - **Manufacturability check** (*Export → Laser and sheets → Manufacturability check…*): every plate and sheet-metal part of the model against the machines of the workshop - open contours, holes too small or too close to the edge or a bend, sheets too thick for the laser, parts that fall between the slats, bend longer than the press, force above the press, no die, flange too short for the die, model radius far from the die radius. The window shows each finding on the flat part. See *Manufacturability check and bend list*.

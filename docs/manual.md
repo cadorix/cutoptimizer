@@ -1,4 +1,4 @@
-# CutOptimizer user manual (v2.13)
+# CutOptimizer user manual (v2.13.1)
 
 CutOptimizer is a 64-bit C# COM add-in for SOLIDWORKS 2026. It reads weldment cut lists, or the plain solid-body geometry of imported (for example STEP) models, from the active part or assembly, manages stock and purchased bar lengths, optimizes one-dimensional cutting, and exports PDF and Excel reports.
 

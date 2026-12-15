@@ -1,4 +1,4 @@
-# CutOptimizer user manual (v2.11)
+# CutOptimizer user manual (v2.13)
 
 CutOptimizer is a 64-bit C# COM add-in for SOLIDWORKS 2026. It reads weldment cut lists, or the plain solid-body geometry of imported (for example STEP) models, from the active part or assembly, manages stock and purchased bar lengths, optimizes one-dimensional cutting, and exports PDF and Excel reports.
 
@@ -175,6 +175,10 @@ Steps:
 
 When another document becomes active in SOLIDWORKS, a yellow bar offers to reload; nothing is loaded automatically.
 
+### Getting started and the sample model (v2.12)
+
+While no model is loaded, the task pane shows a **Getting started** card with four steps: *Open your model or the sample* → *Load the model* → *Optimize and check the result* → *Export the PDF*. Each step is a link to the action itself (loading, the *Result* tab, the PDF report), and a step done in this session gets a green check mark. No weldment at hand? **Open sample model** opens the sample assembly `CX-001_demo.step` that the setup program installs in the `samples` folder next to the add-in; it is imported with your STEP import options in a new SOLIDWORKS window, and CutOptimizer then offers to load it. When the file is missing, a message says so. **Don't show again** hides the card; *Settings → Show getting started again* (next to *Setup wizard…*) brings it back.
+
 ### SOLIDWORKS ribbon
 
 The add-in adds a **CutOptimizer** tab (parts and assemblies) and a menu/toolbar with: Open panel, Load model, PDF, Excel, Laser DXF, Settings, Licence (v2.0) and Setup wizard (v2.1).
@@ -291,9 +295,13 @@ The **Components** tab lists every component of the loaded assembly (file and co
 - **Several rows at once:** besides kind, class, finish and note, the bulk field (second row of the toolbar) now also sets the *Designation*, *Manufacturer* and *Material* of all selected rows. Two rows with the same designation, class, finish, note, manufacturer, article number and material are printed as one line with the quantities added up - give them the same designation to merge them, a different one (or a different note) to keep them apart. An empty text goes back to the value of the model.
 - **Where a value comes from:** hover over a cell of *Article no.*, *Manufacturer* or *Material* - the tooltip names the source. Normal colour = read from a file property of the model (or the material of the part), **orange = recognised in the name, please check**, **blue = typed in by hand** (also a designation you changed).
 - **To check (v2.11):** the box *To check (n)* shows only the purchased parts whose catalogue data should be looked at - manufacturer or article number missing (standard fasteners and Toolbox parts are left out), values recognised only in the name (orange), and rows that contradict each other (red cell: one article number with two manufacturers or materials, one designation with two article numbers). Right-click → **Mark as checked** confirms the recognised values: the row is no longer orange and stays off the list in every project (**Back to "to check"** undoes it). Type `-` when a part has no manufacturer or article number on purpose.
-- **Supplier and price:** two more columns, remembered per part like the manufacturer. The supplier order (*Export → Supplier order*) gets **one sheet per supplier**, goods without a supplier stay on the *Purchased goods* sheet. The price is the purchase price per unit in the currency of the cost settings; the offer gets a line *Purchased goods* with the sum of the priced items, and its note counts only the items without a price. Neither column is printed in the material specification.
-- **Open in catalogue:** right-click → opens the default browser with a web search for the manufacturer and article number of the row. For a manufacturer whose catalogue has a search address you can give it in the rules (`@ Manufacturer = https://…{0}`) and the page opens directly. CutOptimizer itself fetches nothing from the web.
-- **Links in the PDF:** in the *Purchased goods* table of the material specification the designation, the name and the article number of a row with a manufacturer or article number are hyperlinks (blue, underlined) - a click in the PDF reader opens the same address as *Open in catalogue*. The address is written when the PDF is exported; rows without catalogue data have no link.
+- **Supplier and price:** two more columns, remembered per part like the manufacturer. The supplier order (*Export → Supplier order*) gets **one sheet per supplier**, goods without a supplier stay on the *Purchased goods* sheet. The price is the purchase price per unit in the currency of the cost settings; the offer gets a line *Purchased goods* with the sum of the priced items, and its note counts only the items without a price. In the material specification the columns *Supplier*, *Price* and *Amount* (price × quantity) are off by default: tick them in *Settings → Reports → Report table columns → Purchased goods*. With a price column shown, the value of the purchased goods is printed under the table (and how many items have no price). The Excel specification gets the same columns.
+- **Mass of purchased parts:** when the model is loaded, every part marked as purchased is weighed: the volume of its bodies (in the configuration the assembly uses) × the density of its SOLIDWORKS material, or of the material named in the catalogue properties or typed in. Toolbox and catalogue models usually have no material: standard fasteners, bearings and other Toolbox parts are then counted as steel (7850 kg/m³; stainless, brass, aluminium or polyamide by the *Finish*) and the value is shown grey with the tooltip *Estimated*. A purchased sub-assembly (a bearing made of several parts) is the sum of its parts. Motors, seals, belts and parts of the kind *Other* without a material stay empty, because their models are not solid metal - type the mass from the data sheet. The column *Mass [kg]* of the Components tab shows the mass of one piece; type a value to set it (remembered for the part like the manufacturer), delete it to go back to the model. Hand-typed items with a quantity in `kg`, `g` or `t` are their own mass. The material specification (PDF and Excel) gets the column *Mass [kg]* with the mass of the row and the line *Mass of the purchased goods* under the table (`≥` when a row has no mass); both follow *Show mass on report* and disappear when no item has a mass. A part you mark as purchased by hand is weighed at the next load.
+- **Net mass with purchased goods:** under *Total mass of material* the specification (PDF and Excel) prints *Net mass of parts and purchased goods* - the parts of the cutting plan (profiles and sheets) plus the purchased goods, with the purchased share in brackets. It is what is known of the mass that leaves the workshop; parts that are neither cut from bars nor nested are not in it.
+- **Supplier addresses:** with the e-mail drafts ticked, the order dialog lists every sheet and supplier of the order with an *E-mail address* column. The address is remembered for the supplier (by name) and written into the draft as the recipient; several addresses are separated with `;`. An empty cell leaves the draft without a recipient.
+- **Supplier order as e-mail drafts:** tick *Also write an e-mail draft for every sheet (.eml)* in the supplier-order dialog. Next to the workbook CutOptimizer writes one draft per sheet - profiles, sheets and every supplier of the purchased goods - with a request text in the report language, your company name as signature and a workbook holding only that sheet attached. Open the draft in your mail program (Outlook opens it ready to send), add the recipient and send. CutOptimizer sends nothing itself and stores no e-mail addresses.
+- **Open in catalogue:** right-click → opens the default browser on the manufacturer's catalogue for the article number of the row: built in for SKF, Schaeffler / FAG / INA, Elesa+Ganter, KIPP, norelem, Fabory, Festo, igus and Bossard; any other manufacturer gets a web search. Your own address for a manufacturer goes into the rules (`@ Manufacturer = https://…{0}`) and comes first. CutOptimizer itself fetches nothing from the web.
+- **Links in the PDF:** in the *Purchased goods* table of the material specification the designation, the name and the article number of a row with a manufacturer or article number are hyperlinks (blue, underlined) - a click in the PDF reader opens the same address as *Open in catalogue*. The address is written when the PDF is exported; rows without catalogue data have no link. The Excel specification and the supplier order carry the same links on the designation and the article number.
 - **Fewer columns:** a column that is empty in every row (article number, manufacturer, strength class, finish, material, supplier, price) is hidden; the grey note next to *Show all columns* says how many. Tick *Show all columns* to type the first value.
 - **Base ▾:** *Recognition rules…* edits `manufacturers.txt` in a dialog with a box *Try a file name* that shows at once what the rules recognise, and counts the lines that are no valid rule. *Export remembered parts to Excel…* writes everything CutOptimizer remembers about components (key, part, category, kind, designation, manufacturer, article number, material, supplier, price, checked, note) as one sheet; correct it in Excel and take it back with *Import from Excel…* - rows are matched by the `Key` column, only the columns present in the file are touched, a new key adds a record and a deleted row deletes nothing. Load the model again afterwards.
 - Decisions are remembered per file and configuration in `%APPDATA%\CutOptimizer\components.xml` and reused in every later project.
@@ -565,6 +573,89 @@ Two entries in **Export ▾** write the last cutting plan for the saw:
 - **DSTV NC1 files...** - one `.nc1` file per distinct piece in a chosen folder (`<mark>.nc1`, `<mark>_2.nc1` when the same mark has another length). Each file holds the DSTV header block: order (project number), drawing (project name), piece mark, steel grade, total quantity, profile, profile code (`I`, `U`, `L`, `M`, `RO`, `RU`, `B`, `T`, `SO`; from the profile type, or from the profile name when the type is not a known one, e.g. `L 80x80x8`, `RHS 100x60x4`, `CHS 60.3x3`, `UPN 160`, `FL 50x5`), length, section (height, flange width, flange and web thickness from the EN beam table or the profile name, e.g. `RHS 40x30x3`), kg/m and the start / end cut angles in the web or the flange. Since v2.10 the round holes of the piece follow in a `BO` block (one line per hole: view, x, y, diameter, depth `0` = through), read from the body in the open model when the files are written: x from the start of the piece (end 1, the start cut), views `v` front (web of I / U / T, vertical leg of an L, front wall of a tube, y from the bottom edge), `h` back wall of a tube (y from the top edge), `o` top (top flange or wall, y from the front edge) and `u` bottom (bottom flange or wall, horizontal leg of an L, y from the back edge). A hole through a whole tube gives one hole per wall. **Slots** (two half circles joined by straight edges) are written on the same line with their centre as x / y, their width as the diameter and, after the depth, `l` and the distance between the centres of the two end arcs along x and along y, then the angle `0` (e.g. `o  400.00  30.00  18.00  0.00l  40.00  0.00  0.00` = an 18 mm slot, 58 mm long, along the piece); only slots along or across the piece; an oblique slot is written as an `IK` cut-out (v2.10). **Cut-outs through a wall** (rectangular or any outline of straight edges, arcs, ellipses or splines, e.g. a rounded opening in the web) follow as one `IK` block each, before `BO`: one line per point (view, x, y, radius), clockwise in the view as DSTV asks for inner contours, the last point repeating the first; a circular arc is one line with its radius on the point where it starts, `+` when it turns counter-clockwise and `-` when clockwise (DSTV 7th and 8th edition; arcs over 170° are written in two parts), other curves (ellipses, splines) as short straight segments at most 0.02 mm off the curve. Oblique holes, slots and cut-outs, pockets that do not go through and holes in pipes are not written; the status line counts them. **Notched or coped pieces** (a flange cut back, a cope at the end of a beam, also with a rounded corner) get the **outer contour** of every view as an `AK` block, before `IK`: the outline of the web (with the flanges, so the full height) and of each flange or wall, written like the cut-outs, but counter-clockwise (DSTV outer contour), closed, arcs with their radius. Plain pieces, also with mitred or compound ends, get no `AK`: their ends are the cut angles of the header. Pipes and round bars have no outer contour. Point ends are not represented. The **piece mark** goes in an `SI` block before `EN`, for the marking unit of the line: on the front view, 10 mm letters (smaller on low sections), 100 mm from the start, else in the middle, else 100 mm before the end, always clear of holes, cut-outs, cut ends and copes; spaces in the mark become `-`. **Parts welded on** (stiffeners, gussets, end plates or beams that touch an outer face of the piece: other bodies of the same SOLIDWORKS part and, when an assembly is loaded, parts of other files placed against it: web faces, the back of a U web, outer faces of flanges, legs and tube walls) get their outline as a `KO` block each, so the scribe or punch of the line marks where they go (written like the cut-outs: view, x, y, radius; the round footprint of a pipe, a round bar or a rounded plate as arcs with their radius); the piece mark keeps clear of them. When the copies of a piece (its bodies, or its placements in the assembly) have different parts welded on, that piece gets no `KO` (counted in the status line). Toolbox parts (bolts through the holes) leave no footprint. Switch both off with *Export → Marking in NC1 files (SI, KO)* for machines without a marking unit. **Check the first piece of a series against the drawing on your machine**: the reference edges of the views were taken from the DSTV views, not tested on a machine.
 - **NC1 preview (PDF)...** - draws chosen NC1 files (from CutOptimizer or another program) as a PDF, one A4 page per piece: the views (top, front, bottom, back) to scale with the bar or its outer contour (`AK`), cut-outs (`IK`), holes and slots (`BO`), marking lines (`KO`/`PU`, blue dashed) and the piece mark (`SI`) where the file puts them, and a list of every item with its coordinates. Check a file before it goes to the line; blocks the preview does not draw are named on the page. The production package adds it to its `NC1` folder; AI agents get it with `export_saw` and `preview: true`.
 - The cut angles are written as their size; check the direction of the first mitre on your saw before cutting a series. Trial exports carry `TRIAL` in the project / order field.
+
+### Tube laser: STEP files (v2.12)
+
+**Export ▾ → Saw, NC1 and tube laser → Tube laser (STEP files)…** writes the pieces of the last plan for a tube laser
+(for example Friendess TubesT / Laser Pipe Cut): one **STEP AP214** file per distinct piece (the same pieces and marks as the
+NC1 files: `A1.step`, `A1_2.step`) with the holes, cut-outs and mitred ends of the model, and `tube_laser_list.csv` next to them
+with mark, file, profile, material, length, cut angles and quantity. The tube laser software reads the 3D piece and makes the
+cutting path itself. Every body is copied into a new part that SOLIDWORKS makes without a window, saved as STEP and closed; the
+model is not changed and the STEP setting of SOLIDWORKS is put back afterwards. A piece whose body cannot be found in the open
+model is listed with the reason. AI agents: `export_saw` with `format: "step"`.
+
+## Manufacturability check and bend list (v2.13)
+
+**Export ▾ → Laser and sheets → Manufacturability check…** checks every plate and sheet-metal part of the loaded model before
+it goes to the laser and the press brake, against the machines of your workshop (**Workshop machines…** in the same window):
+
+- **Errors:** open contours (the laser cannot cut them), a bend longer than the press brake, a bend that needs more force than
+  the press has.
+- **Warnings:** holes or slots narrower than *smallest hole × thickness* (width across the narrowest direction, so a slot counts
+  by its width), holes closer to the outer edge than *factor × thickness*, holes beside a bend closer than *factor × thickness +
+  inner radius* (they are pulled out of shape; a cut-out across the bend line is taken as a relief and not reported), sheets
+  thicker than the laser cuts (per steel / stainless / aluminium, from the material name or density), no die between 5 t and
+  12 t in the die list, a flange too short for the die (about 0.7 × V outside).
+- **Notes:** parts smaller than the slat spacing (leave micro-joints), bends both ways (the part is turned over), bend lines
+  without angle and radius, a model radius far from the radius the die gives in air bending (the flat length may be off).
+
+The list is sorted by level; selecting a row draws the flat part with red circles where the finding is. The limits are saved in
+the settings (*Workshop machines*: thickest sheet per metal, hole rules, smallest part, press length and force, V openings of the
+dies, tensile strength Rm per metal); press length 0 switches the press brake rules off.
+
+**Bend list (PDF)…** (also in the check window and as an item of the production package) writes one block per bent part: the flat
+part with its bend lines numbered in the suggested order and a table with direction (UP = towards the laser, the engraved side, as
+the part lies in the laser DXF), angle, inner radius, length, the shorter outside flange, the V die (closest to 8 × thickness that
+the flange can span) and the force in tonnes (air bending, F = 1.42 · Rm · t² · L / V). The order puts the bends with a free short
+flange first, shortest first; it is a suggestion and is not checked for collisions with the tools. AI agents: `check_parts`
+(findings and bend list, `bend_list_pdf: true` writes the PDF).
+
+## Material traceability (EN 1090, v2.13)
+
+For steel structures to EN 1090-2, pressure equipment (PED, EN 13445, AD 2000) and ASME vessels and piping every piece must be
+traceable to the heat (cast) and the certificate of the material it was cut from.
+
+- **Switch:** *Traceability (EN 1090)* in the Stock tab shows three more columns in the bar stock and the sheet stock: **Heat**
+  (typed), **Certificate** (double-click chooses the PDF, with a file double-click opens it, Shift + double-click chooses
+  another, Delete removes it; the grid shows the file name, the tooltip the full path) and **Type** of the certificate
+  (EN 10204: 2.2, 3.1, 3.2, or `MTR` for a certified mill test report of ASME / ASTM material).
+- **Rule** (next to the switch) says what the documents must show; it is checked when cutting is confirmed:
+
+  | Rule | Heat | Certificate | Heat engraved by the laser |
+  |---|---|---|---|
+  | Record only | - | - | - |
+  | EN 1090 (steel structures) | needed | 2.2 for S235 / S275, 3.1 for S355 and higher, stainless steel and aluminium | - |
+  | PED / EN 13445 / AD 2000 | needed | 3.1 or 3.2 | expected (transfer of the marking) |
+  | ASME VIII / B31.3 | needed | MTR, or 3.1 / 3.2 | expected (transfer of the marking, UG-77) |
+
+  What is missing (pieces and plates without heat, without certificate, with a lower type, or a laser engraving without the
+  heat field) is listed before the cutting is confirmed, and the cutting is only confirmed when you say so. The rule is written
+  into the record, so a model gets its rule back when it is loaded (a workshop that builds structures and vessels does not have to
+  switch by hand), and the PDF footer names the rules of the newest cutting. The rules follow the usual reading of the standards;
+  check them against the version your customer or notified body works to.
+- **Heat read from the certificate:** when a certificate PDF is chosen (in the stock or in the confirmation window), the add-in
+  reads it with the text recognition of Windows (`CutOptimizerOcr.exe`, also for scanned certificates, about 1 to 2 seconds) and
+  fills in the heat and the type (a mill test report without an EN 10204 type becomes `MTR`). It looks for the heat under or next to *Heat / Cast / Charge / Schmelze / Coulée / Colata*, skips
+  dates, sizes, material numbers and chemical analysis, and joins variants of one heat that the recognition read differently
+  (`2SSLOS05` → `25SL0505`). A certificate with several heats (several items) offers them for choice; a heat already typed is
+  only replaced after asking. Always compare the result with the certificate: the status bar says what was read.
+- **Confirm cutting** with the switch on asks, after the usual question, for the heat and certificate of the material the plan
+  buys (one row per purchased bar length and per sheet size, the number of bars / sheets beside it); empty means unknown. Bars and
+  sheets taken from Inventory rows bring their own heat. Bar remnants and sheet offcuts added to the stock keep the heat and
+  certificate of the bar or sheet they come from, so a remnant used months later is still traced.
+- **Record:** each confirmation adds an entry (date, Windows user, pieces and plates with mark, profile or thickness, material,
+  length, quantity, heat, certificate, bar P / sheet L of the plan) to `<number>_<name>_traceability.xml` next to the model.
+- **Export → Material traceability (EN 1090)…** writes the record as PDF and Excel (same name) and copies the certificate PDFs
+  into a `Certificates` folder beside them, ready to hand over with the documentation. Before any cutting is confirmed it shows the
+  current plan as a preview (heats from the Inventory rows, purchased material unknown).
+- **Labels:** with the switch on, piece and plate labels carry the line *Heat …* (labels of different heats are not merged).
+- **Heat engraved by the laser (transfer of the marking):** *Laser DXF → Engraving* has the field **Heat (traceability)**. With
+  traceability on, a plate cut only from sheets of one heat gets that heat engraved next to its mark (also in the DXF of the nested
+  sheets); a plate the plan cuts from sheets of several heats gets none and a warning, because which copy is which is not known.
+  Put the field in the first row or in a further row of the engraving.
+- AI agents: `heat` / `certificate` / `certificate_type` in `get_stock` / `set_stock` (and the sheet stock), `traceability` and
+  `traceability_rule` in `get_settings` / `set_settings`, tools `export_traceability` and `read_certificate`
+  (heats and type read from a certificate PDF; nothing is changed).
 
 ## Several models and saved cutting plans (v2.8)
 

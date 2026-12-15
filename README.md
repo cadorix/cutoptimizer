@@ -23,7 +23,9 @@ Cutting plans straight from the SOLIDWORKS model: 1D bar cutting for weldment pr
 - **Reports:** material specification and cutting plans as PDF and Excel, in 15 languages, with your company header and project data.
 - **Purchased parts:** Toolbox detection, bolts, nuts and washers with grade and coating, bearings, manufacturer and article number read from catalogue models (CADENAS, TraceParts) and remembered across projects, supplier and price.
 - **Stock:** bars and sheets with remnants, import from CSV or Excel, shared stock in a network folder.
-- **AI agents:** 28 MCP tools for Claude Desktop, Claude Code, Cursor and any other MCP client.
+- **Material traceability (EN 1090):** heat and certificate type (2.2 / 3.1 / 3.2) per stock row, read from the certificate PDF, carried to remnants, written per model as PDF and Excel; rules for EN 1090, PED and ASME.
+- **Manufacturability check and bend list:** plates and sheet metal parts checked against your laser and press brake, with a bend list PDF for the press.
+- **AI agents:** 31 MCP tools for Claude Desktop, Claude Code, Cursor and any other MCP client.
 
 The full description is in the [user manual](docs/manual.md). What changed in each version is in the [changelog](CHANGELOG.md).
 

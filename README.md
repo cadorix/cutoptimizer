@@ -31,7 +31,7 @@ The full description is in the [user manual](docs/manual.md). What changed in ea
 
 ## Requirements and install
 
-- 64-bit Windows 10 or 11, SOLIDWORKS 2026, .NET Framework 4.8.
+- 64-bit Windows 10 or 11, SOLIDWORKS 2023, 2024, 2025 or 2026 (developed and tested on 2026), .NET Framework 4.8.
 - Download the setup from [cadorix.com](https://cadorix.com). The first click on **Load model** starts a 7 day trial with full function. Trial exports carry a TRIAL watermark.
 - After the trial the add-in still loads models and shows every result. Exports need a subscription.
 

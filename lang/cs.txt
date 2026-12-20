@@ -1905,10 +1905,13 @@ UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
 UxWdSectionFormat = Section {0}
 # TODO
 UxWdSheetFormat = Sheet {0}
+UxWdShowSetting = Zobrazit v nabídce Export
 # TODO
 UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipShowSetting = Dílenské výkresy profilů (PDF) v nabídce Export > Pila, NC1 a trubkový laser. Vytvářejí se jen tehdy, když je zvolíte; pokud je nepoužíváte, vypněte to. Agenti AI je mohou vytvářet i nadále.
 # TODO
 UxWdTitle = Workshop drawing
+UxWdTitleSetting = Dílenské výkresy
 # TODO
 UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
 UxWeldAssembly = Montáž na díl [min]

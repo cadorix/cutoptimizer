@@ -1,4 +1,4 @@
-# CutOptimizer user manual (v2.14)
+# CutOptimizer user manual (v2.14.1)
 
 CutOptimizer is a 64-bit C# COM add-in for SOLIDWORKS 2023, 2024, 2025 and 2026 (developed and tested on 2026). It reads weldment cut lists, or the plain solid-body geometry of imported (for example STEP) models, from the active part or assembly, manages stock and purchased bar lengths, optimizes one-dimensional cutting, and exports PDF and Excel reports.
 
@@ -618,6 +618,8 @@ detailing software, drawn by CutOptimizer itself (no SOLIDWORKS drawing is made 
 - Sheet size A4, A3 (default) or A2 in the same submenu, remembered. Texts follow the report language; vector PDF with real
   text. Without geometry from the open model (pieces whose body is not found) a sheet with the outline and the section is
   written and counted in the status line. AI agents: `export_drawings`.
+- The drawings are only written when you choose them (never by the production package or another export). To remove the
+  item from the menu: *Settings → Reports → Workshop drawings → Show in the Export menu* (v2.14.1; AI agents can still write them).
 
 ## Manufacturability check and bend list (v2.13)
 

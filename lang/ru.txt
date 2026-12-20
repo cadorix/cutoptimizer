@@ -1905,10 +1905,13 @@ UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
 UxWdSectionFormat = Section {0}
 # TODO
 UxWdSheetFormat = Sheet {0}
+UxWdShowSetting = Показывать в меню Экспорт
 # TODO
 UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipShowSetting = Рабочие чертежи профилей (PDF) в меню Экспорт > Пила, NC1 и трубный лазер. Они создаются только по вашему выбору; отключите, если не пользуетесь ими. ИИ-агенты по-прежнему могут их создавать.
 # TODO
 UxWdTitle = Workshop drawing
+UxWdTitleSetting = Рабочие чертежи
 # TODO
 UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
 UxWeldAssembly = Сборка на деталь [min]

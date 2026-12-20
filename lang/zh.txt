@@ -1905,10 +1905,13 @@ UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
 UxWdSectionFormat = Section {0}
 # TODO
 UxWdSheetFormat = Sheet {0}
+UxWdShowSetting = 在导出菜单中显示
 # TODO
 UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipShowSetting = 型材车间图纸 (PDF) 位于 导出 > 锯切、NC1 和管材激光。仅在您选择时生成；如不使用请关闭此项。AI 代理仍可生成。
 # TODO
 UxWdTitle = Workshop drawing
+UxWdTitleSetting = 车间图纸
 # TODO
 UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
 UxWeldAssembly = 每个零件的装配时间 [min]

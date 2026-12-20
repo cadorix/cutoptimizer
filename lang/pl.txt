@@ -1905,10 +1905,13 @@ UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
 UxWdSectionFormat = Section {0}
 # TODO
 UxWdSheetFormat = Sheet {0}
+UxWdShowSetting = Pokaż w menu Eksport
 # TODO
 UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipShowSetting = Rysunki warsztatowe profili (PDF) w menu Eksport > Piła, NC1 i laser do rur. Powstają tylko wtedy, gdy je wybierzesz; wyłącz to, jeśli z nich nie korzystasz. Agenci AI nadal mogą je tworzyć.
 # TODO
 UxWdTitle = Workshop drawing
+UxWdTitleSetting = Rysunki warsztatowe
 # TODO
 UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
 UxWeldAssembly = Montaż na część [min]

@@ -1905,10 +1905,13 @@ UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
 UxWdSectionFormat = Section {0}
 # TODO
 UxWdSheetFormat = Sheet {0}
+UxWdShowSetting = エクスポートメニューに表示
 # TODO
 UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipShowSetting = 形鋼の工作図 (PDF) は エクスポート > 切断機、NC1、パイプレーザー にあります。選択したときだけ作成されます。使わない場合はオフにしてください。AI エージェントは引き続き作成できます。
 # TODO
 UxWdTitle = Workshop drawing
+UxWdTitleSetting = 工作図
 # TODO
 UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
 UxWeldAssembly = 部品あたりの組立 [min]

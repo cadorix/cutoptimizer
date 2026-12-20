@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 2.14.1
+
+- **Workshop drawings can be hidden:** *Settings → Reports → Workshop drawings → Show in the Export menu* removes the item
+  from *Export → Saw, NC1 and tube laser* for those who do not use it. See *Workshop drawings of profiles*.
+- **Settings → Reports:** the note about the PDF resolution is now right under the resolution, not at the end of the page.
+
 ## Version 2.14
 
 - **Laser DXF, one file per part:** *One DXF per part* in the laser DXF dialog writes every plate and sheet-metal part of the model as its own clean DXF (part at 0,0, no labels), named from a template with the thickness, material and total quantity (`CX-2026-014-6_Ploca_3_3mm_S235JR_x12.dxf`), in one folder per thickness. Off by default; the single DXF with all parts works as before. See *Laser DXF export*.

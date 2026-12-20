@@ -1,6 +1,6 @@
-# CutOptimizer user manual (v2.13.1)
+# CutOptimizer user manual (v2.14)
 
-CutOptimizer is a 64-bit C# COM add-in for SOLIDWORKS 2026. It reads weldment cut lists, or the plain solid-body geometry of imported (for example STEP) models, from the active part or assembly, manages stock and purchased bar lengths, optimizes one-dimensional cutting, and exports PDF and Excel reports.
+CutOptimizer is a 64-bit C# COM add-in for SOLIDWORKS 2023, 2024, 2025 and 2026 (developed and tested on 2026). It reads weldment cut lists, or the plain solid-body geometry of imported (for example STEP) models, from the active part or assembly, manages stock and purchased bar lengths, optimizes one-dimensional cutting, and exports PDF and Excel reports.
 
 This distribution is generic and contains no preconfigured company, address, tax ID, author, logo, or project data.
 
@@ -13,7 +13,7 @@ This distribution is generic and contains no preconfigured company, address, tax
 
 The add-in opens in the SOLIDWORKS Task Pane and is also available from `Tools > CutOptimizer`.
 
-**Requirements:** 64-bit Windows 10/11, SOLIDWORKS 2026 (older versions only when announced), Microsoft .NET Framework 4.8 or newer (included in current Windows 10/11), administrator rights for the installation.
+**Requirements:** 64-bit Windows 10/11, SOLIDWORKS 2023, 2024, 2025 or 2026 (developed and tested on 2026; older versions are not supported), Microsoft .NET Framework 4.8 or newer (included in current Windows 10/11), administrator rights for the installation.
 The setup refuses to run while SOLIDWORKS is open and checks the .NET Framework version.
 
 **Silent installation (IT departments):**
@@ -26,7 +26,7 @@ Optional: `/DIR="D:\Apps\CutOptimizer"` to choose the folder. The exit code is 0
 
 **Uninstall:** `Settings > Apps > CutOptimizer > Uninstall` (or `unins000.exe /VERYSILENT` in the installation folder). The add-in is unregistered from SOLIDWORKS. Your settings, stock and component decisions in `%APPDATA%\CutOptimizer` are kept; the interactive uninstaller asks whether to delete them (default: keep), the silent one never deletes them.
 
-The setup includes the matching SOLIDWORKS 2026 interop libraries (`SolidWorks.Interop.*.dll`); they are installed next to the add-in DLL.
+The setup includes the SOLIDWORKS 2026 interop libraries (`SolidWorks.Interop.*.dll`); they are installed next to the add-in DLL and also work with SOLIDWORKS 2023 to 2025, because API calls newer than the running SOLIDWORKS are not made (see *Version 2.4*).
 
 ## Clean user settings
 
@@ -178,6 +178,8 @@ When another document becomes active in SOLIDWORKS, a yellow bar offers to reloa
 ### Getting started and the sample model (v2.12)
 
 While no model is loaded, the task pane shows a **Getting started** card with four steps: *Open your model or the sample* → *Load the model* → *Optimize and check the result* → *Export the PDF*. Each step is a link to the action itself (loading, the *Result* tab, the PDF report), and a step done in this session gets a green check mark. No weldment at hand? **Open sample model** opens the sample assembly `CX-001_demo.step` that the setup program installs in the `samples` folder next to the add-in; it is imported with your STEP import options in a new SOLIDWORKS window, and CutOptimizer then offers to load it. When the file is missing, a message says so. **Don't show again** hides the card; *Settings → Show getting started again* (next to *Setup wizard…*) brings it back.
+
+During the 7-day trial (v2.14) a short card above it follows the trial: on the first days it points to *Getting started* and the sample; from the third day it lists laser DXF, sheet nesting, material specification and the bend list, each opening that function; the day before the trial ends it says when the trial ends, with a link to cadorix.com and *Enter key*. The day comes from the trial licence on this computer; nothing is sent. **×** closes a card for good (`TrialCardsClosed` in `settings.xml`). The cards are never shown with a paid licence or in a developer build (there, `CUTOPTIMIZER_TRIAL_CARD=1`, `3` or `6` shows one for testing).
 
 ### SOLIDWORKS ribbon
 
@@ -426,6 +428,19 @@ Bent sheet-metal parts crack less when they are bent **across** the rolling dire
 - Choices are remembered per model and part (body) in `%APPDATA%\CutOptimizer\grain.xml`; a model that was never saved keeps them until SOLIDWORKS is closed.
 - **Settings → Optimization → Sheets - grain direction:** *Respect the grain direction when nesting* (on by default) and *Rolling direction of the sheets*: along the sheet length (default, usual stock sheets) or along the width.
 
+## Free functions (no licence needed)
+
+These work without a trial or a licence, in every licence state, with no internet and no watermark:
+
+- **Load a model** and look at the pieces, plates and purchased parts in the task pane.
+- **Export → Cut list and bars to order (free)…** opens a window with two tables and **Save Excel…**:
+  - *Bars to order*: for every profile and material the number of pieces, the total length and the number of bars, that is total length divided by the bar length, rounded up. The bar length comes from a purchasable row of the stock table for that profile, otherwise from the default bar length in the settings. It is an estimate: saw kerf, offcuts and the order of the cuts are not counted, and a line is marked when a piece is longer than the bar. The optimised cutting plan gives the exact number.
+  - *Parts check*: pieces and plates without a material, plates without a thickness, pieces without a length, and one name used for parts of different size or material.
+  - The Excel file has the sheets *Cut list* (every profile piece with length, both cut angles, quantity per assembly and total), *Bars to order*, *Purchased goods* (designation, type, quality, finish, quantity; no suppliers and prices) and *Parts check*.
+- **One DXF per part** from the laser DXF dialog (cut contour and bend lines), see *Laser DXF export*.
+
+Cutting plans and sheet nesting exports, PDF reports, the Excel cutting plan, one DXF with all parts, engraving and QR codes, NC1 and tube STEP, traceability, the 3D preview, supplier orders and the offer, and the AI-agent tools need the 7-day trial or a licence. The trial no longer starts when a model is loaded: it starts with the first export that needs it, or with *Start the 7-day trial* on the card in the task pane. Without the internet the free functions keep working. Without a licence, *Update* opens the download page on cadorix.com.
+
 ## Laser DXF export (Plates tab)
 
 **Export laser DXF** on the Plates tab writes every plate and sheet-metal part of the loaded model into one DXF for the laser, laid out the way a cutting list is drawn by hand:
@@ -434,6 +449,7 @@ Bent sheet-metal parts crack less when they are bent **across** the rolling dire
 - Above every part a label: `<drawing number> <file name>`, `Mat: …`, `Sheet: … mm`, `… pcs`. The words follow the report language; quantities include the number of assemblies.
 - The same mark `<drawing number> <file name>` is engraved on the part itself (what is engraved is set by the **engraving logic**, see below) in single-stroke capitals (layer `ENGRAVE`), always as close as possible to the **bottom-left corner** of the part as it lies in the DXF, clear of the outline, holes and bend lines. The text shrinks down to 4 mm (also turned vertical). **Small parts (v2.1):** when it still does not fit, it goes on two lines, then below 4 mm down to *Smallest engraving on small parts* (default 2 mm, one line then two lines); only when the whole mark does not fit even then, only the first field of the engraving logic is engraved (reported). When there is no room at all it is left out and reported.
 - The proposed file name is `<project number> <project name> - laser parts.dxf`; the suffix follows the **report language**, like the words inside the DXF.
+- **One DXF per part (v2.14):** tick *One DXF per part* in the dialog to get every part as its own clean DXF instead of one drawing with all parts: the part at 0,0, cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The file name comes from the template *File name of a part*, by default `{title}_{thickness}mm_{material}_x{qty}`, e.g. `CX-2026-014-6_Ploca_3_3mm_S235JR_x12.dxf`. Fields: `{title}` (the name from the engraving logic, usually drawing number and file name), `{name}` (file name), `{drawing}` (drawing number), `{thickness}`, `{material}`, `{qty}` (total quantity of the loaded model, number of assemblies included). Spaces and characters a file name cannot have become `_`, empty fields are left out, equal names get `_2`, `_3`; the dialog shows the name of the first part. *One folder per thickness* puts the files into subfolders such as `3mm`, or `3mm_S235JR` and `3mm_AISI_304` when one thickness comes in several materials. Existing files are replaced after a confirmation. The PDF cutting list, when ticked, is saved in the same folder. AI agents: `export_laser_dxf` with `one_per_part: true`. **This export also works without a licence** (after the trial, or with no trial at all): the dialog is then limited to one DXF per part with the cut contour and the bend lines; one DXF with all parts, engraving, bent views, the PDF cutting list and the AI-agent tools need a trial or a licence.
 
 **PDF cutting list (v2.0, on by default):** next to the DXF the export writes a PDF with the same name - the drawing of the cutting list, so the DXF itself stays clean for the laser (outlines, bend lines, engraving and labels only).
 - The PDF places the parts on sheets of an ISO A format (A4-A0 landscape, chosen in the dialog, default A3) at a standard scale (1:1, 1:2, 1:5, 1:10, 1:20, 1:50 …, and the workshop scales between them: 1:15, 1:25, 1:30, 1:40 …). The automatic scale is readable first: the largest drawing at which every part fits a sheet, a smaller scale only while the largest part keeps at least 0,3 of the frame width and it saves sheets - more sheets rather than tiny views. On every sheet the views are spread a little and centred in the frame. The scale can also be typed in the dialog (e.g. 1:12, 1:17,5, 2:1). *Only the PDF cutting list (no DXF)* writes the PDF alone (for checking the drawing). It is a vector PDF: lines stay sharp at any print size, the texts are real text.
@@ -584,6 +600,25 @@ cutting path itself. Every body is copied into a new part that SOLIDWORKS makes 
 model is not changed and the STEP setting of SOLIDWORKS is put back afterwards. A piece whose body cannot be found in the open
 model is listed with the reason. AI agents: `export_saw` with `format: "step"`.
 
+### Workshop drawings of profiles (v2.14)
+
+**Export ▾ → Saw, NC1 and tube laser → Workshop drawings of profiles (PDF) → Make PDF…** writes one sheet per distinct
+profile piece of the last plan (the same pieces and marks as the NC1 files), like the single-part drawings of steel
+detailing software, drawn by CutOptimizer itself (no SOLIDWORKS drawing is made and the model is not changed):
+- the views of the piece that have something on them (top `o`, front `v`, bottom `u`, back `h` of a tube, as in DSTV), one
+  above the other with the start of the piece (end 1) on the left, the outer contour with copes, notches and mitred ends,
+  holes with centre lines, slots, cut-outs and the outlines of the parts welded on (blue dashed);
+- ordinate dimensions from end 1 above each view and from the bottom edge of the view on its left, hole callouts such as
+  `4× Ø22` and `slot 18 × 58`, the cut angles at the ends and the overall length;
+- the section of the profile with its sizes and the faces marked, notes (holes per face, cut-outs, cut angles), and a title
+  block with position, name, profile, material, length, quantity, mass per piece and in total, sub-assembly, project, author,
+  date, scale and sheet number; logo and company from the company preset, like the laser cutting list;
+- a long piece with features only near its ends is drawn **shortened** (up to three breaks) at a larger scale; the
+  dimensions keep their true values and a note on the sheet says so. Standard scales only (1:1, 1:2, 1:5, 1:10, 1:20 …).
+- Sheet size A4, A3 (default) or A2 in the same submenu, remembered. Texts follow the report language; vector PDF with real
+  text. Without geometry from the open model (pieces whose body is not found) a sheet with the outline and the section is
+  written and counted in the status line. AI agents: `export_drawings`.
+
 ## Manufacturability check and bend list (v2.13)
 
 **Export ▾ → Laser and sheets → Manufacturability check…** checks every plate and sheet-metal part of the loaded model before
@@ -702,6 +737,7 @@ The most common workshop mistake is cutting from an old cutting list. Every expo
 - **Compared:** profile positions (quantity, profile, material, length, cut angles), plates (quantity, material, thickness, size) and purchased parts (quantity, designation, description, strength class, finish). Lengths within 0.5 mm and angles within 0.15° count as unchanged; the order of the rows does not matter.
 - **Pairing:** a position keeps its identity by its part file (and sub-assembly); cut-list items of a weldment by their cut-list item and profile; plates by their description. A renamed part file is shown as removed and new.
 - **Reports:** with changes, the PDF gets a page *Changes since the last export* right after the material specification and Excel a sheet *Changes* (switch *Print the changes in the PDF and Excel* in the table window, on by default). Every export of the same revision lists the same changes; the next load compares with the newest export.
+- **Switching it off while drafting** (v2.14): *Settings → Reports → Changes since the last export* has two switches, also at the bottom of the changes table: *Show the changes after loading* (the banner) and *Print the changes in the PDF and Excel*. With both off nothing about changes is shown or printed; every export still saves the reference, so switch them on again before the model goes to the workshop and the next load compares with the last export.
 - **Accept as the new reference** stores the state now without exporting (for example when the workshop already knows about the change).
 - Snapshots: `%APPDATA%\CutOptimizer\revisions\<hash of the model path>.xml`, one per model file (configurations of the same file share it). A model that was never exported has nothing to compare with. AI agents: `compare_revision`.
 ## Offer with a weld estimate (v2.10)

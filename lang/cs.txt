@@ -749,6 +749,62 @@ UxFTipMoveDown = Posunout pole dolů.
 UxFTipMoveUp = Posunout pole nahoru (pořadí na kartě a v sestavě).
 UxFTipRemoveField = Odebrat vybrané vlastní pole. Vestavěná pole nelze odebrat, jen skrýt (V sestavě vypnuto).
 UxFUnmatchedFormat = Sloupce bez odpovídajícího pole: {0}
+# TODO
+UxFreeBannerPending = Free functions are active · the 7-day trial of everything else starts with your first export
+# TODO
+UxFreeBarM = Bar length (m)
+# TODO
+UxFreeBars = Bars to order
+# TODO
+UxFreeBarsCount = Bars
+# TODO
+UxFreeBarsNote = Estimate: total length divided by the bar length, rounded up. Saw kerf, offcuts and the order of the cuts are not counted, so the real number can be higher. The optimised cutting plan gives the exact number and the offcuts.
+# TODO
+UxFreeCardDxf = One DXF per part
+# TODO
+UxFreeCardText = These work without a licence and without the internet: the cut list and the bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part. Cutting plans, PDF reports and the rest open with the 7-day trial.
+# TODO
+UxFreeCardTitle = Free functions
+# TODO
+UxFreeCardTrial = Start the 7-day trial
+# TODO
+UxFreeCardTrialHint = All functions for 7 days. Needs the internet once.
+# TODO
+UxFreeCheck = Parts check
+# TODO
+UxFreeCheckOk = no findings
+# TODO
+UxFreeCutList = Cut list
+# TODO
+UxFreeDuplicate = same name, different size or material
+# TODO
+UxFreeFinding = Finding
+# TODO
+UxFreeGateExplanation = This export needs an active trial or licence. The free functions keep working: the cut list and bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part.
+# TODO
+UxFreeIntro = Free functions, they work without a licence: the cut list in Excel, the bars to order, a basic parts check and the basic purchased parts list.
+# TODO
+UxFreeMenu = Cut list and bars to order (free)…
+# TODO
+UxFreeNoLength = no length
+# TODO
+UxFreeNoMaterial = no material
+# TODO
+UxFreeNoThickness = no thickness
+# TODO
+UxFreePieces = Pieces
+# TODO
+UxFreeSave = Save Excel…
+# TODO
+UxFreeTitle = Cut list and bars to order
+# TODO
+UxFreeTooLong = a piece is longer than the bar
+# TODO
+UxFreeTotalM = Total length (m)
+# TODO
+UxFreeTrialFailedFormat = The 7-day trial could not be started: {0} The free functions keep working. Try again later, or enter a licence key.
+# TODO
+UxFreeUpdateOpen = The new version is on cadorix.com/download (opened in the browser).
 UxGColumnsReset = Obnovit výchozí
 UxGColumnsTable = Tabulka
 UxGDensityCompact = Kompaktní (více na stránku)
@@ -818,6 +874,7 @@ UxHLastCheckNever = nikdy
 UxHMachineFormat = Tento počítač: {0}
 UxHMachineIdCopied = ID počítače bylo zkopírováno do schránky.
 UxHManage = Spravovat předplatné
+UxHMenuCommunity = Dotazy a nápady (GitHub)…
 UxHMenuLicence = Licence…
 UxHOfflineDaysFormat = Funguje offline ještě dní: {0}
 UxHOfflineFormat = Připojte se k internetu do {0} dnů, abyste obnovili licenci
@@ -838,6 +895,7 @@ UxHStateTrialFormat = Zkušební verze – zbývá dní: {0}
 UxHStateTrialOneDay = Zkušební verze – zbývá 1 den
 UxHStatusGroup = Stav
 UxHTipLocked = Exporty vyžadují aktivní zkušební verzi nebo licenci
+UxHTipMenuCommunity = Položte dotaz, navrhněte funkci nebo se podívejte, k čemu CutOptimizer používají ostatní
 UxHTipMenuLicence = Zkušební verze, licenční klíč a předplatné
 UxHTrialStartedFormat = Zkušební verze spuštěna – {0}
 UxHWorking = Spojení s licenčním serverem…
@@ -1376,6 +1434,7 @@ UxRevAdded = Nové
 UxRevAngles = Úhly
 UxRevArticleNumber = Katalogové č.
 UxRevBannerFormat = Změny od exportu z {0}: {1}
+UxRevBannerSetting = Zobrazit změny po načtení
 UxRevCatProfile = Profil
 UxRevCatPurchased = Nakupovaný díl
 UxRevCatSheet = Plech
@@ -1405,6 +1464,7 @@ UxRevSize = Rozměr
 UxRevSummaryFormat = nové {0}, odebrané {1}, změněné {2}
 UxRevThickness = Tloušťka
 UxRevTipAccept = Uloží současný stav jako referenční bez exportu (např. dílna o změně už ví). Pruh zmizí, dokud se model znovu nezmění.
+UxRevTipBannerSetting = Žlutý pruh po Načíst model, když se model liší od posledního exportu. Vypněte ho, dokud ještě navrhujete; exporty dál ukládají referenci, takže ho lze znovu zapnout, než model půjde do dílny.
 UxRevTipPrint = Stránka „Změny od posledního exportu“ za specifikací materiálu v PDF a list „Změny“ v Excelu, jen když se něco změnilo.
 UxRevTipShow = Co se v modelu změnilo od posledního exportu: nové a odebrané pozice, změněná množství, délky, úhly, profily a materiály, plechy a nakupované díly.
 UxRevTitle = Změny od posledního exportu
@@ -1588,6 +1648,24 @@ UxTTipTable = Výsledek jako textová tabulka (jeden řádek na tyč nebo tabuli
 UxTTrayEmpty = tisknou se všechny sloupce
 UxTTrayTitle = Netiskne se:
 UxTWasteFormat = Odpad {0}
+UxTcBend = Seznam ohybů
+UxTcBendHint = Ohyby každého plechového dílu pro ohraňovací lis, jako PDF.
+UxTcDay1Text = Ve zkušební verzi jsou otevřené všechny funkce. Začínáme vás ve čtyřech krocích dovede k prvnímu nářezovému plánu, s vaším modelem nebo s přiloženou ukázkou.
+UxTcDay3Text = Kromě dělení tyčí můžete vyzkoušet i tohle. Když je model načtený, kliknutí funkci otevře:
+UxTcDayFormat = Zkušební verze: den {0} z {1}
+UxTcEndsTextFormat = Končí v {0}. Potom exporty (PDF, Excel, CSV a DXF) vyžadují licenci. Modely se dál načítají a vaše nastavení i sklad zůstávají v tomto počítači.
+UxTcEndsTodayTitle = Zkušební verze končí dnes
+UxTcEndsTomorrowTitle = Zkušební verze končí zítra
+UxTcLaser = DXF pro laser
+UxTcLaserHint = Rozvinuté tvary plechových dílů s ohybovými čarami, připravené pro laser.
+UxTcNest = Rozmístění dílů na tabule
+UxTcNestHint = Díly rozmístěné na vaše formáty tabulí a zbytky.
+UxTcNoSheets = Tento model nemá žádné plechové díly.
+UxTcSiteLicence = Licence na cadorix.com
+UxTcSiteMore = Více na cadorix.com
+UxTcSpec = Specifikace materiálu
+UxTcSpecHint = Profily, plechy a nakupované díly s nářezovým plánem v jednom PDF.
+UxTcTipClose = Zavřít. Tato karta se už nezobrazí.
 UxTipAddStock = Přidat řádek materiálu.
 UxTipCloseBanner = Skrýt tuto zprávu a ponechat načtená data.
 UxTipCsv = Uložit tuto tabulku jako soubor CSV.
@@ -1714,6 +1792,24 @@ UxUTipRollWholeBar = Kusy ohnuté do oblouku potřebují rovné konce, které za
 UxUTipRollWholeBarAuto = Při válcování celé tyče: oblouky každého poloměru a profilu se rozdělí do válcovaných tyčí; tyč, na které by bylo tak málo oblouků, že jejich samostatné válcování (každý se dvěma rovnými konci) spotřebuje méně materiálu, se neválcuje a její oblouky se válcují zvlášť. Vypnuto: každý oblouk je z válcované tyče.
 UxUWholeBarFormat = celá tyč, {0}
 UxUnassignedShortFormat = \sNepřiřazeno: {0} – zkontrolujte profily a materiál.
+# TODO
+UxV14FileName = File name of a part
+# TODO
+UxV14Folder = Folder for the DXF files of the parts
+# TODO
+UxV14FreeNote = Without a licence: one DXF per part with the cut contour and the bend lines. One DXF with all parts, engraving and the PDF cutting list are part of the licence.
+# TODO
+UxV14OnePerPart = One DXF per part (thickness, material and quantity in the file name)
+# TODO
+UxV14SavedFormat = Laser DXF saved: {0} files in {1}
+# TODO
+UxV14ThicknessFolders = One folder per thickness
+# TODO
+UxV14TipFileName = Template of the file name. Fields: {title} = the name from the engraving logic (drawing number and file name), {name} = file name, {drawing} = drawing number, {thickness}, {material}, {qty} = total quantity. Spaces become _, empty fields are left out, equal names get _2, _3. The line below shows the name of the first part.
+# TODO
+UxV14TipOnePerPart = Writes every part into its own DXF file with the part at 0,0: cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The quantity is the total of the loaded model. The PDF cutting list, when ticked, is saved in the same folder.
+# TODO
+UxV14TipThicknessFolders = Puts the files into subfolders such as "3mm"; when one thickness comes in several materials, one folder per material ("3mm_S235JR").
 UxWColDirection = Směr
 UxWColLength = Délka [mm]
 UxWColMeasure = Doraz [mm]
@@ -1763,6 +1859,58 @@ UxWTipRemnantsToStock = Přidá použitelné zbytky z posledního nástřihu do 
 UxWTipStages = Kolikrát se kus otočí a řeže znovu. 2: tabule se rozřeže na pásy a každý pás příčně na díly – nejjednodušší práce. 3: kusy pásu lze rozříznout ještě jednou. Bez omezení: nejlepší využití tabule, ale více otáčení. Díl menší než jeho kus dostane vždy ještě jeden ořezový řez.
 UxWTipTrim = Pás odříznutý ze všech čtyř okrajů tabule před řezáním dílů (čisté, pravoúhlé hrany). 0 = okraje tabule se použijí tak, jak jsou.
 UxWTrim = Oříznutí okrajů [mm]
+# TODO
+UxWdBroken = The view is shortened (break); the dimensions are true lengths.
+# TODO
+UxWdCutOutsFormat = Cut-outs: {0}
+# TODO
+UxWdCutsFormat = Cut angles: end 1 {0}°, end 2 {1}°
+# TODO
+UxWdFileName = workshop_drawings
+# TODO
+UxWdGroup = Sub-assembly
+# TODO
+UxWdHoles = Holes
+# TODO
+UxWdLength = Length
+# TODO
+UxWdMarks = Blue dashed: where parts are welded on (marking lines).
+# TODO
+UxWdMassPiece = Mass / pc
+# TODO
+UxWdMassTotal = Total mass
+# TODO
+UxWdMenu = Workshop drawings of profiles (PDF)
+# TODO
+UxWdMenuMake = Make PDF…
+# TODO
+UxWdNoGeometry = Holes and contours not read from the model: only length, section and cut angles.
+# TODO
+UxWdNoGeometryFormat = {0} pieces without holes and contours (body not found in the open model).
+# TODO
+UxWdNoSection = section unknown
+# TODO
+UxWdNotes = Notes
+# TODO
+UxWdOverflow = The piece does not fit the sheet at 1:250: choose a larger sheet.
+# TODO
+UxWdPieces = pcs
+# TODO
+UxWdProfile = Profile
+# TODO
+UxWdProject = Project
+# TODO
+UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
+# TODO
+UxWdSectionFormat = Section {0}
+# TODO
+UxWdSheetFormat = Sheet {0}
+# TODO
+UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+# TODO
+UxWdTitle = Workshop drawing
+# TODO
+UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
 UxWeldAssembly = Montáž na díl [min]
 UxWeldAssumedA = a předpokládáno (tloušťka stěny neznámá)
 UxWeldColJoints = Styky

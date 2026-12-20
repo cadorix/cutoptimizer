@@ -749,6 +749,62 @@ UxFTipMoveDown = 将字段下移。
 UxFTipMoveUp = 将字段上移（选项卡和报告中的顺序）。
 UxFTipRemoveField = 删除所选的自定义字段。内置字段不能删除，只能隐藏（关闭“在报告中”）。
 UxFUnmatchedFormat = 没有匹配字段的列：{0}
+# TODO
+UxFreeBannerPending = Free functions are active · the 7-day trial of everything else starts with your first export
+# TODO
+UxFreeBarM = Bar length (m)
+# TODO
+UxFreeBars = Bars to order
+# TODO
+UxFreeBarsCount = Bars
+# TODO
+UxFreeBarsNote = Estimate: total length divided by the bar length, rounded up. Saw kerf, offcuts and the order of the cuts are not counted, so the real number can be higher. The optimised cutting plan gives the exact number and the offcuts.
+# TODO
+UxFreeCardDxf = One DXF per part
+# TODO
+UxFreeCardText = These work without a licence and without the internet: the cut list and the bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part. Cutting plans, PDF reports and the rest open with the 7-day trial.
+# TODO
+UxFreeCardTitle = Free functions
+# TODO
+UxFreeCardTrial = Start the 7-day trial
+# TODO
+UxFreeCardTrialHint = All functions for 7 days. Needs the internet once.
+# TODO
+UxFreeCheck = Parts check
+# TODO
+UxFreeCheckOk = no findings
+# TODO
+UxFreeCutList = Cut list
+# TODO
+UxFreeDuplicate = same name, different size or material
+# TODO
+UxFreeFinding = Finding
+# TODO
+UxFreeGateExplanation = This export needs an active trial or licence. The free functions keep working: the cut list and bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part.
+# TODO
+UxFreeIntro = Free functions, they work without a licence: the cut list in Excel, the bars to order, a basic parts check and the basic purchased parts list.
+# TODO
+UxFreeMenu = Cut list and bars to order (free)…
+# TODO
+UxFreeNoLength = no length
+# TODO
+UxFreeNoMaterial = no material
+# TODO
+UxFreeNoThickness = no thickness
+# TODO
+UxFreePieces = Pieces
+# TODO
+UxFreeSave = Save Excel…
+# TODO
+UxFreeTitle = Cut list and bars to order
+# TODO
+UxFreeTooLong = a piece is longer than the bar
+# TODO
+UxFreeTotalM = Total length (m)
+# TODO
+UxFreeTrialFailedFormat = The 7-day trial could not be started: {0} The free functions keep working. Try again later, or enter a licence key.
+# TODO
+UxFreeUpdateOpen = The new version is on cadorix.com/download (opened in the browser).
 UxGColumnsReset = 恢复默认
 UxGColumnsTable = 表格
 UxGDensityCompact = 紧凑（每页更多）
@@ -818,6 +874,7 @@ UxHLastCheckNever = 从未
 UxHMachineFormat = 此计算机：{0}
 UxHMachineIdCopied = 计算机 ID 已复制到剪贴板。
 UxHManage = 管理订阅
+UxHMenuCommunity = 问题与想法 (GitHub)…
 UxHMenuLicence = 许可证…
 UxHOfflineDaysFormat = 还可离线使用 {0} 天
 UxHOfflineFormat = 请在 {0} 天内连接互联网以续期许可证
@@ -838,6 +895,7 @@ UxHStateTrialFormat = 试用 – 剩余 {0} 天
 UxHStateTrialOneDay = 试用 – 剩余 1 天
 UxHStatusGroup = 状态
 UxHTipLocked = 导出需要有效的试用或许可证
+UxHTipMenuCommunity = 提出问题、建议功能，或看看其他人如何使用 CutOptimizer
 UxHTipMenuLicence = 试用、许可证密钥和订阅
 UxHTrialStartedFormat = 试用已开始 – {0}
 UxHWorking = 正在连接许可证服务器…
@@ -1376,6 +1434,7 @@ UxRevAdded = 新增
 UxRevAngles = 角度
 UxRevArticleNumber = 型号
 UxRevBannerFormat = 自 {0} 导出以来的更改：{1}
+UxRevBannerSetting = 加载后显示更改
 UxRevCatProfile = 型材
 UxRevCatPurchased = 外购件
 UxRevCatSheet = 板件
@@ -1405,6 +1464,7 @@ UxRevSize = 尺寸
 UxRevSummaryFormat = 新增 {0}，删除 {1}，更改 {2}
 UxRevThickness = 厚度
 UxRevTipAccept = 将当前状态保存为基准而不导出（例如车间已知道该更改）。在模型再次更改之前，提示栏会消失。
+UxRevTipBannerSetting = 当模型与上次导出不同时，“加载模型”后显示的黄色横幅。仍在设计时可将其关闭；导出仍会保存基准，因此在模型交给车间之前可以重新打开。
 UxRevTipPrint = 仅在有更改时，在 PDF 中材料清单之后添加“自上次导出以来的更改”页，在 Excel 中添加“更改”工作表。
 UxRevTipShow = 自上次导出以来模型中的更改：新增和删除的序号，更改的数量、长度、角度、型材和材料，板件和外购件。
 UxRevTitle = 自上次导出以来的更改
@@ -1588,6 +1648,24 @@ UxTTipTable = 以文本表格显示结果（每根原料或每张板材一行）
 UxTTrayEmpty = 所有列都会打印
 UxTTrayTitle = 不打印：
 UxTWasteFormat = 废料 {0}
+UxTcBend = 折弯清单
+UxTcBendHint = 供折弯机使用的各钣金零件折弯信息，PDF 格式。
+UxTcDay1Text = 试用期间可使用全部功能。“入门”通过四个步骤带您完成第一份下料清单，可使用您自己的模型或自带示例。
+UxTcDay3Text = 除了型材下料，您还可以试试以下功能。加载模型后，单击即可打开：
+UxTcDayFormat = 试用第 {0} 天（共 {1} 天）
+UxTcEndsTextFormat = 试用于 {0} 结束。之后导出（PDF、Excel、CSV 和 DXF）需要许可证。模型仍可加载，您的设置和库存会保留在此电脑上。
+UxTcEndsTodayTitle = 试用今天结束
+UxTcEndsTomorrowTitle = 试用明天结束
+UxTcLaser = 激光 DXF
+UxTcLaserHint = 钣金零件的展开图及折弯线，可直接用于激光切割。
+UxTcNest = 板材排样
+UxTcNestHint = 零件排布在您的板材规格和余料上。
+UxTcNoSheets = 此模型没有钣金零件。
+UxTcSiteLicence = 许可证：cadorix.com
+UxTcSiteMore = 更多信息：cadorix.com
+UxTcSpec = 材料清单
+UxTcSpecHint = 型材、板材和外购件连同下料清单合并在一份 PDF 中。
+UxTcTipClose = 关闭。此卡片不会再显示。
 UxTipAddStock = 添加库存行。
 UxTipCloseBanner = 隐藏此消息并保留已加载的数据。
 UxTipCsv = 将此表格保存为 CSV 文件。
@@ -1714,6 +1792,24 @@ UxUTipRollWholeBar = 沿圆弧弯曲的零件需要滚弯机无法弯曲的直�
 UxUTipRollWholeBarAuto = 滚弯整根原料时：每种半径和型材的圆弧分配到滚弯后的原料上；若某根原料上的圆弧太少，单独滚弯（每段圆弧带两个直段）反而更省材料，则该原料不滚弯，其圆弧改为单独滚弯。关闭：所有圆弧都取自滚弯后的原料。
 UxUWholeBarFormat = 整根原料，{0}
 UxUnassignedShortFormat = \s未分配：{0} – 请检查型材和库存。
+# TODO
+UxV14FileName = File name of a part
+# TODO
+UxV14Folder = Folder for the DXF files of the parts
+# TODO
+UxV14FreeNote = Without a licence: one DXF per part with the cut contour and the bend lines. One DXF with all parts, engraving and the PDF cutting list are part of the licence.
+# TODO
+UxV14OnePerPart = One DXF per part (thickness, material and quantity in the file name)
+# TODO
+UxV14SavedFormat = Laser DXF saved: {0} files in {1}
+# TODO
+UxV14ThicknessFolders = One folder per thickness
+# TODO
+UxV14TipFileName = Template of the file name. Fields: {title} = the name from the engraving logic (drawing number and file name), {name} = file name, {drawing} = drawing number, {thickness}, {material}, {qty} = total quantity. Spaces become _, empty fields are left out, equal names get _2, _3. The line below shows the name of the first part.
+# TODO
+UxV14TipOnePerPart = Writes every part into its own DXF file with the part at 0,0: cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The quantity is the total of the loaded model. The PDF cutting list, when ticked, is saved in the same folder.
+# TODO
+UxV14TipThicknessFolders = Puts the files into subfolders such as "3mm"; when one thickness comes in several materials, one folder per material ("3mm_S235JR").
 UxWColDirection = 方向
 UxWColLength = 长度 [mm]
 UxWColMeasure = 挡块 [mm]
@@ -1763,6 +1859,58 @@ UxWTipRemnantsToStock = 将上次排料的可用余料添加到板材库存（�
 UxWTipStages = 料块被转向并再次切割的次数。2：板材切成条料，每条再横切成零件 – 最简单。3：条料上的料块可以再切一次。不限：板材利用率最高，但转向更多。小于其料块的零件总会再多一次修边切割。
 UxWTipTrim = 切割零件前从板材四边切掉的条料（边缘整齐、垂直）。0 = 直接使用板材原边。
 UxWTrim = 修边 [mm]
+# TODO
+UxWdBroken = The view is shortened (break); the dimensions are true lengths.
+# TODO
+UxWdCutOutsFormat = Cut-outs: {0}
+# TODO
+UxWdCutsFormat = Cut angles: end 1 {0}°, end 2 {1}°
+# TODO
+UxWdFileName = workshop_drawings
+# TODO
+UxWdGroup = Sub-assembly
+# TODO
+UxWdHoles = Holes
+# TODO
+UxWdLength = Length
+# TODO
+UxWdMarks = Blue dashed: where parts are welded on (marking lines).
+# TODO
+UxWdMassPiece = Mass / pc
+# TODO
+UxWdMassTotal = Total mass
+# TODO
+UxWdMenu = Workshop drawings of profiles (PDF)
+# TODO
+UxWdMenuMake = Make PDF…
+# TODO
+UxWdNoGeometry = Holes and contours not read from the model: only length, section and cut angles.
+# TODO
+UxWdNoGeometryFormat = {0} pieces without holes and contours (body not found in the open model).
+# TODO
+UxWdNoSection = section unknown
+# TODO
+UxWdNotes = Notes
+# TODO
+UxWdOverflow = The piece does not fit the sheet at 1:250: choose a larger sheet.
+# TODO
+UxWdPieces = pcs
+# TODO
+UxWdProfile = Profile
+# TODO
+UxWdProject = Project
+# TODO
+UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
+# TODO
+UxWdSectionFormat = Section {0}
+# TODO
+UxWdSheetFormat = Sheet {0}
+# TODO
+UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+# TODO
+UxWdTitle = Workshop drawing
+# TODO
+UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
 UxWeldAssembly = 每个零件的装配时间 [min]
 UxWeldAssumedA = 假定的 a（壁厚未知）
 UxWeldColJoints = 接头

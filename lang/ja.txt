@@ -749,6 +749,62 @@ UxFTipMoveDown = フィールドを下へ移動します。
 UxFTipMoveUp = フィールドを上へ移動します（タブとレポートでの順序）。
 UxFTipRemoveField = 選択したユーザー定義フィールドを削除します。組み込みフィールドは削除できず、非表示（レポートに表示をオフ）にのみできます。
 UxFUnmatchedFormat = 対応するフィールドがない列：{0}
+# TODO
+UxFreeBannerPending = Free functions are active · the 7-day trial of everything else starts with your first export
+# TODO
+UxFreeBarM = Bar length (m)
+# TODO
+UxFreeBars = Bars to order
+# TODO
+UxFreeBarsCount = Bars
+# TODO
+UxFreeBarsNote = Estimate: total length divided by the bar length, rounded up. Saw kerf, offcuts and the order of the cuts are not counted, so the real number can be higher. The optimised cutting plan gives the exact number and the offcuts.
+# TODO
+UxFreeCardDxf = One DXF per part
+# TODO
+UxFreeCardText = These work without a licence and without the internet: the cut list and the bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part. Cutting plans, PDF reports and the rest open with the 7-day trial.
+# TODO
+UxFreeCardTitle = Free functions
+# TODO
+UxFreeCardTrial = Start the 7-day trial
+# TODO
+UxFreeCardTrialHint = All functions for 7 days. Needs the internet once.
+# TODO
+UxFreeCheck = Parts check
+# TODO
+UxFreeCheckOk = no findings
+# TODO
+UxFreeCutList = Cut list
+# TODO
+UxFreeDuplicate = same name, different size or material
+# TODO
+UxFreeFinding = Finding
+# TODO
+UxFreeGateExplanation = This export needs an active trial or licence. The free functions keep working: the cut list and bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part.
+# TODO
+UxFreeIntro = Free functions, they work without a licence: the cut list in Excel, the bars to order, a basic parts check and the basic purchased parts list.
+# TODO
+UxFreeMenu = Cut list and bars to order (free)…
+# TODO
+UxFreeNoLength = no length
+# TODO
+UxFreeNoMaterial = no material
+# TODO
+UxFreeNoThickness = no thickness
+# TODO
+UxFreePieces = Pieces
+# TODO
+UxFreeSave = Save Excel…
+# TODO
+UxFreeTitle = Cut list and bars to order
+# TODO
+UxFreeTooLong = a piece is longer than the bar
+# TODO
+UxFreeTotalM = Total length (m)
+# TODO
+UxFreeTrialFailedFormat = The 7-day trial could not be started: {0} The free functions keep working. Try again later, or enter a licence key.
+# TODO
+UxFreeUpdateOpen = The new version is on cadorix.com/download (opened in the browser).
 UxGColumnsReset = 既定に戻す
 UxGColumnsTable = 表
 UxGDensityCompact = コンパクト（1 ページに多く）
@@ -818,6 +874,7 @@ UxHLastCheckNever = なし
 UxHMachineFormat = このコンピューター：{0}
 UxHMachineIdCopied = マシン ID をクリップボードにコピーしました。
 UxHManage = サブスクリプションを管理
+UxHMenuCommunity = 質問とアイデア (GitHub)…
 UxHMenuLicence = ライセンス…
 UxHOfflineDaysFormat = あと {0} 日間オフラインで使用できます
 UxHOfflineFormat = ライセンスを更新するため、{0} 日以内にインターネットに接続してください
@@ -838,6 +895,7 @@ UxHStateTrialFormat = 試用 – 残り {0} 日
 UxHStateTrialOneDay = 試用 – 残り 1 日
 UxHStatusGroup = 状態
 UxHTipLocked = エクスポートには有効な試用版またはライセンスが必要です
+UxHTipMenuCommunity = 質問する、機能を提案する、他のユーザーの CutOptimizer の使い方を見る
 UxHTipMenuLicence = 試用、ライセンス キー、サブスクリプション
 UxHTrialStartedFormat = 試用を開始しました – {0}
 UxHWorking = ライセンス サーバーに接続中…
@@ -1376,6 +1434,7 @@ UxRevAdded = 新規
 UxRevAngles = 角度
 UxRevArticleNumber = 型番
 UxRevBannerFormat = {0} のエクスポート以降の変更：{1}
+UxRevBannerSetting = 読み込み後に変更を表示
 UxRevCatProfile = 形鋼
 UxRevCatPurchased = 購入品
 UxRevCatSheet = 板部品
@@ -1405,6 +1464,7 @@ UxRevSize = サイズ
 UxRevSummaryFormat = 新規 {0}、削除 {1}、変更 {2}
 UxRevThickness = 板厚
 UxRevTipAccept = エクスポートせずに現在の状態を基準として保存します（例：工場がすでに変更を把握している場合）。モデルが再び変更されるまでバナーは表示されません。
+UxRevTipBannerSetting = モデルが前回のエクスポートと異なる場合に「モデルを読み込む」の後に表示される黄色のバー。設計中はオフにしてください。エクスポートは引き続き基準を保存するため、モデルを工場に渡す前に再びオンにできます。
 UxRevTipPrint = 変更があった場合のみ、PDF の材料明細の後に「前回のエクスポート以降の変更」ページを、Excel に「変更点」シートを追加します。
 UxRevTipShow = 前回のエクスポート以降にモデルで変更された内容：追加・削除された番号、変更された数量、長さ、角度、形鋼と材質、板部品と購入品。
 UxRevTitle = 前回のエクスポート以降の変更
@@ -1588,6 +1648,24 @@ UxTTipTable = 結果をテキストの表で表示（定尺材または板材ご
 UxTTrayEmpty = すべての列が印刷されます
 UxTTrayTitle = 印刷しない：
 UxTWasteFormat = 廃材 {0}
+UxTcBend = 曲げリスト
+UxTcBendHint = プレスブレーキ用に、各板金部品の曲げを PDF で。
+UxTcDay1Text = 試用期間中はすべての機能を使用できます。「はじめに」の 4 つのステップで、ご自分のモデルまたは付属のサンプルから最初の切断リストを作成できます。
+UxTcDay3Text = 棒材の切断のほかに、次の機能も試せます。モデルを読み込んでいれば、クリックで機能が開きます:
+UxTcDayFormat = 試用 {1} 日中 {0} 日目
+UxTcEndsTextFormat = {0} に終了します。その後のエクスポート（PDF、Excel、CSV、DXF）にはライセンスが必要です。モデルは引き続き読み込めます。設定と在庫はこのコンピューターに残ります。
+UxTcEndsTodayTitle = 試用期間は本日終了します
+UxTcEndsTomorrowTitle = 試用期間は明日終了します
+UxTcLaser = レーザー DXF
+UxTcLaserHint = 板金部品の展開形状と曲げ線。そのままレーザーに使えます。
+UxTcNest = 板材のネスティング
+UxTcNestHint = 部品をお使いの板材サイズと端材に配置します。
+UxTcNoSheets = このモデルには板金部品がありません。
+UxTcSiteLicence = ライセンス: cadorix.com
+UxTcSiteMore = 詳しくは cadorix.com
+UxTcSpec = 材料明細
+UxTcSpecHint = 形鋼、板材、購入品を切断リストとともに 1 つの PDF に。
+UxTcTipClose = 閉じる。このカードは今後表示されません。
 UxTipAddStock = 在庫の行を追加します。
 UxTipCloseBanner = このメッセージを非表示にし、読み込んだデータは保持します。
 UxTipCsv = この表を CSV ファイルとして保存します。
@@ -1714,6 +1792,24 @@ UxUTipRollWholeBar = 円弧に曲げる部材には、ロール機が曲げら�
 UxUTipRollWholeBarAuto = 定尺材全体をロール曲げする場合：半径と形鋼ごとの円弧をロール曲げした定尺材に割り付けます。載る円弧が少なく、個別にロール曲げ（各円弧に直線端部 2 つ）した方が材料が少なくて済む定尺材はロール曲げせず、その円弧は個別にロール曲げします。オフ：すべての円弧をロール曲げした定尺材から取ります。
 UxUWholeBarFormat = 定尺材全体、{0}
 UxUnassignedShortFormat = \s未割り当て：{0} – 形鋼と在庫を確認してください。
+# TODO
+UxV14FileName = File name of a part
+# TODO
+UxV14Folder = Folder for the DXF files of the parts
+# TODO
+UxV14FreeNote = Without a licence: one DXF per part with the cut contour and the bend lines. One DXF with all parts, engraving and the PDF cutting list are part of the licence.
+# TODO
+UxV14OnePerPart = One DXF per part (thickness, material and quantity in the file name)
+# TODO
+UxV14SavedFormat = Laser DXF saved: {0} files in {1}
+# TODO
+UxV14ThicknessFolders = One folder per thickness
+# TODO
+UxV14TipFileName = Template of the file name. Fields: {title} = the name from the engraving logic (drawing number and file name), {name} = file name, {drawing} = drawing number, {thickness}, {material}, {qty} = total quantity. Spaces become _, empty fields are left out, equal names get _2, _3. The line below shows the name of the first part.
+# TODO
+UxV14TipOnePerPart = Writes every part into its own DXF file with the part at 0,0: cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The quantity is the total of the loaded model. The PDF cutting list, when ticked, is saved in the same folder.
+# TODO
+UxV14TipThicknessFolders = Puts the files into subfolders such as "3mm"; when one thickness comes in several materials, one folder per material ("3mm_S235JR").
 UxWColDirection = 方向
 UxWColLength = 長さ [mm]
 UxWColMeasure = ストッパー [mm]
@@ -1763,6 +1859,58 @@ UxWTipRemnantsToStock = 前回のネスティングの使用可能な端材を�
 UxWTipStages = 材料を回して再度切断する回数。2: 板を帯に切り、各帯を横に切って部品にします（最も簡単）。3: 帯の各片をもう一度切断できます。制限なし: 板を最も有効に使えますが、回す回数が増えます。片より小さい部品には常にトリム切断が 1 回追加されます。
 UxWTipTrim = 部品を切る前に板の四辺から切り落とす帯（きれいで直角な端面）。0 = 板の端をそのまま使用します。
 UxWTrim = 端部トリム [mm]
+# TODO
+UxWdBroken = The view is shortened (break); the dimensions are true lengths.
+# TODO
+UxWdCutOutsFormat = Cut-outs: {0}
+# TODO
+UxWdCutsFormat = Cut angles: end 1 {0}°, end 2 {1}°
+# TODO
+UxWdFileName = workshop_drawings
+# TODO
+UxWdGroup = Sub-assembly
+# TODO
+UxWdHoles = Holes
+# TODO
+UxWdLength = Length
+# TODO
+UxWdMarks = Blue dashed: where parts are welded on (marking lines).
+# TODO
+UxWdMassPiece = Mass / pc
+# TODO
+UxWdMassTotal = Total mass
+# TODO
+UxWdMenu = Workshop drawings of profiles (PDF)
+# TODO
+UxWdMenuMake = Make PDF…
+# TODO
+UxWdNoGeometry = Holes and contours not read from the model: only length, section and cut angles.
+# TODO
+UxWdNoGeometryFormat = {0} pieces without holes and contours (body not found in the open model).
+# TODO
+UxWdNoSection = section unknown
+# TODO
+UxWdNotes = Notes
+# TODO
+UxWdOverflow = The piece does not fit the sheet at 1:250: choose a larger sheet.
+# TODO
+UxWdPieces = pcs
+# TODO
+UxWdProfile = Profile
+# TODO
+UxWdProject = Project
+# TODO
+UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
+# TODO
+UxWdSectionFormat = Section {0}
+# TODO
+UxWdSheetFormat = Sheet {0}
+# TODO
+UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+# TODO
+UxWdTitle = Workshop drawing
+# TODO
+UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
 UxWeldAssembly = 部品あたりの組立 [min]
 UxWeldAssumedA = a は仮定値（肉厚不明）
 UxWeldColJoints = 接合部

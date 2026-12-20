@@ -18,22 +18,23 @@ Cutting plans straight from the SOLIDWORKS model: 1D bar cutting for weldment pr
 
 - **Profiles (1D):** reads weldment cut lists or plain solid bodies (STEP imports too), groups identical pieces, and cuts them from purchased bars and remnants in stock. Mitre angles, kerf, allowance, minimum usable remnant, bent (rolled) profiles.
 - **Sheets (2D):** nests plates and sheet metal parts by true contour, as rectangles, or with guillotine cuts for panel saws and shears. Several sheet formats, remnants of any shape, defects on a sheet.
-- **Laser DXF:** real contours in mm 1:1, bend lines and engraving on their own layers, one DXF grouped by thickness, optional PDF cutting list.
+- **Laser DXF:** real contours in mm 1:1, bend lines and engraving on their own layers, one DXF grouped by thickness or one clean DXF per part, optional PDF cutting list.
 - **Saw files:** saw list as CSV and DSTV NC1 files with holes, cut-outs and marking.
+- **Workshop drawings of profiles:** one PDF sheet per piece with views, holes, cut-outs, mitres, dimensions and a title block, drawn from the model without a SOLIDWORKS drawing.
 - **Reports:** material specification and cutting plans as PDF and Excel, in 15 languages, with your company header and project data.
 - **Purchased parts:** Toolbox detection, bolts, nuts and washers with grade and coating, bearings, manufacturer and article number read from catalogue models (CADENAS, TraceParts) and remembered across projects, supplier and price.
 - **Stock:** bars and sheets with remnants, import from CSV or Excel, shared stock in a network folder.
 - **Material traceability (EN 1090):** heat and certificate type (2.2 / 3.1 / 3.2) per stock row, read from the certificate PDF, carried to remnants, written per model as PDF and Excel; rules for EN 1090, PED and ASME.
 - **Manufacturability check and bend list:** plates and sheet metal parts checked against your laser and press brake, with a bend list PDF for the press.
-- **AI agents:** 31 MCP tools for Claude Desktop, Claude Code, Cursor and any other MCP client.
+- **AI agents:** 32 MCP tools for Claude Desktop, Claude Code, Cursor and any other MCP client.
 
 The full description is in the [user manual](docs/manual.md). What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## Requirements and install
 
 - 64-bit Windows 10 or 11, SOLIDWORKS 2023, 2024, 2025 or 2026 (developed and tested on 2026), .NET Framework 4.8.
-- Download the setup from [cadorix.com](https://cadorix.com). The first click on **Load model** starts a 7 day trial with full function. Trial exports carry a TRIAL watermark.
-- After the trial the add-in still loads models and shows every result. Exports need a subscription.
+- Download the setup from [cadorix.com](https://cadorix.com). Without a licence the add-in loads models, shows every result and writes the cut list, the bars to order and the parts check to Excel and one DXF per part, free.
+- The first export that needs a licence starts a 7 day trial with full function. Trial exports carry a TRIAL watermark. After the trial the other exports need a subscription.
 
 ## MCP server for AI agents
 
@@ -68,7 +69,7 @@ Example requests:
 | `get_pieces`, `set_pieces` | Profile pieces and plates, exclude or change quantities |
 | `get_stock`, `set_stock`, `get_sheet_stock`, `set_sheet_stock`, `add_sheet_formats` | Bar and sheet stock |
 | `get_settings`, `set_settings`, `optimize`, `get_result` | Cutting settings and the cutting plan |
-| `export_report`, `export_laser_dxf`, `export_saw`, `export_3d_preview` | PDF, Excel, laser DXF, NC1, CSV, 3D preview |
+| `export_report`, `export_laser_dxf`, `export_saw`, `export_drawings`, `export_3d_preview` | PDF, Excel, laser DXF, NC1, CSV, workshop drawings, 3D preview |
 | `get_cut_list_items`, `set_cut_list_properties` | Cut-list descriptions and weight links |
 | `get_model_tree`, `get_property_rules`, `set_property_rules`, `apply_property_rules`, `revert_property_changes` | Drawing numbers and file properties from rules |
 | `compare_revision`, `import_project_info` | Changes since the last export, project data from ERP files |

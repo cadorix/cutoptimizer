@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 2.14
+
+- **Laser DXF, one file per part:** *One DXF per part* in the laser DXF dialog writes every plate and sheet-metal part of the model as its own clean DXF (part at 0,0, no labels), named from a template with the thickness, material and total quantity (`CX-2026-014-6_Ploca_3_3mm_S235JR_x12.dxf`), in one folder per thickness. Off by default; the single DXF with all parts works as before. See *Laser DXF export*.
+- **Workshop drawings of profiles (PDF):** *Export → Saw, NC1 and tube laser → Workshop drawings of profiles* writes one sheet per distinct profile piece with the views, holes, slots, cut-outs, copes, mitred ends, welded-on parts, ordinate dimensions from end 1, the section and a title block (A4 / A3 / A2, shortened views for long pieces). Drawn by the add-in from the same data as the NC1 files; no SOLIDWORKS drawing is made. AI agents: new tool `export_drawings`; 32 tools in all. See *Workshop drawings of profiles*.
+- **Free functions:** without a trial or a licence the add-in now loads models, writes the cut list, the bars to order, the basic purchased parts list and the parts check to Excel (*Export → Cut list and bars to order (free)…*) and exports one DXF per part (cut contour and bend lines). See *Free functions*.
+- **Changes since the last export can be switched off:** *Settings → Reports* (and the changes table) now has *Show the changes after loading* next to *Print the changes in the PDF and Excel*, so the banner and the changes page stay away while a model is still being drafted. See *Changes since the last export*.
+- **Trial starts later:** the 7-day trial starts with the first export that needs it (or from the card in the task pane), not when a model is loaded. Loading a model makes no network call. Without a licence, *Update* opens the download page on cadorix.com.
+- **Trial cards in the task pane:** during the 7-day trial, short cards for the first day (Getting started and the sample model), the third day (laser DXF, sheet nesting, material specification, bend list, each opening the function) and the day before the trial ends (when it ends, cadorix.com, Enter key). A closed card does not come back; nothing is sent from the add-in, and the cards never appear with a paid licence. See *Getting started and the sample model*.
+
 ## Version 2.13.1
 
 - **Fix:** reading the heat from a certificate PDF (Stock tab, or the AI tool `read_certificate`) could freeze SOLIDWORKS when a

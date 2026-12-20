@@ -206,7 +206,7 @@
   {
     "name": "export_laser_dxf",
     "title": "Export laser DXF",
-    "description": "Writes all plates and sheet-metal parts of the loaded model into one laser DXF (mm 1:1, closed contours; cut, bend lines, engraving and labels on separate layers), optionally with a PDF cutting list next to it. Default folder = the model's folder. An existing file is only replaced with overwrite: true. Needs a licence or trial.",
+    "description": "Writes all plates and sheet-metal parts of the loaded model into one laser DXF (mm 1:1, closed contours; cut, bend lines, engraving and labels on separate layers), optionally with a PDF cutting list next to it. With one_per_part: true every part gets its own clean DXF (part at 0,0, no labels) in the folder, named from file_name_template, in one subfolder per thickness. Default folder = the model's folder. An existing file is only replaced with overwrite: true. Needs a licence or trial.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -215,6 +215,9 @@
         "file_name": { "type": "string" },
         "pdf_cutting_list": { "type": "boolean", "description": "Also write the PDF cutting list (default: as in the settings)." },
         "pdf_only": { "type": "boolean", "default": false, "description": "Only the PDF cutting list, no DXF." },
+        "one_per_part": { "type": "boolean", "default": false, "description": "One DXF per part in the folder instead of one DXF with all parts." },
+        "file_name_template": { "type": "string", "description": "With one_per_part: file name of a part. Fields {title} {name} {drawing} {thickness} {material} {qty}; default as in the settings ({title}_{thickness}mm_{material}_x{qty})." },
+        "thickness_folders": { "type": "boolean", "description": "With one_per_part: one subfolder per thickness, e.g. 3mm (default: as in the settings)." },
         "overwrite": { "type": "boolean", "default": false }
       },
       "additionalProperties": false
@@ -267,6 +270,22 @@
       "additionalProperties": false
     },
     "annotations": { "readOnlyHint": true }
+  },
+  {
+    "name": "export_drawings",
+    "title": "Export workshop drawings of profiles",
+    "description": "Writes the workshop drawings of the bars of the last result as one PDF, one sheet per distinct piece (like single-part drawings): the views from the top, front, bottom and back to scale with holes, slots, cut-outs, notches, mitred ends and the footprints of welded parts (blue dashed), ordinate dimensions from end 1 and across each face, the overall length, hole sizes, the end section with its sizes, cut angles, notes and a title block (logo, company, project, position, profile, material, quantity, mass). Long pieces with nothing in the middle are shown broken; dimensions keep true values. The geometry is read from the open model as for the NC1 files (read only); no SOLIDWORKS drawing is made and the model is not changed. Needs an optimization result (optimize).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "folder": { "type": "string", "description": "Absolute folder (default: the folder of the model)." },
+        "path": { "type": "string", "description": "Full path of the PDF (instead of folder and file_name)." },
+        "file_name": { "type": "string" },
+        "format": { "type": "string", "enum": ["A4", "A3", "A2"], "description": "Sheet size (default: as chosen in the Export menu, A3). Not saved." },
+        "overwrite": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    }
   },
   {
     "name": "check_parts",

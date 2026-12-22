@@ -1,5 +1,22 @@
 # Changelog
 
+## Version 2.18
+
+- **Clearer material specification in the PDF:** four cards under the sheets table replace the lines of text: steel to order, net mass of steel, total with purchased goods, surface to treat. Without purchased goods there are three.
+- **Purchased goods:** one column *Name* with the note below it, no empty columns, values common to all rows printed once under the table, and a total row with the mass and the amount under their columns. The Excel sheet keeps all columns and gets the same total row, as numbers.
+- **Incomplete mass:** a star behind the number and a note naming the items without a mass, instead of `≥`.
+- **Numbers** in all tables of the specification are aligned to the right and written with the separators of the report language (`2.761,8` / `2,761.8`).
+- **Page breaks:** a long profiles or sheets table continues on the next page (the end of a table with more than about 35 rows used to be cut off), and the total row, the notes and the cards always stay with rows of their table.
+- Calculations, amounts and the answers of the AI tools are unchanged.
+
+## Version 2.17
+
+- **Cost of the material on the report:** price per bar, price per kg and total for the profiles, price per sheet and total for the sheets, each with a sum, and a cost summary at the end of the PDF and Excel specification: profiles, sheets, purchased goods, hot-dip galvanizing, totals without and with VAT. Material from stock is marked and not added; items without a price are named and the sums are marked as incomplete. Off by default (*Settings → Reports*). See *Cost of the material on the report*.
+- **Prices in the stock:** a bar takes a price per bar or per kg, a sheet a price per kg or per sheet; one price per kg can apply to all thicknesses.
+- **Hot-dip galvanizing** with a price per kg and a minimum order amount, based on the net mass of the made parts.
+- **Report for the workshop without prices**, from the *Export* menu or as a setting.
+- **AI agents:** the new prices and settings in `get_stock`, `set_stock`, `get_sheet_stock`, `set_sheet_stock`, `get_settings` and `set_settings`; `get_result` returns the same amounts as the report; `export_report` can leave out the prices.
+
 ## Version 2.16
 
 - **Surface for painting and galvanizing:** the perimeter is worked out for every profile name the add-in can give: a square bar `SQ 16` counted as 0 m², and tubes, angles and channels named with a wall thickness (`SHS 40x3`, `L 50x5`, `U 100x50x5`) came out too small. A name without usable sizes is measured on the section of the body, and a profile that still cannot be measured is named in the report instead of only a `≥`.

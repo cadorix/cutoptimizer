@@ -2,18 +2,19 @@
   {
     "name": "get_status",
     "title": "CutOptimizer status",
-    "description": "State of CutOptimizer inside SOLIDWORKS: add-in version, licence (Trial exports carry a TRIAL watermark), the active SOLIDWORKS document, the loaded model, counts of pieces and plates, whether the cutting result is current, and 'stock_storage': whether the stock is shared in a network folder (company licence), whether that folder can be reached and who changed it last. If a previous call is still running, says so; when such a call has finished, 'last_job' holds its result. Call this first.",
+    "description": "State of CutOptimizer inside SOLIDWORKS: add-in version, licence (Trial exports carry a TRIAL watermark), the active SOLIDWORKS document, the loaded model, counts of pieces and plates, whether the cutting result is current, 'body_check' (bodies in the model = pieces + plates + purchased + excluded + unclassified; tell the user about a 'warning'), and 'stock_storage': whether the stock is shared in a network folder (company licence), whether that folder can be reached and who changed it last. If a previous call is still running, says so; when such a call has finished, 'last_job' holds its result. Call this first.",
     "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
     "annotations": { "readOnlyHint": true }
   },
   {
     "name": "load_model",
     "title": "Load the active model",
-    "description": "Loads the part or assembly that is active in SOLIDWORKS into CutOptimizer (weldment cut lists, plates and sheet metal, purchased parts) and computes the cutting plan right away. Same as the 'Load model' button. Never opens, changes or saves the model; the user must have activated the model in SOLIDWORKS. Large assemblies can take minutes: if the answer says 'running', poll get_status. Undoes earlier exclusions.",
+    "description": "Loads the part or assembly that is active in SOLIDWORKS into CutOptimizer (weldment cut lists, plates and sheet metal, purchased parts) and computes the cutting plan right away. Same as the 'Load model' button. Never opens, changes or saves the model; the user must have activated the model in SOLIDWORKS. Large assemblies can take minutes: if the answer says 'running', poll get_status. Undoes earlier exclusions. If the answer has a 'warning' with saved_items_of_missing_model, hand-typed purchased items are saved for a model file that no longer exists: pass the warning on to the user and take them over only when they agree.",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "detection_mode": { "type": "string", "description": "How profiles are recognised, e.g. 'Auto' (default, as in the task pane). get_settings lists the allowed values." }
+        "detection_mode": { "type": "string", "description": "How profiles are recognised: 'Auto' (default) = weldment members from the cut lists, every other body by its geometry; 'CutList'; 'Geometry'. get_settings lists the allowed values." },
+        "take_over_items_from": { "type": "string", "description": "Only after the user agreed: 'from' of saved_items_of_missing_model in an earlier answer. Copies the hand-typed purchased items and quantities saved for that renamed or moved model file to this one; the old record stays." }
       },
       "additionalProperties": false
     }
@@ -37,7 +38,7 @@
   {
     "name": "set_pieces",
     "title": "Exclude / include pieces or change quantities",
-    "description": "Excludes profile pieces from the cutting plan (quantity 0), includes them again, or sets their quantity. Changes are temporary (until the next load_model) and never touch the SOLIDWORKS model. Select by ids, profile, material (* = wildcard) or all. Call optimize afterwards.",
+    "description": "Excludes profile pieces from the cutting plan (quantity 0), includes them again, or sets their quantity. Changes are temporary (until the next load_model) and never touch the SOLIDWORKS model. Select by ids, profile, material (* = wildcard) or all. Call optimize afterwards. Excluded pieces are printed at the end of the material specification with the reason.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -46,6 +47,7 @@
         "profile": { "type": "string" },
         "material": { "type": "string" },
         "all": { "type": "boolean", "description": "true = every piece (e.g. include all again)." },
+        "reason": { "type": "string", "description": "For exclude: why (e.g. already cut); printed next to the piece in the PDF and Excel. Ask the user or leave it out." },
         "quantity": { "type": "integer", "minimum": 0, "description": "For set_quantity: pieces per assembly." }
       },
       "required": ["action"],
@@ -163,6 +165,10 @@
         "common_line_cut": { "type": "boolean", "description": "Laser: rectangular parts share one cut." },
         "detection_mode": { "type": "string" },
         "report_language": { "type": "string", "description": "Language code of the reports, e.g. en, de, fr, it, es, hr." },
+        "narrow_plates": { "type": "string", "enum": ["Sheet", "Strip"], "description": "Narrow rectangular plates that are not weldment members: Sheet = nested on sheets (default), Strip = sawn from flat bar. Works from the next load_model on." },
+        "narrow_plate_ratio": { "type": "number", "minimum": 1, "maximum": 100, "description": "With Strip: length / width from which a plate is sawn from flat bar (default 3)." },
+        "show_purchased_prices": { "type": "boolean", "description": "Reports: supplier, price per unit and total of the purchased goods, with the sums without VAT, the VAT and with VAT." },
+        "vat_percent": { "type": "number", "minimum": 0, "maximum": 100, "description": "VAT rate of those sums (default 25)." },
         "traceability": { "type": "boolean", "description": "v2.13 material traceability switch (Stock tab): heat / certificate columns, heats asked when cutting is confirmed, record next to the model." },
         "traceability_rule": { "type": "string", "enum": ["Record", "En1090", "Ped", "Asme"], "description": "What the material documents must show when cutting is confirmed (missing ones are listed for the user): Record = nothing checked; En1090 = heat, certificate 2.2 (S235 / S275) or 3.1 (S355 and higher, stainless, aluminium); Ped = PED 2014/68/EU, EN 13445, AD 2000: heat and 3.1 / 3.2, heat engraved by the laser; Asme = ASME VIII Div. 1 / B31.3: heat and mill test report (MTR) or 3.1 / 3.2, heat engraved. A model with a traceability record gets its last rule back when loaded." }
       },
@@ -757,6 +763,7 @@
               "note": { "type": "string" },
               "quantity": { "type": "string", "description": "Whole number per assembly; on rows added by hand decimals and a unit are possible: '5 kg', '2.5 l'." },
               "supplier": { "type": "string", "description": "Where the part is bought; the supplier order gets one sheet per supplier." },
+              "web": { "type": "string", "description": "Web page of exactly this part at its manufacturer or supplier (https://..., at most 250 characters); the PDF and Excel links open it. Only a page you opened and checked; '' = none." },
               "price": { "type": "string", "description": "Purchase price per unit in the currency of the cost settings ('12.50'), '' = unknown. Only a price you found at a named source or the user gave you; it goes into the offer." },
               "name": { "type": "string", "description": "Only for rows added by hand: the name of the item." }
             },
@@ -773,6 +780,7 @@
               "name": { "type": "string" },
               "quantity": { "type": "string", "description": "Quantity per assembly, optionally with a unit: '5 kg', '2.5 l', '12 m'. Default 1." },
               "supplier": { "type": "string" },
+              "web": { "type": "string", "description": "Web page of the item (https://...)." },
               "price": { "type": "string" },
               "kind": { "type": "string" },
               "designation": { "type": "string" },

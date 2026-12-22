@@ -76,14 +76,14 @@ All lengths are in millimetres, even when CutOptimizer shows inches.
 
 | Tool | What it does |
 |---|---|
-| `get_status` | Version, licence, the active SOLIDWORKS document, the loaded model, whether the result is current, shared stock (`stock_storage`) |
-| `load_model` | Loads the active part or assembly (like *Load model*) and computes the cutting plan |
+| `get_status` | Version, licence, the active SOLIDWORKS document, the loaded model, whether the result is current, shared stock (`stock_storage`); v2.15: `body_check` (bodies in the model = pieces + plates + purchased + excluded + unclassified, purchased = all solid bodies of the purchased parts, with a `warning` when something is left over) |
+| `load_model` | Loads the active part or assembly (like *Load model*) and computes the cutting plan; v2.16: when purchased items or quantities typed by hand are saved for a model file that no longer exists (renamed or moved) the answer has a `warning` and `saved_items_of_missing_model`; `take_over_items_from` copies them after you agree |
 | `get_pieces` | Profile pieces (id, profile, material, length, angles, quantity) and plates |
-| `set_pieces` | Exclude, include, or set the quantity of pieces (by id, profile, material; `*` = wildcard) |
+| `set_pieces` | Exclude, include, or set the quantity of pieces (by id, profile, material; `*` = wildcard); v2.15: `reason` for excluded pieces, printed at the end of the material specification |
 | `get_stock` / `set_stock` | Bar stock: add, update, remove, set aside and put back (with a shared stock in a network folder: `storage`, merged with the other computers, read-only while the folder cannot be reached); v2.13: `heat` and `certificate` (PDF of the certificate 3.1) per row |
 | `get_sheet_stock` / `set_sheet_stock` | Sheet stock rows (v2.13: `heat`, `certificate` on update) |
 | `add_sheet_formats` | Standard metric or US formats, or your own sizes, per thickness and material |
-| `get_settings` / `set_settings` | Kerf, allowance, minimum remnant, cut angles, number of assemblies, sheet gap and margin, cutting method (contour, rectangles, guillotine), offcuts, common-line cuts, detection mode, report language |
+| `get_settings` / `set_settings` | Kerf, allowance, minimum remnant, cut angles, number of assemblies, sheet gap and margin, cutting method (contour, rectangles, guillotine), offcuts, common-line cuts, detection mode, report language; v2.15: narrow plates from a sheet or flat bar (`narrow_plates`, `narrow_plate_ratio`), purchased goods with prices (`show_purchased_prices`, `vat_percent`) |
 | `optimize` | Computes the cutting plan again |
 | `get_result` | Bars per profile with utilisation and waste, remnants, unassigned pieces, sheets with utilisation; `details` lists every cutting pattern |
 | `export_report` | PDF (material specification and cutting plans) or Excel; folder, file name, language. With *Cutting plan on the phone* switched on (v2.10) the PDF result has `plan_on_phone` (the page address, never the key) or a `warning` when publishing failed and the PDF has no QR code |
@@ -103,7 +103,7 @@ All lengths are in millimetres, even when CutOptimizer shows inches.
 | `compare_revision` | What changed since the last export of the model: new / removed positions, quantities, lengths, angles, profiles, materials, plates and purchased parts, with before and after (v2.10) |
 | `import_project_info` | Project data (project number, customer, work order …) from an ERP / PDM / spreadsheet file (CSV, XLSX, XML, JSON): a preview of which column fills which field, then `apply: true` writes the ticked values into the Project tab; `row` picks the project of a multi-row file, `columns` changes the mapping (v2.10) |
 | `get_purchased_parts` | v2.11: purchased parts of the Components tab with designation, article number, manufacturer, material, quality, finish, note and quantity; `sources` says where each catalogue value comes from (`property`, `name` = recognised in the file name, `model`, `typed`); supplier and price; `needs_check: true` lists only the rows whose data should be looked at or that contradict each other |
-| `set_purchased_parts` | v2.11: fills in or corrects those rows (e.g. manufacturer and article number the assistant looked up in a catalogue) and adds / removes goods that are not in the model (`add_items`, `remove_ids`), also supplier and price. A preview with before and after unless `apply: true`; the values are remembered like the ones you type |
+| `set_purchased_parts` | v2.11: fills in or corrects those rows (e.g. manufacturer and article number the assistant looked up in a catalogue) and adds / removes goods that are not in the model (`add_items`, `remove_ids`), also supplier, price and (v2.16) `web`, the page of the part that the links of the reports open. A preview with before and after unless `apply: true`; the values are remembered like the ones you type |
 
 Loading a large assembly can take minutes. The tool then answers *running*, and the agent calls `get_status` until the result is there.
 

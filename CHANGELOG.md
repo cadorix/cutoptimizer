@@ -1,5 +1,22 @@
 # Changelog
 
+## Version 2.16
+
+- **Surface for painting and galvanizing:** the perimeter is worked out for every profile name the add-in can give: a square bar `SQ 16` counted as 0 m², and tubes, angles and channels named with a wall thickness (`SHS 40x3`, `L 50x5`, `U 100x50x5`) came out too small. A name without usable sizes is measured on the section of the body, and a profile that still cannot be measured is named in the report instead of only a `≥`.
+- **Items of a renamed model are not lost:** purchased items and quantities typed by hand belong to the model file. When a model without items is loaded and items are saved for a file that no longer exists and had the same components, CutOptimizer asks whether to take them over; AI agents get the same warning from `load_model`. The old record stays, a *Save as* copy takes nothing from its original, and a drive or network folder that cannot be reached does not count as a missing file.
+- **Plate numbers on the sheet cutting plan:** every different plate has a short position number, the same on the drawing, in the legend, in the PDF and in Excel. A plate shows its name and size only when they fit completely; in the legend sizes are never cut and long names go to a second line. The part name is added only when the plates come from several parts, and a plate without a name is called for example *Plate 10 mm, 180 × 80*.
+- **Links to the manufacturer:** the links of the purchased goods in the PDF, Excel and the supplier order open the page of the part or of its manufacturer, never a web search. New column *Web page* on the Components tab for the exact page of a part.
+
+## Version 2.15
+
+- **Short pieces of hollow sections:** a stub shorter than its section (RHS 160x80x4, 120 mm) is recognised as the tube it is, with the right length, and is cut from the same bars as the other pieces. Before, it became a solid "120x80" with its own 6 m bar. Weldment data (length, profile) goes before the geometry, and an angle such as L100x100x10 is no longer taken for a beam with the same outer size.
+- **Narrow plates go to the sheets:** plates longer than about three times their width no longer become flat bars. Weldment flat bars stay bars, trapezoids and polygons are always nested. New setting *Narrow plates* (cut from a sheet / cut from flat bar, with the ratio).
+- **No body is left out silently:** the cut-list scan no longer stops after 10 seconds in parts with many cut-list folders (the cut list is updated once per part), and bodies that cannot be classified are listed with the reason, in the status, for AI agents and in the reports.
+- **Automatic detection:** weldment members from the cut lists and every other body by its geometry, with a check of the body count. See *Solid-body (bounding-box) detection*.
+- **Prices and VAT:** purchased goods with supplier, price per unit and total, and the sums without and with VAT, in the PDF and Excel (*Settings → Reports*). See *Prices and VAT on the specification*.
+- **Croatian letters in the PDF:** text with č, ć and đ is written in an embedded font, so the letters no longer overlap in PDF viewers that have no such letters in their own substitute for Helvetica ("Vruće cinčano").
+- **Excluded pieces on the specification:** pieces taken out with `set_pieces` are printed under *Excluded from the cutting plan*, with the reason.
+
 ## Version 2.14.1
 
 - **Workshop drawings can be hidden:** *Settings → Reports → Workshop drawings → Show in the Export menu* removes the item

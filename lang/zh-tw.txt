@@ -344,7 +344,6 @@ ThicknessShort = 厚度 [mm]
 ToPurchaseLegend = 需採購
 TopViewNoteFormat = 俯視圖：原料長度 × 截面邊長 {0} mm。×n = 沿 {1} mm 方向疊放 n 件。剖面線 = 廢料。
 Type = 類型
-UnassignedWarning = 部分零件無法分配。請檢查型材和原料長度。
 Unit = 單位
 UnlimitedNote = 0 = 不限
 UnmarkedMain = 無標記 = 總組合件的單個零件
@@ -363,6 +362,9 @@ UxArcConvert = 轉換為圓弧和直線
 UxArcTipCurves = 保持原樣：樣條曲線和橢圓保留為 SPLINE / ELLIPSE。圓弧：以相切圓弧（曲線平直處為直線）取代，切割平順，圖元數量遠少於線段。線段：以直線段取代。若雷射軟體無法正確讀取樣條曲線，請使用圓弧或線段。
 UxArcTipTolerance = 曲線與取代它的圓弧或線段之間的最大距離 (mm)。越小越精確，但圖元越多（通常為 0.01 到 0.1 mm）。選擇「保持原樣」時不使用。
 UxBAdvanced = 進階
+UxBcHuge = 大於任何棒材或板材(地面、基礎、建築?),重量不計入
+UxBcMassFormat = ,每件 {0} kg
+UxBcShaped = 捲圓、折彎或機加工零件,不在切割計畫中
 UxBFitToSection = 在原料截面內排布零件 (3D)
 UxBPlatesTab = 板件（零件）
 UxBStockProfiles = 型材 / 原料
@@ -493,6 +495,12 @@ UxCMassTypedTip = 手動輸入的質量（每件 kg）。刪除後恢復為從�
 UxCNewItem = 新項目
 UxCNoteTip = 所有所選列的備註文字（按 Enter 套用）。留空則清除備註。
 UxCOpenCatalog = 在型錄中開啟
+UxCostCutOutPrice = 孔和切口,每件價格
+UxCostShapedPrice = 捲圓、折彎和機加工零件,每公斤價格
+UxCostTipCutOutPrice = 僅用於匯入 STEP 模型的報價:帶孔或切口的型材按件計數並計價。0 = 該項保留在報價中但無價格。
+UxCostTipShapedPrice = 僅用於匯入 STEP 模型的報價:無法從棒材或平板切出的零件按重量計價,含材料和成形。0 = 該項保留在報價中但無價格。
+UxCostFormingPrice = 板材捲圓和折彎,每公斤價格
+UxCostTipFormingPrice = 僅用於匯入 STEP 模型的報價:切割後需要捲圓或折彎的板材按重量計價,僅含成形(材料已計入板材)。0 = 該項保留在報價中但無價格。
 UxCPDelete = 刪除
 UxCPDeleteConfirmFormat = 刪除公司預設「{0}」？頁面上的欄位保持不變。
 UxCPGroup = 公司預設
@@ -1195,6 +1203,14 @@ UxNoModel = 無模型
 UxOBulkAutoFormat = {0} 個板件的軋製方向設為自動。
 UxOBulkFreeFormat = {0} 個板件的軋製方向設為自由（無約束）。
 UxOConflict = ⚠ 雙向折彎 – 總折彎長度較大的方向優先
+UxOffCutOuts = 型材上的孔和切口
+UxOffCutOutsNote = 除鋸切外還需加工的零件
+UxOffNoMaterialFormat = {0} 件在模型中沒有材料,按鋼 (7850 kg/m³) 計算:請與客戶確認牌號。
+UxOffShaped = 捲圓、折彎和機加工零件
+UxOffShapedNoteFormat = 切割計畫外 {0} 件,模型淨重
+UxOffForming = 板材捲圓和折彎
+UxOffFormingNoteFormat = {0} 件,展開料淨重
+UxOffStepFormat = 數量讀取自匯入的模型 {0}。{1}
 UxOGrain = 軋製方向
 UxOGrainHeaderTip = 板件的軋製方向。按一下儲存格進行選擇；選擇多個板件（Ctrl / Shift）後右鍵：自由或自動。
 UxOGrainIgnoredFormat = \s⚠ 已忽略 {0} 個板件的軋製方向 – 沿軋製方向放不進任何板材：{1}。
@@ -1578,6 +1594,9 @@ UxSMenuPageHeader = 同時顯示在每頁頁首中
 UxSMenuRemove = 從報告中移除
 UxSMenuWidth = 寬度
 UxSNoSelection = 按一下一個欄位
+UxSelFollow = 在清單中顯示所選零件
+UxSelGroup = SOLIDWORKS 中的選取
+UxSelTipFollow = 在樹狀結構或圖形區域中選取零件、本體或面時，會在「零件」、「板件」或「零組件」分頁中選取對應的列。
 UxSpBarsFormat = 原料 {0}
 UxSpColumnsHint = PDF 中規格、說明和備註合併在「名稱」一欄。空白欄會省略，所有列都相同的值只在表格下方列印一次。Excel 保留所有欄位。
 UxSpGoodsFormat = 外購件 {0} kg
@@ -1624,6 +1643,18 @@ UxSSSaveFailedFormat = 變更無法儲存到共用庫存（{0}）。變更保留
 UxSSTipFolder = 公司授權的所有電腦都能寫入的網路資料夾，例如 \\\\server\\share\\CutOptimizer。空白 = 僅使用此電腦的庫存。
 UxSSampleValue = 範例文字
 UxSTablesHint = … 報告表格 …
+UxStepCheckFormat = ,{0} 件需檢查
+UxStepComplex = 面數過多,僅外形尺寸
+UxStepCut = 孔或切口,占材料的 {0:0.#} %
+UxStepCutsFormat = ,{0} 件帶孔或切口
+UxStepFlat = 不是平板(折彎、機加工或中空),僅外形尺寸
+UxStepLength = 自由曲線,長度為估算值
+UxStepMatchFormat = STEP:{1} 件中有 {0} 件一致
+UxStepNoMaterial = 模型中沒有材料,按鋼 (7850 kg/m³) 計算
+UxStepRead = 讀取為
+UxStepSection = 截面未識別,僅外形尺寸
+UxStepTitle = 需對照 STEP 模型檢查
+UxStepVolume = 體積與型材相差 {0:0.#} %
 UxSTipAutomatic = 欄位按欄位清單順序每列 6 個排列（與以前相同），寬度保持不變。
 UxSTipCell = 拖曳以移動 · 右鍵設定寬度和選項
 UxSTipChip = 不在報告中 - 拖到頁面上或按兩下
@@ -1781,7 +1812,7 @@ UxTipMenuLaser = 所有板件和鈑金件放在一個用於雷射的 DXF 中。
 UxTipMenuPdf = 材料清單和下料清單的 PDF。
 UxTipReload = 載入目前作用中的模型（替換已載入的資料）。
 UxTipSettings = 設定：公司、語言、報告、預設值、更新和授權。
-UxTipShowAllColumns = 同時顯示邊界框和標籤欄。
+UxTipShowAllColumns = 同時顯示邊界框欄。
 UxTipStatusDetails = 將滑鼠懸停在狀態列上可檢視全部詳細資訊。
 UxTipStepCheck = 第 2 步：在各頁籤中檢查零件、板件、零組件和庫存。結果自動計算。
 UxTipStepExport = 第 3 步：透過 匯出 ▾ 匯出 PDF、Excel、雷射 DXF 或板件 CSV。
@@ -1893,7 +1924,11 @@ UxUTipRollEnd = 彎曲件（或滾彎原料）每端滾彎機無法彎曲的直�
 UxUTipRollWholeBar = 沿圓弧彎曲的零件需要滾彎機無法彎曲的直段端部。關閉：每段圓弧單獨滾彎，兩側各留直段（滾彎後切掉）。開啟：整根原料滾彎到該半徑，只有原料兩端保持平直，圓弧從中切下 - 廢料更少，但只有半徑和型材相同的零件才能共用一根原料。
 UxUTipRollWholeBarAuto = 滾彎整根原料時：每種半徑和型材的圓弧分配到滾彎後的原料上；若某根原料上的圓弧太少，單獨滾彎（每段圓弧帶兩個直段）反而更省材料，則該原料不滾彎，其圓弧改為單獨滾彎。關閉：所有圓弧都取自滾彎後的原料。
 UxUWholeBarFormat = 整根原料，{0}
-UxUnassignedShortFormat = \s未分配：{0} – 請檢查型材和庫存。
+UxUnCheck = 請檢查型材和庫存
+UxUnNoBar = 沒有此型材和材料的原料
+UxUnTooFew = 庫存原料不足
+UxUnTooLongFormat = 長於最長的原料（{0}）
+UxUnassignedShortFormat = \s未分配：{0} 件 – {1}。
 # TODO
 UxV14FileName = File name of a part
 # TODO
@@ -2205,6 +2240,7 @@ Profile.T profile = T型鋼
 Profile.Flat bar = 扁鋼
 Profile.Round bar = 圓鋼
 Profile.Square bar = 方鋼
+Profile.I profile = I型鋼
 Profile.Other profile = 其他型材
 
 # ===== Angle =====

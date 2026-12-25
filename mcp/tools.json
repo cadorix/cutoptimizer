@@ -9,7 +9,7 @@
   {
     "name": "load_model",
     "title": "Load the active model",
-    "description": "Loads the part or assembly that is active in SOLIDWORKS into CutOptimizer (weldment cut lists, plates and sheet metal, purchased parts) and computes the cutting plan right away. Same as the 'Load model' button. Never opens, changes or saves the model; the user must have activated the model in SOLIDWORKS. Large assemblies can take minutes: if the answer says 'running', poll get_status. Undoes earlier exclusions. If the answer has a 'warning' with saved_items_of_missing_model, hand-typed purchased items are saved for a model file that no longer exists: pass the warning on to the user and take them over only when they agree.",
+    "description": "Loads the part or assembly that is active in SOLIDWORKS into CutOptimizer (weldment cut lists, plates and sheet metal, purchased parts) and computes the cutting plan right away. Same as the 'Load model' button. For an imported STEP model 'step_check' compares the bodies with the pieces: tell the user about 'to_check' and about pieces without a material (counted as steel). Its rolled, bent and machined parts are in 'unclassified_bodies' with 'mass_kg_each': they are not in the cutting plan and need a price of their own. Never opens, changes or saves the model; the user must have activated the model in SOLIDWORKS. Large assemblies can take minutes: if the answer says 'running', poll get_status. Undoes earlier exclusions. If the answer has a 'warning' with saved_items_of_missing_model, hand-typed purchased items are saved for a model file that no longer exists: pass the warning on to the user and take them over only when they agree.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -198,7 +198,7 @@
   {
     "name": "get_result",
     "title": "Cutting plan summary",
-    "description": "Summary of the current cutting plan: bars used per profile and length with utilisation and waste, usable remnants, unassigned pieces, sheets used per thickness with utilisation, unplaced plates. Bar and sheet rows have the unit price, price_per_kg, amount, from_stock (not part of the order, amount 0) and no_price; costs is the cost summary of the report without VAT, VAT and with VAT (same amounts as in the PDF and Excel). When costs.incomplete is true, the sums in costs.incomplete_sums are lower bounds (null = no price at all) and unpriced names what has no price: never present them as final, and pass on costs.note. details: true adds every cutting pattern.",
+    "description": "Summary of the current cutting plan: bars used per profile and length with utilisation and waste, usable remnants, unassigned pieces with the reason (longer than the longest bar, no bar for the profile and material, not enough bars in stock), sheets used per thickness with utilisation, unplaced plates. Bar and sheet rows have the unit price, price_per_kg, amount, from_stock (not part of the order, amount 0) and no_price; costs is the cost summary of the report without VAT, VAT and with VAT (same amounts as in the PDF and Excel). When costs.incomplete is true, the sums in costs.incomplete_sums are lower bounds (null = no price at all) and unpriced names what has no price: never present them as final, and pass on costs.note. details: true adds every cutting pattern.",
     "inputSchema": {
       "type": "object",
       "properties": { "details": { "type": "boolean", "default": false } },

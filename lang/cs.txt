@@ -344,7 +344,6 @@ ThicknessShort = Tloušťka [mm]
 ToPurchaseLegend = K nákupu
 TopViewNoteFormat = Pohled shora: délka tyče × strana průřezu {0} mm. ×n = n kusů naskládaných ve směru {1} mm. Šrafováno = odpad.
 Type = Druh
-UnassignedWarning = Některé kusy nebylo možné přiřadit. Zkontrolujte profily a délky materiálu.
 Unit = Jednotka
 UnlimitedNote = 0 = neomezeně
 UnmarkedMain = bez značky = samostatné díly hlavní sestavy
@@ -363,6 +362,9 @@ UxArcConvert = Převést na oblouky a úsečky
 UxArcTipCurves = Ponechat: spliny a elipsy zůstanou jako SPLINE / ELLIPSE. Oblouky: nahradí se tečnými oblouky (a úsečkami tam, kde je křivka rovná), plynule řezatelnými a s mnohem menším počtem entit než u úseček. Úsečky: nahradí se přímými úsečkami. Oblouky nebo úsečky použijte, když software laseru nečte spliny správně.
 UxArcTipTolerance = Největší vzdálenost v mm mezi křivkou a oblouky nebo úsečkami, které ji nahrazují. Menší = přesnější, ale více entit (obvykle 0,01 až 0,1 mm). Nepoužívá se s volbou „Ponechat beze změny“.
 UxBAdvanced = Rozšířené
+UxBcHuge = větší než jakákoli tyč nebo plech (podlaha, základ, budova?), hmotnost se nepočítá
+UxBcMassFormat = , {0} kg za kus
+UxBcShaped = válcovaný, ohýbaný nebo obráběný díl, není v řezném plánu
 UxBFitToSection = Umístit kusy do průřezu materiálu (3D)
 UxBPlatesTab = Plechy (díly)
 UxBStockProfiles = Profily / tyče
@@ -493,6 +495,12 @@ UxCMassTypedTip = Ručně zadaná hmotnost (kg na kus). Smazáním se vrátíte 
 UxCNewItem = Nová položka
 UxCNoteTip = Text poznámky pro všechny vybrané řádky (Enter ho použije). Ponechte prázdné pro vymazání poznámek.
 UxCOpenCatalog = Otevřít v katalogu
+UxCostCutOutPrice = Otvory a výřezy, cena za kus
+UxCostShapedPrice = Válcované, ohýbané a obráběné díly, cena za kg
+UxCostTipCutOutPrice = Jen pro nabídky z importovaných modelů STEP: profily s otvory nebo výřezy se počítají a oceňují po kusech. 0 = položka zůstane v nabídce bez ceny.
+UxCostTipShapedPrice = Jen pro nabídky z importovaných modelů STEP: díly, které nelze vyříznout z tyče nebo rovného plechu, se oceňují podle hmotnosti, materiál a tváření dohromady. 0 = položka zůstane v nabídce bez ceny.
+UxCostFormingPrice = Válcování a ohýbání plechů, cena za kg
+UxCostTipFormingPrice = Jen pro nabídky z importovaných modelů STEP: plechy, které se po řezání válcují nebo ohýbají, se oceňují podle hmotnosti, pouze tváření (materiál je v tabulích). 0 = položka zůstane v nabídce bez ceny.
 UxCPDelete = Odstranit
 UxCPDeleteConfirmFormat = Odstranit profil firmy „{0}“? Pole na stránce zůstanou beze změny.
 UxCPGroup = Profily firem
@@ -1195,6 +1203,14 @@ UxNoModel = žádný model
 UxOBulkAutoFormat = Směr válcování automatický pro plechy: {0}.
 UxOBulkFreeFormat = Směr válcování volný (bez omezení) pro plechy: {0}.
 UxOConflict = ⚠ Ohyby ve dvou směrech – rozhoduje směr s větší celkovou délkou ohybů
+UxOffCutOuts = Otvory a výřezy v profilech
+UxOffCutOutsNote = kusy s prací navíc kromě řezu pilou
+UxOffNoMaterialFormat = {0} kusů nemá v modelu materiál a počítá se jako ocel (7850 kg/m³): jakost potvrďte se zákazníkem.
+UxOffShaped = Válcované, ohýbané a obráběné díly
+UxOffShapedNoteFormat = {0} ks mimo řezný plán, čistá hmotnost z modelu
+UxOffForming = Válcování a ohýbání plechů
+UxOffFormingNoteFormat = {0} ks, čistá hmotnost rozvinutých plechů
+UxOffStepFormat = Množství jsou načtena z importovaného modelu {0}. {1}
 UxOGrain = Směr válcování
 UxOGrainHeaderTip = Směr válcování plechu. Klikněte na buňku pro výběr; vyberte více plechů (Ctrl / Shift) a klikněte pravým tlačítkem: volný nebo automatický.
 UxOGrainIgnoredFormat = \s⚠ Směr válcování ignorován pro plechy: {0} – ve směru válcování se nevejdou na žádnou tabuli: {1}.
@@ -1578,6 +1594,9 @@ UxSMenuPageHeader = Také v záhlaví každé stránky
 UxSMenuRemove = Odebrat ze sestavy
 UxSMenuWidth = Šířka
 UxSNoSelection = Klikněte na pole
+UxSelFollow = Zobrazit vybraný díl v seznamech
+UxSelGroup = Výběr v SOLIDWORKSu
+UxSelTipFollow = Díl, tělo nebo plocha vybraná ve stromu nebo v grafické oblasti označí svůj řádek na kartě Kusy, Plechy nebo Komponenty.
 UxSpBarsFormat = tyče {0}
 UxSpColumnsHint = V PDF jsou označení, popis a poznámka v jednom sloupci Název. Prázdné sloupce se vynechají a hodnota stejná ve všech řádcích se vytiskne jednou pod tabulkou. Excel zachová všechny sloupce.
 UxSpGoodsFormat = nakupované díly {0} kg
@@ -1624,6 +1643,18 @@ UxSSSaveFailedFormat = Změnu se nepodařilo uložit do sdíleného skladu ({0})
 UxSSTipFolder = Síťová složka, do které mohou zapisovat všechny počítače firemní licence, např. \\\\server\\share\\CutOptimizer. Prázdné = jen sklad tohoto počítače.
 UxSSampleValue = Ukázkový text
 UxSTablesHint = … tabulky sestavy …
+UxStepCheckFormat = , {0} ke kontrole
+UxStepComplex = mnoho ploch, jen vnější rozměr
+UxStepCut = otvory nebo výřezy, {0:0.#} % materiálu
+UxStepCutsFormat = , {0} s otvory nebo výřezy
+UxStepFlat = není rovný plech (ohnutý, obrobený nebo dutý), jen vnější rozměr
+UxStepLength = volná křivka, délka je odhad
+UxStepMatchFormat = STEP: odpovídá {0} z {1} kusů
+UxStepNoMaterial = v modelu bez materiálu, počítáno jako ocel (7850 kg/m³)
+UxStepRead = Načteno jako
+UxStepSection = průřez nerozpoznán, jen vnější rozměr
+UxStepTitle = Zkontrolovat podle modelu STEP
+UxStepVolume = objem se liší od profilu o {0:0.#} %
 UxSTipAutomatic = Pole se řadí do řádků po 6 v pořadí seznamu polí (jako dosud), šířky zůstanou.
 UxSTipCell = Přetažením přesunete · pravé tlačítko: šířka a možnosti
 UxSTipChip = Není v sestavě - přetáhněte na stránku nebo dvakrát klikněte
@@ -1781,7 +1812,7 @@ UxTipMenuLaser = Všechny plechy a plechové díly v jednom DXF pro laser.
 UxTipMenuPdf = Specifikace materiálu a nářezové plány jako PDF.
 UxTipReload = Načíst nyní aktivní model (nahradí načtená data).
 UxTipSettings = Nastavení: firma, jazyk, sestava, výchozí hodnoty, aktualizace a licence.
-UxTipShowAllColumns = Zobrazit i sloupce obalu a popisku.
+UxTipShowAllColumns = Zobrazit i sloupec obalu.
 UxTipStatusDetails = Najeďte na stavový řádek pro zobrazení všech podrobností.
 UxTipStepCheck = Krok 2: zkontrolujte kusy, plechy, komponenty a materiál na kartách. Výsledek se počítá automaticky.
 UxTipStepExport = Krok 3: exportujte PDF, Excel, DXF pro laser nebo CSV plechů přes Export ▾.
@@ -1893,7 +1924,11 @@ UxUTipRollEnd = Rovná délka na každém konci ohýbaného kusu (nebo válcovan
 UxUTipRollWholeBar = Kusy ohnuté do oblouku potřebují rovné konce, které zakružovačka nedokáže ohnout. Vypnuto: každý oblouk se válcuje zvlášť a dostane rovný konec na obou stranách (odřízne se po válcování). Zapnuto: celá tyč se zakruží na poloměr, rovné zůstanou jen konce tyče a oblouky se z ní vyřežou - méně odpadu, ale tyč sdílejí jen kusy se stejným poloměrem a profilem.
 UxUTipRollWholeBarAuto = Při válcování celé tyče: oblouky každého poloměru a profilu se rozdělí do válcovaných tyčí; tyč, na které by bylo tak málo oblouků, že jejich samostatné válcování (každý se dvěma rovnými konci) spotřebuje méně materiálu, se neválcuje a její oblouky se válcují zvlášť. Vypnuto: každý oblouk je z válcované tyče.
 UxUWholeBarFormat = celá tyč, {0}
-UxUnassignedShortFormat = \sNepřiřazeno: {0} – zkontrolujte profily a materiál.
+UxUnCheck = zkontrolujte profily a materiál
+UxUnNoBar = žádná tyč pro tento profil a materiál
+UxUnTooFew = málo tyčí na skladě
+UxUnTooLongFormat = delší než nejdelší tyč ({0})
+UxUnassignedShortFormat = \sNepřiřazeno: {0} ks – {1}.
 # TODO
 UxV14FileName = File name of a part
 # TODO
@@ -2205,6 +2240,7 @@ Profile.T profile = Profil T
 Profile.Flat bar = Plochá tyč
 Profile.Round bar = Kruhová tyč
 Profile.Square bar = Čtvercová tyč
+Profile.I profile = Profil I
 Profile.Other profile = Jiný profil
 
 # ===== Angle =====

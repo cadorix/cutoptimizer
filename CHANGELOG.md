@@ -1,5 +1,20 @@
 # Changelog
 
+## Version 2.19
+
+- **Offer from a STEP file:** an imported weldment is read as made parts instead of purchased goods, compared with the cutting plan and priced, with an item for holes and cut-outs in profiles and notes about the source file and missing materials. See *Offer from a STEP file*.
+- **Comparison with the STEP** as a quiet note in the status line, a list of the pieces to check in the material specification (PDF, Excel) and `step_check` for AI agents.
+- **Rolled and bent sheets** of an imported model (shells, cones, roof segments, ribbed panels) are recognised by their constant thickness and laid flat: blank size, quantity and true contour go to nesting and laser DXF, rolling and bending is an item of the offer.
+- **Flanged rings, dished ends, castings and machined parts** of an imported model no longer order whole bars: they are listed with their real mass and are an item in kg in the offer.
+- **American sections** W, M, S, HP, C and MC (ASTM A6, 414 sizes) are recognised by their geometry and named as in the tables.
+- **Beams, channels and angles with holes, notches or copes** keep their profile name; before, they were listed by their outside size.
+- **Parts of an imported model without a material** are counted as steel until a material is typed.
+- **Inch sizes** such as 9.525 or 31.75 mm always get the same name, so equal pieces are no longer split into two profiles.
+- **Pieces on no bar:** the status line and the warning say how many pieces it is (before: rows) and why: longer than the longest bar (with its length), no bar for the profile and material, or not enough bars in stock. AI agents get the same reason.
+- **Selection in both directions:** a part, body or face selected in the FeatureManager tree or in the graphics area selects its row on the *Pieces*, *Plates* or *Components* tab and brings that tab to the front (so far only a click on a row selected the part in the model). A tab that already lists the part stays in front; a sub-assembly selects the rows of all its parts. SOLIDWORKS folds an unpinned Task Pane away at a click in the model: pin it (the pin in its top right corner) to see the row at once, otherwise the row is selected when the pane is opened again. It can be switched off in *Settings → General*.
+- **Pieces tab:** the *Label* column with the part (and cut-list item) every row belongs to is always shown, right after the profile; *Show all columns* now adds only the bounding box.
+- **Equal plates of several parts** in one row are all selected in the model, not only the first one.
+
 ## Version 2.18
 
 - **Clearer material specification in the PDF:** four cards under the sheets table replace the lines of text: steel to order, net mass of steel, total with purchased goods, surface to treat. Without purchased goods there are three.

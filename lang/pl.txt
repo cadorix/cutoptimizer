@@ -344,7 +344,6 @@ ThicknessShort = Grubość [mm]
 ToPurchaseLegend = Do zakupu
 TopViewNoteFormat = Widok z góry: długość sztangi × bok przekroju {0} mm. ×n = n elementów ułożonych w kierunku {1} mm. Kreskowanie = odpad.
 Type = Rodzaj
-UnassignedWarning = Niektórych elementów nie udało się przydzielić. Sprawdź profile i długości materiału.
 Unit = Jednostka
 UnlimitedNote = 0 = bez ograniczeń
 UnmarkedMain = bez znaku = pojedyncze części złożenia głównego
@@ -363,6 +362,9 @@ UxArcConvert = Zamień na łuki i odcinki
 UxArcTipCurves = Pozostaw: splajny i elipsy pozostają jako SPLINE / ELLIPSE. Łuki: są zastępowane stycznymi łukami (i odcinkami tam, gdzie krzywa jest prosta) – płynne cięcie i znacznie mniej elementów niż przy odcinkach. Odcinki: są zastępowane prostymi odcinkami. Użyj łuków lub odcinków, jeśli oprogramowanie lasera nie odczytuje poprawnie splajnów.
 UxArcTipTolerance = Największa odległość w mm między krzywą a zastępującymi ją łukami lub odcinkami. Mniejsza = dokładniej, ale więcej elementów (zwykle od 0,01 do 0,1 mm). Nie dotyczy opcji "Pozostaw bez zmian".
 UxBAdvanced = Zaawansowane
+UxBcHuge = większe niż jakikolwiek pręt lub arkusz (podłoga, fundament, budynek?), masa nie jest liczona
+UxBcMassFormat = , {0} kg za sztukę
+UxBcShaped = część walcowana, gięta lub obrabiana, poza planem cięcia
 UxBFitToSection = Umieść elementy w przekroju materiału (3D)
 UxBPlatesTab = Blachy (części)
 UxBStockProfiles = Profile / sztangi
@@ -493,6 +495,12 @@ UxCMassTypedTip = Masa wpisana ręcznie (kg na sztukę). Usuń ją, aby wrócić
 UxCNewItem = Nowa pozycja
 UxCNoteTip = Tekst uwagi dla wszystkich zaznaczonych wierszy (Enter zatwierdza). Zostaw puste, aby wyczyścić uwagi.
 UxCOpenCatalog = Otwórz w katalogu
+UxCostCutOutPrice = Otwory i wycięcia, cena za sztukę
+UxCostShapedPrice = Części walcowane, gięte i obrabiane, cena za kg
+UxCostTipCutOutPrice = Tylko dla ofert z importowanych modeli STEP: profile z otworami lub wycięciami są liczone i wyceniane za sztukę. 0 = pozycja zostaje w ofercie bez ceny.
+UxCostTipShapedPrice = Tylko dla ofert z importowanych modeli STEP: części, których nie można wyciąć z pręta ani płaskiego arkusza, są wyceniane według masy, materiał i formowanie razem. 0 = pozycja zostaje w ofercie bez ceny.
+UxCostFormingPrice = Walcowanie i gięcie blach, cena za kg
+UxCostTipFormingPrice = Tylko dla ofert z importowanych modeli STEP: blachy walcowane lub gięte po cięciu są wyceniane według masy, samo formowanie (materiał jest w arkuszach). 0 = pozycja pozostaje w ofercie bez ceny.
 UxCPDelete = Usuń
 UxCPDeleteConfirmFormat = Usunąć profil firmy „{0}”? Pola na stronie pozostaną bez zmian.
 UxCPGroup = Profile firm
@@ -1195,6 +1203,14 @@ UxNoModel = brak modelu
 UxOBulkAutoFormat = Kierunek walcowania automatyczny dla blach: {0}.
 UxOBulkFreeFormat = Kierunek walcowania dowolny (bez ograniczeń) dla blach: {0}.
 UxOConflict = ⚠ Gięcia w dwóch kierunkach – wygrywa kierunek z większą łączną długością gięć
+UxOffCutOuts = Otwory i wycięcia w profilach
+UxOffCutOutsNote = elementy z obróbką poza cięciem piłą
+UxOffNoMaterialFormat = {0} elementów nie ma materiału w modelu i jest liczonych jako stal (7850 kg/m³): gatunek należy potwierdzić z klientem.
+UxOffShaped = Części walcowane, gięte i obrabiane
+UxOffShapedNoteFormat = {0} szt. poza planem cięcia, masa netto z modelu
+UxOffForming = Walcowanie i gięcie blach
+UxOffFormingNoteFormat = {0} szt., masa netto rozwinięć
+UxOffStepFormat = Ilości odczytano z zaimportowanego modelu {0}. {1}
 UxOGrain = Kierunek walcowania
 UxOGrainHeaderTip = Kierunek walcowania blachy. Kliknij komórkę, aby go wybrać; zaznacz kilka blach (Ctrl / Shift) i kliknij prawym przyciskiem: dowolny lub automatyczny.
 UxOGrainIgnoredFormat = \s⚠ Kierunek walcowania pominięty dla blach: {0} – nie mieszczą się na żadnym arkuszu w kierunku walcowania: {1}.
@@ -1578,6 +1594,9 @@ UxSMenuPageHeader = Także w nagłówku każdej strony
 UxSMenuRemove = Usuń z raportu
 UxSMenuWidth = Szerokość
 UxSNoSelection = Kliknij pole
+UxSelFollow = Pokaż wybraną część na listach
+UxSelGroup = Wybór w SOLIDWORKS
+UxSelTipFollow = Część, obiekt lub ściana wybrane w drzewie albo w obszarze graficznym zaznaczają swój wiersz na karcie Elementy, Blachy lub Komponenty.
 UxSpBarsFormat = sztangi {0}
 UxSpColumnsHint = W PDF oznaczenie, opis i uwaga są w jednej kolumnie Nazwa. Puste kolumny są pomijane, a wartość jednakowa we wszystkich wierszach jest drukowana raz pod tabelą. Excel zachowuje wszystkie kolumny.
 UxSpGoodsFormat = części kupowane {0} kg
@@ -1624,6 +1643,18 @@ UxSSSaveFailedFormat = Nie udało się zapisać zmiany we wspólnym magazynie ({
 UxSSTipFolder = Folder sieciowy, do którego mogą zapisywać wszystkie komputery licencji firmowej, np. \\\\server\\share\\CutOptimizer. Puste = tylko magazyn tego komputera.
 UxSSampleValue = Przykładowy tekst
 UxSTablesHint = … tabele raportu …
+UxStepCheckFormat = , {0} do sprawdzenia
+UxStepComplex = wiele ścian, tylko wymiar zewnętrzny
+UxStepCut = otwory lub wycięcia, {0:0.#} % materiału
+UxStepCutsFormat = , {0} z otworami lub wycięciami
+UxStepFlat = to nie płaska blacha (gięta, obrabiana lub pusta), tylko wymiar zewnętrzny
+UxStepLength = krzywa swobodna, długość szacunkowa
+UxStepMatchFormat = STEP: zgodnych {0} z {1} elementów
+UxStepNoMaterial = brak materiału w modelu, liczone jako stal (7850 kg/m³)
+UxStepRead = Odczytano jako
+UxStepSection = przekrój nierozpoznany, tylko wymiar zewnętrzny
+UxStepTitle = Do sprawdzenia z modelem STEP
+UxStepVolume = objętość różni się od profilu o {0:0.#} %
 UxSTipAutomatic = Pola układają się w wiersze po 6 w kolejności listy pól (jak dotychczas), szerokości są zachowywane.
 UxSTipCell = Przeciągnij, aby przenieść · prawy przycisk: szerokość i opcje
 UxSTipChip = Nie w raporcie - przeciągnij na stronę lub kliknij dwukrotnie
@@ -1781,7 +1812,7 @@ UxTipMenuLaser = Wszystkie blachy i części z blachy w jednym DXF do lasera.
 UxTipMenuPdf = Specyfikacja materiałów i listy cięcia jako PDF.
 UxTipReload = Wczytaj obecnie aktywny model (zastępuje wczytane dane).
 UxTipSettings = Ustawienia: firma, język, raport, wartości domyślne, aktualizacje i licencja.
-UxTipShowAllColumns = Pokaż także kolumny obrysu i etykiety.
+UxTipShowAllColumns = Pokaż także kolumnę obrysu.
 UxTipStatusDetails = Wskaż wiersz stanu, aby zobaczyć wszystkie szczegóły.
 UxTipStepCheck = Krok 2: sprawdź elementy, blachy, komponenty i materiał w zakładkach. Wynik jest obliczany automatycznie.
 UxTipStepExport = Krok 3: eksportuj PDF, Excel, DXF do lasera lub CSV blach przez Eksport ▾.
@@ -1893,7 +1924,11 @@ UxUTipRollEnd = Prosta długość na każdym końcu elementu giętego (lub walco
 UxUTipRollWholeBar = Elementy gięte po łuku potrzebują prostych końców, których walcarka nie może wygiąć. Wyłączone: każdy łuk jest walcowany osobno i otrzymuje prosty koniec po obu stronach (odcinany po walcowaniu). Włączone: cała sztanga jest walcowana na promień, tylko końce sztangi pozostają proste, a łuki są z niej wycinane - mniej odpadu, ale sztangę dzielą tylko elementy o tym samym promieniu i profilu.
 UxUTipRollWholeBarAuto = Przy walcowaniu całej sztangi: łuki każdego promienia i profilu są rozkładane na walcowane sztangi; sztanga, na której byłoby tak mało łuków, że walcowanie ich osobno (każdy z dwoma prostymi końcami) zużywa mniej materiału, nie jest walcowana, a jej łuki walcuje się osobno. Wył.: każdy łuk pochodzi z walcowanej sztangi.
 UxUWholeBarFormat = cała sztanga, {0}
-UxUnassignedShortFormat = \sNieprzydzielone: {0} – sprawdź profile i materiał.
+UxUnCheck = sprawdź profile i materiał
+UxUnNoBar = brak sztangi dla tego profilu i materiału
+UxUnTooFew = za mało sztang w magazynie
+UxUnTooLongFormat = dłuższe niż najdłuższa sztanga ({0})
+UxUnassignedShortFormat = \sNieprzydzielone: {0} szt. – {1}.
 # TODO
 UxV14FileName = File name of a part
 # TODO
@@ -2205,6 +2240,7 @@ Profile.T profile = Teownik
 Profile.Flat bar = Płaskownik
 Profile.Round bar = Pręt okrągły
 Profile.Square bar = Pręt kwadratowy
+Profile.I profile = Dwuteownik I
 Profile.Other profile = Inny profil
 
 # ===== Angle =====

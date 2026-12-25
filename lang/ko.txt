@@ -344,7 +344,6 @@ ThicknessShort = 두께 [mm]
 ToPurchaseLegend = 구매 필요
 TopViewNoteFormat = 평면도: 원자재 길이 × 단면 변 {0} mm. ×n = {1} mm 방향으로 n개 적층. 빗금 = 스크랩.
 Type = 종류
-UnassignedWarning = 일부 부재를 할당할 수 없습니다. 형강과 원자재 길이를 확인하세요.
 Unit = 단위
 UnlimitedNote = 0 = 무제한
 UnmarkedMain = 표시 없음 = 메인 어셈블리의 단품 파트
@@ -363,6 +362,9 @@ UxArcConvert = 호와 선으로 변환
 UxArcTipCurves = 그대로 유지: 스플라인과 타원은 SPLINE / ELLIPSE로 남습니다. 호: 접하는 호(곡선이 직선인 곳은 선)로 바뀌어 부드럽게 절단되며 선분보다 엔티티가 훨씬 적습니다. 선분: 직선 선분으로 바뀝니다. 레이저 소프트웨어가 스플라인을 제대로 읽지 못하면 호나 선분을 사용하세요.
 UxArcTipTolerance = 곡선과 이를 대신하는 호 또는 선분 사이의 최대 거리(mm). 작을수록 정확하지만 엔티티가 많아집니다(보통 0.01~0.1 mm). "그대로 유지"에서는 사용하지 않습니다.
 UxBAdvanced = 고급
+UxBcHuge = 어떤 바나 판재보다 큼(바닥, 기초, 건물?), 질량은 계산하지 않음
+UxBcMassFormat = , 개당 {0} kg
+UxBcShaped = 롤 벤딩, 절곡 또는 기계 가공 부품, 절단 계획에 없음
 UxBFitToSection = 원자재 단면 안에 부재 배치 (3D)
 UxBPlatesTab = 판 부품(파트)
 UxBStockProfiles = 형강 / 원자재
@@ -493,6 +495,12 @@ UxCMassTypedTip = 직접 입력한 질량(개당 kg). 지우면 모델에서 읽
 UxCNewItem = 새 항목
 UxCNoteTip = 선택한 모든 행의 비고 텍스트(Enter로 적용). 비우면 비고가 지워집니다.
 UxCOpenCatalog = 카탈로그에서 열기
+UxCostCutOutPrice = 구멍 및 절개, 개당 단가
+UxCostShapedPrice = 롤 벤딩, 절곡 및 기계 가공 부품, kg당 단가
+UxCostTipCutOutPrice = 가져온 STEP 모델의 견적에만 적용: 구멍이나 절개가 있는 형강을 세어 개당 단가로 계산합니다. 0 = 단가 없이 견적에 남습니다.
+UxCostTipShapedPrice = 가져온 STEP 모델의 견적에만 적용: 바나 평판에서 절단할 수 없는 부품을 질량으로 계산합니다(재료와 성형 포함). 0 = 단가 없이 견적에 남습니다.
+UxCostFormingPrice = 판재 롤 벤딩 및 절곡, kg당 단가
+UxCostTipFormingPrice = 가져온 STEP 모델의 견적에만 적용: 절단 후 롤 벤딩 또는 절곡하는 판재를 질량으로 계산합니다(성형만, 재료는 판재에 포함). 0 = 단가 없이 견적에 남습니다.
 UxCPDelete = 삭제
 UxCPDeleteConfirmFormat = 회사 프리셋 "{0}"을(를) 삭제하시겠습니까? 페이지의 필드는 그대로 유지됩니다.
 UxCPGroup = 회사 프리셋
@@ -1195,6 +1203,14 @@ UxNoModel = 모델 없음
 UxOBulkAutoFormat = 판 부품 {0}개의 압연 방향을 자동으로 설정했습니다.
 UxOBulkFreeFormat = 판 부품 {0}개의 압연 방향을 자유(제약 없음)로 설정했습니다.
 UxOConflict = ⚠ 두 방향으로 굽힘 – 굽힘 길이 합계가 더 긴 방향을 우선
+UxOffCutOuts = 형강의 구멍 및 절개
+UxOffCutOutsNote = 톱 절단 외 가공이 있는 부품
+UxOffNoMaterialFormat = {0}개 부품은 모델에 재질이 없어 강재(7850 kg/m³)로 계산했습니다. 고객에게 재질을 확인하세요.
+UxOffShaped = 롤 벤딩, 절곡 및 기계 가공 부품
+UxOffShapedNoteFormat = 절단 계획 외 {0}개, 모델의 순 질량
+UxOffForming = 판재 롤 벤딩 및 절곡
+UxOffFormingNoteFormat = {0}개, 전개 판재의 순 질량
+UxOffStepFormat = 수량은 가져온 모델 {0}에서 읽었습니다. {1}
 UxOGrain = 압연 방향
 UxOGrainHeaderTip = 판 부품의 압연 방향(결 방향). 셀을 클릭해 고릅니다. 여러 판 부품을 선택하고(Ctrl / Shift) 마우스 오른쪽 버튼: 자유 또는 자동.
 UxOGrainIgnoredFormat = \s⚠ 판 부품 {0}개의 압연 방향을 무시했습니다 – 압연 방향으로는 어느 판재에도 들어가지 않습니다: {1}.
@@ -1578,6 +1594,9 @@ UxSMenuPageHeader = 모든 페이지 머리글에도 표시
 UxSMenuRemove = 보고서에서 제거
 UxSMenuWidth = 너비
 UxSNoSelection = 필드를 클릭하세요
+UxSelFollow = 선택한 파트를 목록에 표시
+UxSelGroup = SOLIDWORKS에서 선택
+UxSelTipFollow = 트리 또는 그래픽 영역에서 선택한 파트, 바디 또는 면의 행을 부재, 판 부품 또는 부품 탭에서 선택합니다.
 UxSpBarsFormat = 원자재 {0}
 UxSpColumnsHint = PDF에서는 규격, 설명, 비고가 '명칭' 열 하나에 표시됩니다. 빈 열은 생략되고 모든 행에서 같은 값은 표 아래에 한 번만 인쇄됩니다. Excel에는 모든 열이 유지됩니다.
 UxSpGoodsFormat = 구매품 {0} kg
@@ -1624,6 +1643,18 @@ UxSSSaveFailedFormat = 공유 재고({0})에 변경을 저장할 수 없었습�
 UxSSTipFolder = 회사 라이선스의 모든 컴퓨터가 쓸 수 있는 네트워크 폴더(예: \\\\server\\share\\CutOptimizer). 비움 = 이 컴퓨터의 재고만.
 UxSSampleValue = 예시 텍스트
 UxSTablesHint = … 보고서 표 …
+UxStepCheckFormat = , 확인 필요 {0}개
+UxStepComplex = 면이 많음, 외곽 치수만
+UxStepCut = 구멍 또는 절개, 재료의 {0:0.#} %
+UxStepCutsFormat = , 구멍 또는 절개 {0}개
+UxStepFlat = 평판이 아님(절곡, 가공 또는 중공), 외곽 치수만
+UxStepLength = 자유 곡선, 길이는 추정값
+UxStepMatchFormat = STEP: {1}개 중 {0}개 일치
+UxStepNoMaterial = 모델에 재질 없음, 강재(7850 kg/m³)로 계산
+UxStepRead = 읽은 결과
+UxStepSection = 단면을 인식하지 못함, 외곽 치수만
+UxStepTitle = STEP 모델과 확인 필요
+UxStepVolume = 부피가 형강과 {0:0.#} % 다름
 UxSTipAutomatic = 필드가 필드 목록 순서대로 한 행에 6개씩 배치됩니다(이전과 같음). 너비는 유지됩니다.
 UxSTipCell = 끌어서 이동 · 마우스 오른쪽 버튼으로 너비와 옵션
 UxSTipChip = 보고서에 없음 - 페이지로 끌거나 더블클릭하세요
@@ -1781,7 +1812,7 @@ UxTipMenuLaser = 모든 판 부품과 판금 파트를 레이저용 DXF 하나�
 UxTipMenuPdf = 자재 명세서와 절단 목록을 PDF로.
 UxTipReload = 지금 활성화된 모델을 불러옵니다(불러온 데이터를 교체).
 UxTipSettings = 설정: 회사, 언어, 보고서, 기본값, 업데이트, 라이선스.
-UxTipShowAllColumns = 외형 치수 열과 레이블 열도 표시합니다.
+UxTipShowAllColumns = 외형 치수 열도 표시합니다.
 UxTipStatusDetails = 상태 줄에 마우스를 올리면 모든 상세 정보가 표시됩니다.
 UxTipStepCheck = 2단계: 탭에서 부재, 판 부품, 부품, 재고를 확인합니다. 결과는 자동으로 계산됩니다.
 UxTipStepExport = 3단계: 내보내기 ▾로 PDF, Excel, 레이저 DXF 또는 판 부품 CSV를 내보냅니다.
@@ -1893,7 +1924,11 @@ UxUTipRollEnd = 굽힌 부재(또는 롤링한 원자재)의 각 끝에서 롤�
 UxUTipRollWholeBar = 호로 굽힌 부재에는 롤링기가 굽힐 수 없는 직선 끝단이 필요합니다. 끔: 각 호를 따로 롤링하고 양쪽에 직선 끝단을 둡니다(롤링 후 절단). 켬: 원자재 전체를 반경으로 롤링해 원자재 양 끝만 직선으로 남기고 거기서 호를 잘라냅니다 - 스크랩은 줄지만 반경과 형강이 같은 부재만 원자재를 함께 씁니다.
 UxUTipRollWholeBarAuto = 원자재 전체를 롤링할 때: 반경과 형강별 호를 롤링한 원자재에 배치합니다. 호가 너무 적게 올라가서 따로 롤링(각 호마다 직선 끝 2개)하는 편이 재료가 적게 드는 원자재는 롤링하지 않고, 그 호들은 따로 롤링합니다. 끔: 모든 호를 롤링한 원자재에서 가져옵니다.
 UxUWholeBarFormat = 원자재 전체, {0}
-UxUnassignedShortFormat = \s미할당: {0} – 형강과 재고를 확인하세요.
+UxUnCheck = 형강과 재고를 확인하세요
+UxUnNoBar = 이 형강과 재질의 원자재가 없음
+UxUnTooFew = 재고 원자재 부족
+UxUnTooLongFormat = 가장 긴 원자재보다 김({0})
+UxUnassignedShortFormat = \s미할당: {0}개 – {1}.
 # TODO
 UxV14FileName = File name of a part
 # TODO
@@ -2205,6 +2240,7 @@ Profile.T profile = T 형강
 Profile.Flat bar = 평철
 Profile.Round bar = 환봉
 Profile.Square bar = 각봉
+Profile.I profile = I 형강
 Profile.Other profile = 기타 형강
 
 # ===== Angle =====

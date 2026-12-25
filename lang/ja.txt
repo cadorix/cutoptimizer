@@ -344,7 +344,6 @@ ThicknessShort = 板厚 [mm]
 ToPurchaseLegend = 要購入
 TopViewNoteFormat = 上面図：定尺材の長さ × 断面の辺 {0} mm。×n = {1} mm 方向に n 個を積層。ハッチング = 廃材。
 Type = 種類
-UnassignedWarning = 一部の部材を割り当てられませんでした。形鋼と素材の長さを確認してください。
 Unit = 単位
 UnlimitedNote = 0 = 無制限
 UnmarkedMain = マークなし = メインアセンブリの単品部品
@@ -363,6 +362,9 @@ UxArcConvert = 円弧と直線に変換
 UxArcTipCurves = そのまま：スプラインと楕円は SPLINE / ELLIPSE のまま残ります。円弧：接線連続の円弧（曲線が直線的な箇所は直線）に置き換えます。切断がなめらかで、線分よりはるかに少ない要素数になります。線分：直線の線分に置き換えます。レーザーソフトがスプラインを正しく読めない場合は円弧または線分を使用してください。
 UxArcTipTolerance = 曲線とそれを置き換える円弧または線分との最大距離 (mm)。小さいほど正確ですが要素が増えます（通常 0.01～0.1 mm）。「そのまま残す」の場合は使いません。
 UxBAdvanced = 詳細
+UxBcHuge = どの棒材や板よりも大きい(床、基礎、建物?)、質量は計算外
+UxBcMassFormat = 、1 個あたり {0} kg
+UxBcShaped = ロール曲げ、曲げ、または機械加工の部品、切断計画に含まれない
 UxBFitToSection = 素材断面内に部材を配置 (3D)
 UxBPlatesTab = 板部品（部品）
 UxBStockProfiles = 形鋼 / 定尺材
@@ -493,6 +495,12 @@ UxCMassTypedTip = 手入力した質量（1 個あたり kg）。削除すると
 UxCNewItem = 新しい項目
 UxCNoteTip = 選択したすべての行の備考テキスト（Enter で適用）。空にすると備考を消去します。
 UxCOpenCatalog = カタログで開く
+UxCostCutOutPrice = 穴と切り欠き、1 個あたりの単価
+UxCostShapedPrice = ロール曲げ、曲げ、機械加工部品、kg 単価
+UxCostTipCutOutPrice = インポートした STEP モデルの見積専用:穴や切り欠きのある形鋼を数え、1 個単位で計算します。0 = 単価なしで見積に残ります。
+UxCostTipShapedPrice = インポートした STEP モデルの見積専用:棒材や平板から切り出せない部品を質量で計算します(材料と成形を含む)。0 = 単価なしで見積に残ります。
+UxCostFormingPrice = 板材のロール曲げと曲げ加工、kg 単価
+UxCostTipFormingPrice = インポートした STEP モデルの見積専用:切断後にロール曲げまたは曲げ加工する板材を質量で計算します(成形のみ、材料は板材に含まれます)。0 = 単価なしで見積に残ります。
 UxCPDelete = 削除
 UxCPDeleteConfirmFormat = 会社プリセット「{0}」を削除しますか? ページの項目はそのまま残ります。
 UxCPGroup = 会社プリセット
@@ -1195,6 +1203,14 @@ UxNoModel = モデルなし
 UxOBulkAutoFormat = {0} 個の板部品の圧延方向を自動にしました。
 UxOBulkFreeFormat = {0} 個の板部品の圧延方向を自由（制約なし）にしました。
 UxOConflict = ⚠ 2 方向の曲げ – 曲げ長さの合計が大きい方向を優先
+UxOffCutOuts = 形鋼の穴と切り欠き
+UxOffCutOutsNote = のこ切断以外の加工がある部品
+UxOffNoMaterialFormat = {0} 個の部品はモデルに材質がなく、鋼 (7850 kg/m³) として計算しています。お客様に材質をご確認ください。
+UxOffShaped = ロール曲げ、曲げ、機械加工部品
+UxOffShapedNoteFormat = 切断計画外 {0} 個、モデルの正味質量
+UxOffForming = 板材のロール曲げと曲げ加工
+UxOffFormingNoteFormat = {0} 個、展開板の正味質量
+UxOffStepFormat = 数量はインポートしたモデル {0} から読み取りました。{1}
 UxOGrain = 圧延方向
 UxOGrainHeaderTip = 板部品の圧延方向。セルをクリックして選択します。複数の板部品を選択して（Ctrl / Shift）右クリック：自由または自動。
 UxOGrainIgnoredFormat = \s⚠ {0} 個の板部品の圧延方向を無視しました – 圧延方向ではどの板材にも収まりません：{1}。
@@ -1578,6 +1594,9 @@ UxSMenuPageHeader = 各ページのヘッダーにも表示
 UxSMenuRemove = レポートから外す
 UxSMenuWidth = 幅
 UxSNoSelection = フィールドをクリックしてください
+UxSelFollow = 選択した部品をリストに表示
+UxSelGroup = SOLIDWORKS での選択
+UxSelTipFollow = ツリーまたはグラフィックス領域で選択した部品、ボディ、面の行を、「部材」「板部品」「構成部品」タブで選択します。
 UxSpBarsFormat = 定尺材 {0}
 UxSpColumnsHint = PDFでは呼び、説明、備考を「名称」列にまとめます。空の列は省略し、全行で同じ値は表の下に一度だけ印刷します。Excelではすべての列を残します。
 UxSpGoodsFormat = 購入品 {0} kg
@@ -1624,6 +1643,18 @@ UxSSSaveFailedFormat = 変更を共有在庫（{0}）に保存できませんで
 UxSSTipFolder = 会社ライセンスのすべてのコンピューターが書き込めるネットワーク フォルダー（例：\\\\server\\share\\CutOptimizer）。空欄 = このコンピューターの在庫のみ。
 UxSSampleValue = サンプル テキスト
 UxSTablesHint = … レポートの表 …
+UxStepCheckFormat = 、要確認 {0} 個
+UxStepComplex = 面が多いため外形寸法のみ
+UxStepCut = 穴または切り欠き(材料の {0:0.#} %)
+UxStepCutsFormat = 、穴または切り欠きあり {0} 個
+UxStepFlat = 平板ではありません(曲げ、加工、中空)。外形寸法のみ
+UxStepLength = 自由曲線のため長さは推定値
+UxStepMatchFormat = STEP: {1} 個中 {0} 個が一致
+UxStepNoMaterial = モデルに材質なし、鋼 (7850 kg/m³) として計算
+UxStepRead = 読み取り結果
+UxStepSection = 断面を認識できません(外形寸法のみ)
+UxStepTitle = STEP モデルと照合が必要
+UxStepVolume = 体積が形鋼と {0:0.#} % 異なります
 UxSTipAutomatic = フィールドはフィールド リストの順に 1 行 6 個ずつ並びます（従来どおり）。幅は維持されます。
 UxSTipCell = ドラッグで移動 · 右クリックで幅とオプション
 UxSTipChip = レポートに未表示 - ページにドラッグするかダブルクリック
@@ -1781,7 +1812,7 @@ UxTipMenuLaser = すべての板部品と板金部品をレーザー用の 1 つ
 UxTipMenuPdf = 材料明細と切断リストを PDF として。
 UxTipReload = 現在アクティブなモデルを読み込みます（読み込んだデータを置き換えます）。
 UxTipSettings = 設定：会社、言語、レポート、既定値、更新、ライセンス。
-UxTipShowAllColumns = バウンディング ボックスとラベルの列も表示します。
+UxTipShowAllColumns = バウンディング ボックスの列も表示します。
 UxTipStatusDetails = ステータス行にマウスを合わせるとすべての詳細が表示されます。
 UxTipStepCheck = ステップ 2：タブで部材、板部品、構成部品、在庫を確認します。結果は自動的に計算されます。
 UxTipStepExport = ステップ 3：エクスポート ▾ で PDF、Excel、レーザー DXF、または板部品 CSV をエクスポートします。
@@ -1893,7 +1924,11 @@ UxUTipRollEnd = 曲げ部材（またはロール曲げした定尺材）の両�
 UxUTipRollWholeBar = 円弧に曲げる部材には、ロール機が曲げられない直線の端部が必要です。オフ：円弧ごとに個別にロール曲げし、両側に直線端部を付けます（ロール曲げ後に切り落とし）。オン：定尺材全体をその半径にロール曲げし、定尺材の両端だけが直線のまま残り、そこから円弧を切り出します - 廃材は少なくなりますが、同じ半径と形鋼の部材しか同じ定尺材を共有できません。
 UxUTipRollWholeBarAuto = 定尺材全体をロール曲げする場合：半径と形鋼ごとの円弧をロール曲げした定尺材に割り付けます。載る円弧が少なく、個別にロール曲げ（各円弧に直線端部 2 つ）した方が材料が少なくて済む定尺材はロール曲げせず、その円弧は個別にロール曲げします。オフ：すべての円弧をロール曲げした定尺材から取ります。
 UxUWholeBarFormat = 定尺材全体、{0}
-UxUnassignedShortFormat = \s未割り当て：{0} – 形鋼と在庫を確認してください。
+UxUnCheck = 形鋼と在庫を確認してください
+UxUnNoBar = この形鋼と材質の定尺材がない
+UxUnTooFew = 在庫の定尺材が不足
+UxUnTooLongFormat = 最長の定尺材より長い（{0}）
+UxUnassignedShortFormat = \s未割り当て：{0} 個 – {1}。
 # TODO
 UxV14FileName = File name of a part
 # TODO
@@ -2205,6 +2240,7 @@ Profile.T profile = T形鋼
 Profile.Flat bar = 平鋼
 Profile.Round bar = 丸鋼
 Profile.Square bar = 角棒
+Profile.I profile = I形鋼
 Profile.Other profile = その他の形鋼
 
 # ===== Angle =====

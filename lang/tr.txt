@@ -344,7 +344,6 @@ ThicknessShort = Kalınlık [mm]
 ToPurchaseLegend = Satın alınacak
 TopViewNoteFormat = Üstten görünüş: boy uzunluğu × kesit kenarı {0} mm. ×n = {1} mm yönünde üst üste n parça. Taralı = fire.
 Type = Tür
-UnassignedWarning = Bazı parçalar atanamadı. Profilleri ve stok boylarını kontrol edin.
 Unit = Birim
 UnlimitedNote = 0 = sınırsız
 UnmarkedMain = işaretsiz = ana montajın tekil parçaları
@@ -363,6 +362,9 @@ UxArcConvert = Yaylara ve çizgilere dönüştür
 UxArcTipCurves = Bırak: spline'lar ve elipsler SPLINE / ELLIPSE olarak kalır. Yaylar: teğet yaylarla (eğrinin düz olduğu yerlerde çizgilerle) değiştirilir; kesimi düzgündür ve düz parçalara göre çok daha az nesne oluşur. Düz parçalar: düz parçalarla değiştirilir. Lazer yazılımı spline'ları doğru okumuyorsa yayları veya düz parçaları kullanın.
 UxArcTipTolerance = Eğri ile onun yerini alan yaylar veya düz parçalar arasındaki mm cinsinden en büyük mesafe. Daha küçük = daha doğru ama daha çok nesne (tipik olarak 0,01 - 0,1 mm). "Olduğu gibi bırak" ile kullanılmaz.
 UxBAdvanced = Gelişmiş
+UxBcHuge = herhangi bir çubuk veya sacdan büyük (zemin, temel, bina?), kütlesi hesaba katılmaz
+UxBcMassFormat = , parça başına {0} kg
+UxBcShaped = haddelenmiş, bükülmüş veya işlenmiş parça, kesim planında değil
 UxBFitToSection = Parçaları stok kesitine yerleştir (3D)
 UxBPlatesTab = Saclar (parçalar)
 UxBStockProfiles = Profiller / boylar
@@ -493,6 +495,12 @@ UxCMassTypedTip = Elle yazılan kütle (parça başına kg). Modelden okunan kü
 UxCNewItem = Yeni kalem
 UxCNoteTip = Tüm seçili satırlar için not metni (Enter uygular). Notları temizlemek için boş bırakın.
 UxCOpenCatalog = Katalogda aç
+UxCostCutOutPrice = Delikler ve kesikler, parça başı fiyat
+UxCostShapedPrice = Haddelenmiş, bükülmüş ve işlenmiş parçalar, kg fiyatı
+UxCostTipCutOutPrice = Yalnızca içe aktarılan STEP modellerinin teklifleri için: delikli veya kesikli profiller sayılır ve parça başına fiyatlandırılır. 0 = kalem teklifte fiyatsız kalır.
+UxCostTipShapedPrice = Yalnızca içe aktarılan STEP modellerinin teklifleri için: çubuktan veya düz sacdan kesilemeyen parçalar kütleye göre fiyatlandırılır, malzeme ve şekillendirme birlikte. 0 = kalem teklifte fiyatsız kalır.
+UxCostFormingPrice = Sacların haddelenmesi ve bükülmesi, kg fiyatı
+UxCostTipFormingPrice = Yalnızca içe aktarılan STEP modellerinin teklifleri için: kesimden sonra haddelenen veya bükülen saclar kütleye göre fiyatlandırılır, yalnızca şekillendirme (malzeme levhalardadır). 0 = kalem teklifte fiyatsız kalır.
 UxCPDelete = Sil
 UxCPDeleteConfirmFormat = "{0}" firma ön ayarı silinsin mi? Sayfadaki alanlar olduğu gibi kalır.
 UxCPGroup = Firma ön ayarları
@@ -1195,6 +1203,14 @@ UxNoModel = model yok
 UxOBulkAutoFormat = {0} sac için hadde yönü otomatik.
 UxOBulkFreeFormat = {0} sac için hadde yönü serbest (kısıtlama yok).
 UxOConflict = ⚠ İki yönde bükümler – toplam büküm uzunluğu daha büyük olan yön kazanır
+UxOffCutOuts = Profillerde delikler ve kesikler
+UxOffCutOutsNote = testere kesimi dışında işi olan parçalar
+UxOffNoMaterialFormat = {0} parçanın modelde malzemesi yok, çelik olarak hesaplandı (7850 kg/m³): kaliteyi müşteriyle teyit edin.
+UxOffShaped = Haddelenmiş, bükülmüş ve işlenmiş parçalar
+UxOffShapedNoteFormat = kesim planı dışında {0} adet, modelden net kütle
+UxOffForming = Sacların haddelenmesi ve bükülmesi
+UxOffFormingNoteFormat = {0} adet, açınımların net kütlesi
+UxOffStepFormat = Miktarlar içe aktarılan {0} modelinden okundu. {1}
 UxOGrain = Hadde yönü
 UxOGrainHeaderTip = Sacın hadde yönü. Seçmek için bir hücreye tıklayın; birden çok sac seçin (Ctrl / Shift) ve sağ tıklayın: serbest veya otomatik.
 UxOGrainIgnoredFormat = \s⚠ {0} sac için hadde yönü yok sayıldı – hadde yönünde hiçbir levhaya sığmıyorlar: {1}.
@@ -1578,6 +1594,9 @@ UxSMenuPageHeader = Her sayfanın başlığında da
 UxSMenuRemove = Rapordan kaldır
 UxSMenuWidth = Genişlik
 UxSNoSelection = Bir alana tıklayın
+UxSelFollow = Seçilen parçayı listelerde göster
+UxSelGroup = SOLIDWORKS'te seçim
+UxSelTipFollow = Ağaçta veya grafik alanında seçilen parça, gövde veya yüz; Parçalar, Saclar veya Bileşenler sekmesindeki satırını seçer.
 UxSpBarsFormat = boylar {0}
 UxSpColumnsHint = PDF'de tanım, açıklama ve not tek Ad sütununda yer alır. Boş sütunlar atlanır, tüm satırlarda aynı olan değer tablonun altında bir kez yazılır. Excel tüm sütunları korur.
 UxSpGoodsFormat = satın alınan parçalar {0} kg
@@ -1624,6 +1643,18 @@ UxSSSaveFailedFormat = Değişiklik ortak stoğa kaydedilemedi ({0}). Bu bilgisa
 UxSSTipFolder = Firma lisansındaki tüm bilgisayarların yazabildiği ağ klasörü, ör. \\\\server\\share\\CutOptimizer. Boş = yalnızca bu bilgisayarın stoğu.
 UxSSampleValue = Örnek metin
 UxSTablesHint = … rapor tabloları …
+UxStepCheckFormat = , {0} kontrol edilecek
+UxStepComplex = çok sayıda yüzey, yalnızca dış ölçü
+UxStepCut = delikler veya kesikler, malzemenin %{0:0.#} kadarı
+UxStepCutsFormat = , {0} delikli veya kesikli
+UxStepFlat = düz sac değil (bükülmüş, işlenmiş veya içi boş), yalnızca dış ölçü
+UxStepLength = serbest eğri, uzunluk tahmini
+UxStepMatchFormat = STEP: {1} parçadan {0} tanesi uyuşuyor
+UxStepNoMaterial = modelde malzeme yok, çelik olarak hesaplandı (7850 kg/m³)
+UxStepRead = Okunan
+UxStepSection = kesit tanınmadı, yalnızca dış ölçü
+UxStepTitle = STEP modeline göre kontrol edilecek
+UxStepVolume = hacim profilden %{0:0.#} farklı
 UxSTipAutomatic = Alanlar alan listesinin sırasına göre 6'lık satırlarda akar (önceki gibi), genişlikler korunur.
 UxSTipCell = Taşımak için sürükleyin · genişlik ve seçenekler için sağ tıklayın
 UxSTipChip = Raporda değil - sayfaya sürükleyin veya çift tıklayın
@@ -1781,7 +1812,7 @@ UxTipMenuLaser = Lazer için tüm saclar ve sac metal parçalar tek bir DXF'te.
 UxTipMenuPdf = PDF olarak malzeme listesi ve kesim listeleri.
 UxTipReload = Şu anda etkin olan modeli yükle (yüklenen verilerin yerini alır).
 UxTipSettings = Ayarlar: firma, dil, rapor, varsayılan değerler, güncellemeler ve lisans.
-UxTipShowAllColumns = Sınırlayıcı kutu ve etiket sütunlarını da göster.
+UxTipShowAllColumns = Sınırlayıcı kutu sütununu da göster.
 UxTipStatusDetails = Tüm ayrıntıları görmek için fareyi durum satırının üzerine getirin.
 UxTipStepCheck = Adım 2: sekmelerde parçaları, sacları, bileşenleri ve stoku kontrol edin. Sonuç otomatik olarak hesaplanır.
 UxTipStepExport = Adım 3: Dışa aktar ▾ ile PDF, Excel, lazer DXF veya sac CSV'sini dışa aktarın.
@@ -1893,7 +1924,11 @@ UxUTipRollEnd = Bükülmüş bir parçanın (veya haddelenmiş bir boyun) her uc
 UxUTipRollWholeBar = Yay üzerinde bükülen parçalar, haddeleme makinesinin bükemediği düz uçlara ihtiyaç duyar. Kapalı: her yay ayrı haddelenir ve iki tarafında düz bir uç alır (haddelemeden sonra kesilir). Açık: tüm boy yarıçapa haddelenir, yalnızca boyun uçları düz kalır ve yaylar ondan kesilir - daha az fire, ancak yalnızca aynı yarıçap ve profile sahip parçalar bir boyu paylaşır.
 UxUTipRollWholeBarAuto = Tüm boy haddelendiğinde: her yarıçap ve profilin yayları haddelenmiş boylara dağıtılır; üzerine o kadar az yay düşen bir boy ki yayları ayrı haddelemek (her biri iki düz uçla) daha az malzeme harcıyorsa, o boy haddelenmez ve yayları ayrı haddelenir. Kapalı: her yay haddelenmiş bir boydan gelir.
 UxUWholeBarFormat = tüm boy, {0}
-UxUnassignedShortFormat = \sAtanmadı: {0} – profilleri ve stoku kontrol edin.
+UxUnCheck = profilleri ve stoku kontrol edin
+UxUnNoBar = bu profil ve malzeme için boy yok
+UxUnTooFew = stokta yeterli boy yok
+UxUnTooLongFormat = en uzun boydan daha uzun ({0})
+UxUnassignedShortFormat = \sAtanmadı: {0} adet – {1}.
 # TODO
 UxV14FileName = File name of a part
 # TODO
@@ -2205,6 +2240,7 @@ Profile.T profile = T profil
 Profile.Flat bar = Lama
 Profile.Round bar = Yuvarlak çubuk
 Profile.Square bar = Kare çubuk
+Profile.I profile = I profili
 Profile.Other profile = Diğer profil
 
 # ===== Angle =====

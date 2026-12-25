@@ -344,7 +344,6 @@ ThicknessShort = Espessura [mm]
 ToPurchaseLegend = A comprar
 TopViewNoteFormat = Vista superior: comprimento da barra × lado da seção {0} mm. ×n = n peças empilhadas na direção de {1} mm. Hachurado = sobra.
 Type = Tipo
-UnassignedWarning = Algumas peças não puderam ser atribuídas. Verifique os perfis e os comprimentos do material.
 Unit = Unidade
 UnlimitedNote = 0 = ilimitada
 UnmarkedMain = sem marca = peças avulsas da montagem principal
@@ -363,6 +362,9 @@ UxArcConvert = Converter em arcos e retas
 UxArcTipCurves = Manter: splines e elipses permanecem como SPLINE / ELLIPSE. Arcos: são substituídas por arcos tangentes (e retas onde a curva é reta), suaves para cortar e com muito menos entidades do que com segmentos. Segmentos: são substituídas por segmentos de reta. Use arcos ou segmentos se o software do laser não ler splines corretamente.
 UxArcTipTolerance = Maior distância em mm entre a curva e os arcos ou segmentos que a substituem. Menor = mais preciso, mas com mais entidades (normalmente de 0,01 a 0,1 mm). Não é usada com "Manter como estão".
 UxBAdvanced = Avançado
+UxBcHuge = maior do que qualquer barra ou chapa (pavimento, fundação, edifício?), massa não contada
+UxBcMassFormat = , {0} kg por peça
+UxBcShaped = peça calandrada, dobrada ou maquinada, fora do plano de corte
 UxBFitToSection = Posicionar peças na seção do material (3D)
 UxBPlatesTab = Chapas (peças)
 UxBStockProfiles = Perfis / barras
@@ -493,6 +495,12 @@ UxCMassTypedTip = Massa escrita à mão (kg por peça). Apague-a para voltar à 
 UxCNewItem = Novo item
 UxCNoteTip = Texto de observação para todas as linhas selecionadas (Enter aplica). Deixe vazio para limpar as observações.
 UxCOpenCatalog = Abrir no catálogo
+UxCostCutOutPrice = Furos e recortes, preço por peça
+UxCostShapedPrice = Peças calandradas, dobradas e maquinadas, preço por kg
+UxCostTipCutOutPrice = Só para propostas de modelos STEP importados: os perfis com furos ou recortes são contados e orçamentados à peça. 0 = o item fica na proposta sem preço.
+UxCostTipShapedPrice = Só para propostas de modelos STEP importados: as peças que não podem ser cortadas de uma barra ou de uma chapa plana são orçamentadas pela massa, material e conformação juntos. 0 = o item fica na proposta sem preço.
+UxCostFormingPrice = Calandragem e dobragem de chapas, preço por kg
+UxCostTipFormingPrice = Só para propostas de modelos STEP importados: as chapas calandradas ou dobradas depois do corte são orçamentadas pela massa, apenas a conformação (o material está nas chapas). 0 = o item fica na proposta sem preço.
 UxCPDelete = Excluir
 UxCPDeleteConfirmFormat = Excluir o perfil de empresa "{0}"? Os campos da página ficam como estão.
 UxCPGroup = Perfis de empresa
@@ -1195,6 +1203,14 @@ UxNoModel = nenhum modelo
 UxOBulkAutoFormat = Sentido de laminação automático para {0} peça(s) de chapa.
 UxOBulkFreeFormat = Sentido de laminação livre (sem restrição) para {0} peça(s) de chapa.
 UxOConflict = ⚠ Dobras em duas direções – prevalece a direção com o maior comprimento total de dobra
+UxOffCutOuts = Furos e recortes em perfis
+UxOffCutOutsNote = peças com trabalho além do corte de serra
+UxOffNoMaterialFormat = {0} peças sem material no modelo, contadas como aço (7850 kg/m³): confirme a qualidade com o cliente.
+UxOffShaped = Peças calandradas, dobradas e maquinadas
+UxOffShapedNoteFormat = {0} un. fora do plano de corte, massa líquida do modelo
+UxOffForming = Calandragem e dobragem de chapas
+UxOffFormingNoteFormat = {0} un., massa líquida das planificações
+UxOffStepFormat = As quantidades são lidas do modelo importado {0}. {1}
 UxOGrain = Sentido de laminação
 UxOGrainHeaderTip = Sentido de laminação da peça de chapa. Clique em uma célula para escolhê-lo; selecione várias peças (Ctrl / Shift) e clique com o botão direito: livre ou automático.
 UxOGrainIgnoredFormat = \s⚠ Sentido de laminação ignorado para {0} peça(s) de chapa – não cabem em nenhuma chapa no sentido de laminação: {1}.
@@ -1578,6 +1594,9 @@ UxSMenuPageHeader = Também no cabeçalho de cada página
 UxSMenuRemove = Remover do relatório
 UxSMenuWidth = Largura
 UxSNoSelection = Clique em um campo
+UxSelFollow = Mostrar a peça selecionada nas listas
+UxSelGroup = Seleção no SOLIDWORKS
+UxSelTipFollow = Uma peça, um corpo ou uma face selecionados na árvore ou na área gráfica selecionam a respectiva linha na aba Peças, Chapas ou Componentes.
 UxSpBarsFormat = barras {0}
 UxSpColumnsHint = No PDF, a designação, a descrição e a nota partilham a coluna Nome. As colunas vazias são omitidas e um valor igual em todas as linhas é impresso uma vez por baixo da tabela. O Excel mantém todas as colunas.
 UxSpGoodsFormat = itens comprados {0} kg
@@ -1624,6 +1643,18 @@ UxSSSaveFailedFormat = Não foi possível salvar a alteração no estoque compar
 UxSSTipFolder = Pasta de rede em que todos os computadores da licença empresarial podem gravar, ex.: \\\\server\\share\\CutOptimizer. Vazio = somente o estoque deste computador.
 UxSSampleValue = Texto de exemplo
 UxSTablesHint = … tabelas do relatório …
+UxStepCheckFormat = , {0} a verificar
+UxStepComplex = muitas faces, só medida exterior
+UxStepCut = furos ou recortes, {0:0.#} % do material
+UxStepCutsFormat = , {0} com furos ou recortes
+UxStepFlat = não é uma chapa plana (dobrada, maquinada ou oca), só medida exterior
+UxStepLength = curva livre, comprimento estimado
+UxStepMatchFormat = STEP: {0} de {1} peças coincidem
+UxStepNoMaterial = sem material no modelo, contado como aço (7850 kg/m³)
+UxStepRead = Lido como
+UxStepSection = secção não reconhecida, só medida exterior
+UxStepTitle = A verificar com o modelo STEP
+UxStepVolume = o volume difere do perfil em {0:0.#} %
 UxSTipAutomatic = Os campos se distribuem em linhas de 6 na ordem da lista de campos (como antes); as larguras são mantidas.
 UxSTipCell = Arraste para mover · botão direito para largura e opções
 UxSTipChip = Fora do relatório - arraste-o para a página ou clique duas vezes
@@ -1781,7 +1812,7 @@ UxTipMenuLaser = Todas as chapas e peças de chapa metálica em um DXF para o la
 UxTipMenuPdf = Especificação de materiais e planos de corte como PDF.
 UxTipReload = Carregar o modelo ativo agora (substitui os dados carregados).
 UxTipSettings = Configurações: empresa, idioma, relatório, valores padrão, atualizações e licença.
-UxTipShowAllColumns = Mostrar também as colunas de caixa delimitadora e rótulo.
+UxTipShowAllColumns = Mostrar também a coluna de caixa delimitadora.
 UxTipStatusDetails = Passe o mouse sobre a linha de status para ver todos os detalhes.
 UxTipStepCheck = Etapa 2: verifique peças, chapas, componentes e material nas guias. O resultado é calculado automaticamente.
 UxTipStepExport = Etapa 3: exporte o PDF, Excel, DXF para laser ou CSV das chapas com Exportar ▾.
@@ -1893,7 +1924,11 @@ UxUTipRollEnd = Comprimento reto em cada extremidade de uma peça curvada (ou de
 UxUTipRollWholeBar = Peças curvadas em arco precisam de pontas retas que a calandra não consegue curvar. Desativado: cada arco é calandrado separadamente e recebe uma ponta reta dos dois lados (cortada após a calandragem). Ativado: a barra inteira é calandrada no raio, somente as pontas da barra ficam retas e os arcos são cortados dela - menos sobra, mas só peças com o mesmo raio e perfil compartilham uma barra.
 UxUTipRollWholeBarAuto = Com a barra inteira calandrada: os arcos de cada raio e perfil são distribuídos por barras calandradas; uma barra que levaria tão poucos arcos que calandrá-los separadamente (cada um com as suas duas pontas retas) gasta menos material não é calandrada, e os seus arcos são calandrados separadamente. Desligado: todos os arcos vêm de uma barra calandrada.
 UxUWholeBarFormat = barra inteira, {0}
-UxUnassignedShortFormat = \sNão atribuídas: {0} – verifique os perfis e o material.
+UxUnCheck = verifique os perfis e o material
+UxUnNoBar = nenhuma barra para este perfil e material
+UxUnTooFew = barras insuficientes em stock
+UxUnTooLongFormat = mais compridas do que a barra mais comprida ({0})
+UxUnassignedShortFormat = \sNão atribuídas: {0} un. – {1}.
 # TODO
 UxV14FileName = File name of a part
 # TODO
@@ -2205,6 +2240,7 @@ Profile.T profile = Perfil T
 Profile.Flat bar = Barra chata
 Profile.Round bar = Barra redonda
 Profile.Square bar = Barra quadrada
+Profile.I profile = Perfil I
 Profile.Other profile = Outro perfil
 
 # ===== Angle =====

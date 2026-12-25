@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 2.20
+
+- **Handrails and other swept profiles:** a tube modelled as a sweep along a spline in a weldment part is a cutting piece in *Weldment cut list only* mode too, with its section and developed length. Before, it was listed as unclassified in that mode. Such a piece is named after its cut-list description (*Post / Handrail*), not after its last feature.
+
 ## Version 2.19
 
 - **Offer from a STEP file:** an imported weldment is read as made parts instead of purchased goods, compared with the cutting plan and priced, with an item for holes and cut-outs in profiles and notes about the source file and missing materials. See *Offer from a STEP file*.

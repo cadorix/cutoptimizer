@@ -1,4 +1,4 @@
-# CutOptimizer user manual (v2.19)
+# CutOptimizer user manual (v2.20)
 
 CutOptimizer is a 64-bit C# COM add-in for SOLIDWORKS 2023, 2024, 2025 and 2026 (developed and tested on 2026). It reads weldment cut lists, or the plain solid-body geometry of imported (for example STEP) models, from the active part or assembly, manages stock and purchased bar lengths, optimizes one-dimensional cutting, and exports PDF and Excel reports.
 
@@ -221,7 +221,7 @@ Models made on another system and opened from STEP, IGES or Parasolid have no we
 Piece detection modes:
 
 - **Automatic**: weldment members from the cut lists, every other body by its geometry (v2.15; before that, geometry was used only when the cut lists gave nothing).
-- **Weldment cut list only**: weldment members and plates; other bodies are listed as unclassified (v2.15).
+- **Weldment cut list only**: weldment members, plates and swept profiles that are in the cut list (v2.20); other bodies are listed as unclassified (v2.15).
 - **Solid body geometry (bounding box)** - geometry for every part, even weldments.
 
 **No body gets lost (v2.15).** After loading, the add-in compares the number of bodies in the model with *profile pieces + plates + purchased parts + excluded + unclassified*. Bodies that are neither a piece nor a plate (hidden, unreadable, too complex, no size) are listed as **unclassified** with the reason: in the status line, in the answer to AI agents and at the end of the material specification (PDF and Excel sheet *Not in the plan*). Purchased parts are not read for cutting, but all their solid bodies are counted, also those inside purchased sub-assemblies. The status shows a warning when the count does not add up. Pieces that an AI agent excluded with `set_pieces` are printed there as well, under *Excluded from the cutting plan*, with the reason if one was given.
@@ -369,6 +369,7 @@ Plates do not have to be sheet-metal parts. A body counts as a plate when one di
 
 - **Weldment cut-list items without LENGTH** (extruded gussets, end plates, base plates in a weldment part): each body is measured and plate-like bodies go to the *Plates* list. This works in every detection mode.
 - **Parts without any cut list** (a plain extruded part): in *Weldment cut list only* mode their bodies are measured too. Only plates are taken; profiles still come from cut lists.
+- **Profiles modelled as a sweep in a weldment part** (v2.20), e.g. a handrail along a spline, are in the cut list without LENGTH. In *Weldment cut list only* mode their section and developed length are read from the geometry, when the section is a known one; the length along a free curve is marked with (≈).
 - **Weldment flat bars wider than the flat-bar limit** (Settings, default 150 mm), e.g. 200 × 8: listed as plates (length × width × thickness) instead of bar pieces.
 - **Very complex bodies** (more than 1500 faces, e.g. perforated panels): the plate test uses the body box.
 

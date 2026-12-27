@@ -358,13 +358,35 @@ UxAgOpenLog = Otevřít protokol
 UxAgStatusFormat = Agent AI: {0}…
 UxAgTip = Vypnuto: CutOptimizerMcp.exe dostane chybu a asistent AI v CutOptimizeru nemůže nic dělat.
 UxAgTipModelWrite = Off: an agent can only show which Description / weight it would write. On: after you agree in the chat it writes them; you save the parts yourself.
+UxAlCheckTipFormat = Kus se v modelu změnil. Dříve: {0}. Nyní: {1}. Zkontrolujte přídavek a potvrďte ho novým zadáním.
+UxAlClearedFormat = Opět platí obecný přídavek ({0}), řádky: {1}.
+UxAlColumn = Přídavek
+UxAlCutToFormat = řezat na {0}
+UxAlForgotten = Nepřenesené přídavky byly ze záznamu odstraněny.
+UxAlHintFormat = Nahrazuje obecný přídavek (nyní {0}). Prázdné = platí obecný přídavek. 0 = přesně jako v modelu.
+UxAlLoadedCheckFormat = ke kontrole {0}
+UxAlLoadedFormat = Přídavky na kus: přeneseno {0}
+UxAlLoadedMissingFormat = kus nenalezen {0}
+UxAlLoadedUnclearFormat = kus není jednoznačný {0}
+UxAlMenu = Přídavek na obrábění…
+UxAlMenuForget = Zapomenout nepřenesené přídavky ({0})
+UxAlMissingLineFormat = Kus nenalezen, přídavek nebyl použit: {0}, přídavek {1}
+UxAlModelFormat = (model {0})
+UxAlNcFormat = Přídavek na obrábění v NC1: celý přídavek je na konci 2 (větší X), otvory a výřezy zachovávají vzdálenost od konce 1. Kusy: {0}
+UxAlNcModelFormat = Soubory NC1 mají délku z modelu. Podle seznamu řezání se tyto kusy mají řezat delší: {0}
+UxAlOfferFormat = - kusy s vlastním přídavkem na obrábění: {0}
+UxAlPromptFormat = Přidat k délce [{0}], vybrané řádky: {1}
+UxAlRangeFormat = Zadejte číslo od {0} do {1}.
+UxAlSaveFailedFormat = Přídavky se nepodařilo uložit: {0}
+UxAlSetFormat = Přídavek na obrábění {0}, řádky: {1}.
+UxAlStepFormat = Soubory STEP mají délku z modelu, bez přídavku na obrábění: {0}
+UxAlTitle = Přídavek na obrábění
+UxAlUnclearLineFormat = Možných je více kusů, přídavek nebyl použit: {0}, přídavek {1}
+UxAlUnsaved = Model ještě není uložen: přídavek se pamatuje jen do zavření SOLIDWORKS.
 UxArcConvert = Převést na oblouky a úsečky
 UxArcTipCurves = Ponechat: spliny a elipsy zůstanou jako SPLINE / ELLIPSE. Oblouky: nahradí se tečnými oblouky (a úsečkami tam, kde je křivka rovná), plynule řezatelnými a s mnohem menším počtem entit než u úseček. Úsečky: nahradí se přímými úsečkami. Oblouky nebo úsečky použijte, když software laseru nečte spliny správně.
 UxArcTipTolerance = Největší vzdálenost v mm mezi křivkou a oblouky nebo úsečkami, které ji nahrazují. Menší = přesnější, ale více entit (obvykle 0,01 až 0,1 mm). Nepoužívá se s volbou „Ponechat beze změny“.
 UxBAdvanced = Rozšířené
-UxBcHuge = větší než jakákoli tyč nebo plech (podlaha, základ, budova?), hmotnost se nepočítá
-UxBcMassFormat = , {0} kg za kus
-UxBcShaped = válcovaný, ohýbaný nebo obráběný díl, není v řezném plánu
 UxBFitToSection = Umístit kusy do průřezu materiálu (3D)
 UxBPlatesTab = Plechy (díly)
 UxBStockProfiles = Profily / tyče
@@ -403,6 +425,8 @@ UxBcDifferenceFormat = Upozornění: počet těles nesouhlasí (rozdíl {0}).
 UxBcExcludedTitle = Vyloučeno z řezného plánu
 UxBcGross = Celkem s DPH
 UxBcHidden = skryté těleso
+UxBcHuge = větší než jakákoli tyč nebo plech (podlaha, základ, budova?), hmotnost se nepočítá
+UxBcMassFormat = , {0} kg za kus
 UxBcNarrow = Úzké plechy
 UxBcNarrowRatio = Plochá tyč od délka / šířka
 UxBcNarrowSheet = řezat z tabule
@@ -411,6 +435,7 @@ UxBcNet = Celkem bez DPH
 UxBcNoCutList = ani prvek svařence, ani plech (rozpoznání: jen seznam přířezů)
 UxBcReason = Důvod
 UxBcReload = Nastavení uloženo. Pro použití model znovu načtěte.
+UxBcShaped = válcovaný, ohýbaný nebo obráběný díl, není v řezném plánu
 UxBcSheetName = Mimo plán
 UxBcSheetSize = plechový díl bez tloušťky nebo rozměrů
 UxBcShowPrices = Zobrazit dodavatele, cenu a celkem s DPH
@@ -495,12 +520,6 @@ UxCMassTypedTip = Ručně zadaná hmotnost (kg na kus). Smazáním se vrátíte 
 UxCNewItem = Nová položka
 UxCNoteTip = Text poznámky pro všechny vybrané řádky (Enter ho použije). Ponechte prázdné pro vymazání poznámek.
 UxCOpenCatalog = Otevřít v katalogu
-UxCostCutOutPrice = Otvory a výřezy, cena za kus
-UxCostShapedPrice = Válcované, ohýbané a obráběné díly, cena za kg
-UxCostTipCutOutPrice = Jen pro nabídky z importovaných modelů STEP: profily s otvory nebo výřezy se počítají a oceňují po kusech. 0 = položka zůstane v nabídce bez ceny.
-UxCostTipShapedPrice = Jen pro nabídky z importovaných modelů STEP: díly, které nelze vyříznout z tyče nebo rovného plechu, se oceňují podle hmotnosti, materiál a tváření dohromady. 0 = položka zůstane v nabídce bez ceny.
-UxCostFormingPrice = Válcování a ohýbání plechů, cena za kg
-UxCostTipFormingPrice = Jen pro nabídky z importovaných modelů STEP: plechy, které se po řezání válcují nebo ohýbají, se oceňují podle hmotnosti, pouze tváření (materiál je v tabulích). 0 = položka zůstane v nabídce bez ceny.
 UxCPDelete = Odstranit
 UxCPDeleteConfirmFormat = Odstranit profil firmy „{0}“? Pole na stránce zůstanou beze změny.
 UxCPGroup = Profily firem
@@ -594,8 +613,10 @@ UxChkTitle = Kontrola vyrobitelnosti
 UxCostColMaterial = Materiál (název obsahuje)
 UxCostColPrice = Cena za kg
 UxCostCurrency = Měna
+UxCostCutOutPrice = Otvory a výřezy, cena za kus
 UxCostCutSpeed = Rychlost řezání [mm/min]
 UxCostDefaultPrice = Výchozí cena za kg
+UxCostFormingPrice = Válcování a ohýbání plechů, cena za kg
 UxCostGroupLabour = Práce a výkaz
 UxCostGroupMaterial = Ceny materiálu
 UxCostGroupSaw = Pila (profily)
@@ -615,13 +636,16 @@ UxCostSawFormat = pila {0}
 UxCostSecondsPerBar = Sekund na tyč (založení)
 UxCostSecondsPerCut = Sekund na řez
 UxCostSecondsPerSheet = Sekund na plech (založení)
+UxCostShapedPrice = Válcované, ohýbané a obráběné díly, cena za kg
 UxCostSheetFormat = plechy {0}
 UxCostShowOnReport = Zobrazit cenu a čas ve specifikaci PDF a Excel
 UxCostTab = Cena a čas
 UxCostTimeFormat = řezání ≈ {0}
 UxCostTipCurrency = Značka za částkou (€, EUR, Kč …); $ a £ se píší před částku.
+UxCostTipCutOutPrice = Jen pro nabídky z importovaných modelů STEP: profily s otvory nebo výřezy se počítají a oceňují po kusech. 0 = položka zůstane v nabídce bez ceny.
 UxCostTipCutSpeed = Průměrný posuv po konturách (vnější kontura a otvory). Závisí na tloušťce: pro nabídku stačí průměr pro obvyklé plechy.
 UxCostTipDefaultPrice = Cena za kg pro materiály bez řádku v tabulce níže. 0 = takový materiál nemá cenu.
+UxCostTipFormingPrice = Jen pro nabídky z importovaných modelů STEP: plechy, které se po řezání válcují nebo ohýbají, se oceňují podle hmotnosti, pouze tváření (materiál je v tabulích). 0 = položka zůstane v nabídce bez ceny.
 UxCostTipHourlyRate = Cena jedné hodiny řezání; 0 = zobrazí se jen čas, bez ceny práce.
 UxCostTipMitreFactor = Šikmý řez trvá tolikrát déle než rovný (nastavení úhlu). Kus se dvěma šikmými konci se počítá jako dva řezy.
 UxCostTipPierceSeconds = Každá uzavřená kontura (vnější i každý otvor) začíná jedním propalem.
@@ -629,6 +653,7 @@ UxCostTipPrices = Řádek platí, když je jeho název obsažen v názvu materi�
 UxCostTipSecondsPerBar = Přinesení tyče k pile, založení a odnesení zbytku.
 UxCostTipSecondsPerCut = Jeden rovný řez včetně měření a upnutí. Každý kus potřebuje jeden řez; platí i pro rovné řezy plechů v gilotinovém režimu.
 UxCostTipSecondsPerSheet = Založení plechu do stroje a sejmutí dílů a zbytku.
+UxCostTipShapedPrice = Jen pro nabídky z importovaných modelů STEP: díly, které nelze vyříznout z tyče nebo rovného plechu, se oceňují podle hmotnosti, materiál a tváření dohromady. 0 = položka zůstane v nabídce bez ceny.
 UxCostTipShowOnReport = Vypnuto: odhad se zobrazí jen ve stavovém řádku po optimalizaci (pro vaši nabídku, ne pro dílnu).
 UxDBarLengthError = Zadejte číslo od {0} do {1} mm.
 UxDGroupCompany = Údaje o firmě
@@ -786,62 +811,34 @@ UxFTipMoveDown = Posunout pole dolů.
 UxFTipMoveUp = Posunout pole nahoru (pořadí na kartě a v sestavě).
 UxFTipRemoveField = Odebrat vybrané vlastní pole. Vestavěná pole nelze odebrat, jen skrýt (V sestavě vypnuto).
 UxFUnmatchedFormat = Sloupce bez odpovídajícího pole: {0}
-# TODO
-UxFreeBannerPending = Free functions are active · the 7-day trial of everything else starts with your first export
-# TODO
-UxFreeBarM = Bar length (m)
-# TODO
-UxFreeBars = Bars to order
-# TODO
-UxFreeBarsCount = Bars
-# TODO
-UxFreeBarsNote = Estimate: total length divided by the bar length, rounded up. Saw kerf, offcuts and the order of the cuts are not counted, so the real number can be higher. The optimised cutting plan gives the exact number and the offcuts.
-# TODO
-UxFreeCardDxf = One DXF per part
-# TODO
-UxFreeCardText = These work without a licence and without the internet: the cut list and the bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part. Cutting plans, PDF reports and the rest open with the 7-day trial.
-# TODO
-UxFreeCardTitle = Free functions
-# TODO
-UxFreeCardTrial = Start the 7-day trial
-# TODO
-UxFreeCardTrialHint = All functions for 7 days. Needs the internet once.
-# TODO
-UxFreeCheck = Parts check
-# TODO
-UxFreeCheckOk = no findings
-# TODO
-UxFreeCutList = Cut list
-# TODO
-UxFreeDuplicate = same name, different size or material
-# TODO
-UxFreeFinding = Finding
-# TODO
-UxFreeGateExplanation = This export needs an active trial or licence. The free functions keep working: the cut list and bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part.
-# TODO
-UxFreeIntro = Free functions, they work without a licence: the cut list in Excel, the bars to order, a basic parts check and the basic purchased parts list.
-# TODO
-UxFreeMenu = Cut list and bars to order (free)…
-# TODO
-UxFreeNoLength = no length
-# TODO
-UxFreeNoMaterial = no material
-# TODO
-UxFreeNoThickness = no thickness
-# TODO
-UxFreePieces = Pieces
-# TODO
-UxFreeSave = Save Excel…
-# TODO
-UxFreeTitle = Cut list and bars to order
-# TODO
-UxFreeTooLong = a piece is longer than the bar
-# TODO
-UxFreeTotalM = Total length (m)
-# TODO
-UxFreeTrialFailedFormat = The 7-day trial could not be started: {0} The free functions keep working. Try again later, or enter a licence key.
-# TODO
-UxFreeUpdateOpen = The new version is on cadorix.com/download (opened in the browser).
+UxFreeBannerPending = Funkce zdarma jsou aktivní · 7denní zkušební verze všeho ostatního začne prvním exportem
+UxFreeBarM = Délka tyče (m)
+UxFreeBars = Tyče k objednání
+UxFreeBarsCount = Tyče
+UxFreeBarsNote = Odhad: celková délka dělená délkou tyče, zaokrouhleno nahoru. Šířka řezu pily, zbytky ani pořadí řezů se nepočítají, skutečný počet tedy může být vyšší. Optimalizovaný nářezový plán udává přesný počet i zbytky.
+UxFreeCardDxf = Jedno DXF na díl
+UxFreeCardText = Tyto funkce fungují bez licence a bez internetu: seznam přířezů a tyče k objednání v Excelu, kontrola dílů, základní seznam nakupovaných dílů a jedno DXF na díl. Nářezové plány, sestavy PDF a ostatní se otevřou se 7denní zkušební verzí.
+UxFreeCardTitle = Funkce zdarma
+UxFreeCardTrial = Spustit 7denní zkoušku
+UxFreeCardTrialHint = Všechny funkce na 7 dní. Internet je potřeba jednou.
+UxFreeCheck = Kontrola dílů
+UxFreeCheckOk = bez zjištění
+UxFreeCutList = Seznam přířezů
+UxFreeDuplicate = stejný název, jiný rozměr nebo materiál
+UxFreeFinding = Zjištění
+UxFreeGateExplanation = Tento export vyžaduje aktivní zkušební verzi nebo licenci. Funkce zdarma fungují dál: seznam přířezů a tyče k objednání v Excelu, kontrola dílů, základní seznam nakupovaných dílů a jedno DXF na díl.
+UxFreeIntro = Funkce zdarma fungují bez licence: seznam přířezů v Excelu, tyče k objednání, základní kontrola dílů a základní seznam nakupovaných dílů.
+UxFreeMenu = Seznam přířezů a tyče k objednání (zdarma)…
+UxFreeNoLength = bez délky
+UxFreeNoMaterial = bez materiálu
+UxFreeNoThickness = bez tloušťky
+UxFreePieces = Kusy
+UxFreeSave = Uložit Excel…
+UxFreeTitle = Seznam přířezů a tyče k objednání
+UxFreeTooLong = kus je delší než tyč
+UxFreeTotalM = Celková délka (m)
+UxFreeTrialFailedFormat = 7denní zkušební verzi se nepodařilo spustit: {0} Funkce zdarma fungují dál. Zkuste to později nebo zadejte licenční klíč.
+UxFreeUpdateOpen = Nová verze je na cadorix.com/download (otevřeno v prohlížeči).
 UxGColumnsReset = Obnovit výchozí
 UxGColumnsTable = Tabulka
 UxGDensityCompact = Kompaktní (více na stránku)
@@ -1203,14 +1200,6 @@ UxNoModel = žádný model
 UxOBulkAutoFormat = Směr válcování automatický pro plechy: {0}.
 UxOBulkFreeFormat = Směr válcování volný (bez omezení) pro plechy: {0}.
 UxOConflict = ⚠ Ohyby ve dvou směrech – rozhoduje směr s větší celkovou délkou ohybů
-UxOffCutOuts = Otvory a výřezy v profilech
-UxOffCutOutsNote = kusy s prací navíc kromě řezu pilou
-UxOffNoMaterialFormat = {0} kusů nemá v modelu materiál a počítá se jako ocel (7850 kg/m³): jakost potvrďte se zákazníkem.
-UxOffShaped = Válcované, ohýbané a obráběné díly
-UxOffShapedNoteFormat = {0} ks mimo řezný plán, čistá hmotnost z modelu
-UxOffForming = Válcování a ohýbání plechů
-UxOffFormingNoteFormat = {0} ks, čistá hmotnost rozvinutých plechů
-UxOffStepFormat = Množství jsou načtena z importovaného modelu {0}. {1}
 UxOGrain = Směr válcování
 UxOGrainHeaderTip = Směr válcování plechu. Klikněte na buňku pro výběr; vyberte více plechů (Ctrl / Shift) a klikněte pravým tlačítkem: volný nebo automatický.
 UxOGrainIgnoredFormat = \s⚠ Směr válcování ignorován pro plechy: {0} – ve směru válcování se nevejdou na žádnou tabuli: {1}.
@@ -1264,11 +1253,15 @@ UxOffColAmount = Částka
 UxOffColItem = Položka
 UxOffColPos = Poz.
 UxOffColUnitPrice = Jedn. cena
+UxOffCutOuts = Otvory a výřezy v profilech
+UxOffCutOutsNote = kusy s prací navíc kromě řezu pilou
 UxOffCutting = Řezání
 UxOffEstimateNoteFormat = Odhad z 3D modelu a nářezového plánu; svary podle {0}.
 UxOffFileName = Nabídka
 UxOffFiller = Přídavný materiál a plyn
 UxOffFillerNoteFormat = svarový kov {0} kg
+UxOffForming = Válcování a ohýbání plechů
+UxOffFormingNoteFormat = {0} ks, čistá hmotnost rozvinutých plechů
 UxOffGalvanize = Žárové zinkování
 UxOffIntro = Nabídka se počítá z načteného modelu a posledního nářezového plánu. Ceny a sazby pocházejí z Nastavení, Cena a čas.
 UxOffMargin = Marže
@@ -1276,6 +1269,7 @@ UxOffMarginPercent = Marže [%]
 UxOffMenuExcel = Nabídka (Excel)…
 UxOffMenuPdf = Nabídka (PDF)…
 UxOffNoBeads = Model nemá žádné svarové housenky.
+UxOffNoMaterialFormat = {0} kusů nemá v modelu materiál a počítá se jako ocel (7850 kg/m³): jakost potvrďte se zákazníkem.
 UxOffNoPriceFormat = Bez ceny (Nastavení, Cena a čas): {0}.
 UxOffPaint = Lakování
 UxOffPartsFormat = díly: {0}
@@ -1284,11 +1278,14 @@ UxOffPurchasedFormat = Nakupované díly (položek: {0}) nejsou zahrnuty.
 UxOffPurchasedLine = Nakupované díly
 UxOffPurchasedNoteFormat = {0} z {1} položek má cenu
 UxOffSavedFormat = Nabídka {0} uložena: {1}
+UxOffShaped = Válcované, ohýbané a obráběné díly
+UxOffShapedNoteFormat = {0} ks mimo řezný plán, čistá hmotnost z modelu
 UxOffSheet = Nabídka
 UxOffSheets = Materiál, plechy
 UxOffSheetsFormat = tabule: {0}
 UxOffSourceJoints = Svary odhadnuty ze styků profilů
 UxOffSourceModelFormat = Svary ze svarových housenek modelu (housenky: {0}, {1} m)
+UxOffStepFormat = Množství jsou načtena z importovaného modelu {0}. {1}
 UxOffSubtotal = Mezisoučet
 UxOffTipMenu = Kalkulace pro zákazníka: materiál, řezání, svařování, přídavný materiál, povrchová úprava, marže a celkem. Ceny a sazby: Nastavení, Cena a čas.
 UxOffTitle = Nabídka / kalkulace
@@ -1322,6 +1319,34 @@ UxOrdSheets = Tabule (k nákupu)
 UxOrdTipMenu = Jen to, co se musí koupit (tyče a tabule k nákupu, nakupované díly), s údaji firmy a projektu a prázdnými sloupci cen, připravené k odeslání. Bez skladu, zbytků a nářezových plánů.
 UxOrdTitle = Objednávka / poptávka
 UxOrdUnitPrice = Jedn. cena
+UxOutArea = Plocha
+UxOutBends = Ohyby
+UxOutBentFormat = zakružené, vnitřní R {0}, {1}
+UxOutContinued = (pokračování)
+UxOutFreeform = volná křivka, ověřte délku
+UxOutMark = Označení
+UxOutMassEach = Hmotnost / ks
+UxOutMenuExcel = Excel pro externí dílnu…
+UxOutMenuPdf = PDF pro externí dílnu…
+UxOutNoMass = * Bez dílů, jejichž hmotnost není známa.
+UxOutNoteAngles = A1 = levý konec, A2 = pravý konec podle nákresu; 0° = rovný řez. Náčrt ukazuje směr řezů a není v měřítku.
+UxOutNoteBent = Modrý oblouk = zakružený kus, vyklenutý k vnější straně ohybu; viz seznam ohybů.
+UxOutNoteFlat = Rozviny ohýbaných dílů jsou vytvořeny s přídavkem na ohyb z modelu; před řezáním ověřte, zda vyhovuje vašim nástrojům.
+UxOutNotePlanning = Rozvržení na tyče a tabule plánuje dílna.
+UxOutNotePlates = Plechy: celkový rozměr přířezu; ohýbaný díl: rozměr rozvinu.
+UxOutNoteSizesFormat = Konečné rozměry z modelu, bez přídavku na řez pilou a bez svarové mezery. Délka = celková délka přes nejdelší body (od špičky ke špičce); zakružený kus: rozvinutá délka. Délky v {0}.
+UxOutNothing = Nejsou žádné díly k vypsání.
+UxOutPkgExcel = Seznam přířezů (Excel)
+UxOutPkgOwn = Vlastní dílna
+UxOutPkgPdf = Seznam přířezů (PDF)
+UxOutPkgTip = Pro dílnu, která si materiál nakupuje sama: konečné délky a úhly z modelu, bez tyčí, tabulí, přídavků a cen.
+UxOutSetting = Externí dílna
+UxOutSettingGoods = Uvést i nakupované díly
+UxOutSquare = rovný řez
+UxOutTipMenu = Pro dílnu, která si nakupuje vlastní tyče a tabule: každý díl s množstvím, konečnou délkou, oběma úhly řezu a hmotností. Bez nářezového plánu, bez skladu, bez zbytků a bez cen. Funguje bez skladu a bez optimalizace.
+UxOutTipSettingGoods = PDF a Excel pro externí dílnu: nakupované díly bez dodavatele a cen. Vypnuto, když je dodáváte sami.
+UxOutTitle = Seznam přířezů
+UxOutTotalLength = Celková délka
 UxPMenuNest = DXF – rozmístěné tabule…
 UxPNestButton = DXF – rozmístěné tabule
 UxPNestFileSuffix = optimalizované tabule
@@ -1389,6 +1414,7 @@ UxPkgItem_bends = Seznam ohybů (PDF)
 UxPkgItem_excel = Sestava Excel
 UxPkgItem_labels = Štítky (PDF)
 UxPkgItem_laser = DXF dílů pro laser
+UxPkgItem_laserparts = Samostatné DXF pro každý díl
 UxPkgItem_nc1 = Soubory DSTV NC1 a jejich náhled v PDF (podsložka NC1)
 UxPkgItem_nest = DXF rozmístěných tabulí
 UxPkgItem_offer = Nabídka / kalkulace (Excel a PDF)
@@ -1397,6 +1423,10 @@ UxPkgItem_pdf = Specifikace materiálu a nářezové plány (PDF)
 UxPkgItem_sawcsv = Seznam pro pilu (CSV)
 UxPkgMenu = Výrobní balíček…
 UxPkgRun = Zapsat balíček
+UxPkgTipLaserParts = Jedno DXF na díl místo jednoho souboru se všemi díly. Názvy souborů a složky podle tloušťky jako v nastavení laserového DXF; s revizí název končí jejím označením, například _Rev1.
+UxPkgItem_laserflat = Bez ohýbaných dílů
+UxPkgTipLaserFlat = Pro dílny, které si rozviny připravují samy podle svých nástrojů. Ohýbané a zakružované díly zůstanou v seznamu řezů, ale bez DXF.
+UxPkgBentLeftOutFormat = Ohýbané díly bez DXF ({0}): {1}
 UxPkgTipMenu = Všechny exporty pro dílnu najednou do jedné složky: specifikace, Excel, DXF pro laser, rozmístěné tabule, štítky, soubory pro pilu a objednávka u dodavatele, s volbami naposledy použitými v každém exportu.
 UxPkgTitle = Výrobní balíček
 UxPkgWarningsFormat = Upozornění ({0}):
@@ -1529,10 +1559,15 @@ UxResultShortFormat = Výsledek: tyče {0}, tabule {1}.
 UxRevAccept = Přijmout jako nový referenční stav
 UxRevAccepted = Současný stav je nyní novým referenčním stavem pro porovnání revizí.
 UxRevAdded = Nové
+UxRevAllowance = Přídavek na obrábění
 UxRevAngles = Úhly
 UxRevArticleNumber = Katalogové č.
 UxRevBannerFormat = Změny od exportu z {0}: {1}
 UxRevBannerSetting = Zobrazit změny po načtení
+UxRevBendMoved = ohyb posunut
+UxRevBendTurned = ohnuto na opačnou stranu
+UxRevBends = Ohyby
+UxRevBodiesFormat = [těla: {0} z {1}]
 UxRevCatProfile = Profil
 UxRevCatPurchased = Nakupovaný díl
 UxRevCatSheet = Plech
@@ -1542,19 +1577,33 @@ UxRevColChange = Změna
 UxRevColDetails = Co se změnilo
 UxRevColKind = Druh
 UxRevColPosition = Pozice
+UxRevContour = Kontura
+UxRevCutDirection = Směr řezů
+UxRevCutoutChanged = výřez změněn
+UxRevCutoutFormat = výřez {0}
+UxRevCutoutMoved = výřez posunut
 UxRevDescription = Popis
 UxRevDesignation = Označení
 UxRevEmpty = (žádné)
+UxRevEndChanged = změněn konec nebo zářez
 UxRevFinish = Povrch
+UxRevHoleMoved = otvor posunut
+UxRevHoles = Otvory
 UxRevIntroFormat = Model byl porovnán se svým posledním exportem ({0}): {1}. Řežte a objednávejte podle nových dokumentů; dřívější nářezový seznam je zastaralý.
 UxRevLength = Délka
 UxRevManufacturer = Výrobce
+UxRevMass = Hmotnost
 UxRevMaterial = Materiál
+UxRevMirrored = zrcadleno
+UxRevOutlineChanged = změněna vnější kontura
 UxRevPdfNoteFormat = Porovnáno s exportem z {0}: {1}. Dokumenty dřívějších exportů již neplatí.
 UxRevPrint = Vytisknout změny v PDF a Excelu
 UxRevProfile = Profil
+UxRevProfilesSkipped = profily neporovnány (vypnuto)
 UxRevQuality = Pevnostní třída
 UxRevQuantity = Množství
+UxRevReading = Čtení kontur a otvorů pro porovnání…
+UxRevReadingHolesFormat = Čtení otvorů profilů {0}
 UxRevRemoved = Odebráno
 UxRevSheet = Změny
 UxRevShow = Zobrazit změny
@@ -1566,6 +1615,31 @@ UxRevTipBannerSetting = Žlutý pruh po Načíst model, když se model liší od
 UxRevTipPrint = Stránka „Změny od posledního exportu“ za specifikací materiálu v PDF a list „Změny“ v Excelu, jen když se něco změnilo.
 UxRevTipShow = Co se v modelu změnilo od posledního exportu: nové a odebrané pozice, změněná množství, délky, úhly, profily a materiály, plechy a nakupované díly.
 UxRevTitle = Změny od posledního exportu
+UxRevUncheckedPiecesFormat = otvory nezkontrolovány (profily: {0})
+UxRevUncheckedPlatesFormat = kontura nezkontrolována (plechy: {0})
+UxRevUncheckedTip = Neporovnáno:
+UxRnBannerFormat = Změny od {0} ({1}): {2}
+UxRnBlank = Zadejte revizi, např. 0 nebo A, abyste mohli sledovat změny. Prázdné = export bez revize.
+UxRnChangesList = Seznam změn
+UxRnColAuthor = Autor
+UxRnColDate = Datum
+UxRnColReason = Důvod změny
+UxRnField = Revize
+UxRnFirst = První vydání: není žádná dřívější revize k porovnání.
+UxRnHistory = Vydané revize
+UxRnHistoryDamaged = Soubor s vydanými revizemi tohoto modelu nelze přečíst, proto nejsou změny od poslední revize známy. Příští revize začne novou historii; starý soubor zůstane zachován.
+UxRnHistoryFailedFormat = Revizi se nepodařilo uložit do historie modelu: {0}
+UxRnIntroFormat = Model byl porovnán s {0}, vydanou {1}: {2}. S výrobním balíčkem vydejte novou revizi; do té doby má dílna dřívější dokumenty.
+UxRnIssuedFormat = {0} tohoto modelu již byla vydána {1}. Exportovat novou revizi, nebo nahradit {0}?
+UxRnNewFormat = Nová revize ({0})
+UxRnNoChangesFormat = Žádné změny od {0} ({1}).
+UxRnNoteFormat = Porovnáno s {0} vydanou {1}: {2}. Dokumenty dřívějších revizí již neplatí.
+UxRnOldFilesFormat = Ve složce jsou ještě starší soubory: {0}
+UxRnReason = Důvod změny (nepovinné)
+UxRnReplaceFormat = Nahradit {0}
+UxRnSinceFormat = Od {0} ({1}): {2}
+UxRnTipField = Revize odeslaná do dílny, např. 1 nebo B. Tiskne se na každou stránku a na štítky a přidává se k názvům souborů (_Rev1). Prázdné = bez revize. Pamatuje se pro tento model; do modelu se nic nezapisuje.
+UxRnTitleFormat = Změny od {0}
 UxRunAdd = Přidat tento model do dávky
 UxRunAddedFormat = {0} přidán do dávky ({1} modelů: {2}).
 UxRunClear = Vyprázdnit dávku
@@ -1594,28 +1668,6 @@ UxSMenuPageHeader = Také v záhlaví každé stránky
 UxSMenuRemove = Odebrat ze sestavy
 UxSMenuWidth = Šířka
 UxSNoSelection = Klikněte na pole
-UxSelFollow = Zobrazit vybraný díl v seznamech
-UxSelGroup = Výběr v SOLIDWORKSu
-UxSelTipFollow = Díl, tělo nebo plocha vybraná ve stromu nebo v grafické oblasti označí svůj řádek na kartě Kusy, Plechy nebo Komponenty.
-UxSpBarsFormat = tyče {0}
-UxSpColumnsHint = V PDF jsou označení, popis a poznámka v jednom sloupci Název. Prázdné sloupce se vynechají a hodnota stejná ve všech řádcích se vytiskne jednou pod tabulkou. Excel zachová všechny sloupce.
-UxSpGoodsFormat = nakupované díly {0} kg
-UxSpGoodsNoMass = nakupované díly bez hmotnosti
-UxSpMaterialAll = Materiál (objednávka a sklad)
-UxSpMaterialOrder = Materiál k objednání
-UxSpName = Název
-UxSpNetParts = Čistá hmotnost dílů
-UxSpNetSteel = Čistá hmotnost oceli
-UxSpNoMassFormat = * Bez hmotnosti položky {0} (hmotnost není zadána)
-UxSpOfAllFormat = {0} % materiálu
-UxSpOfOrderFormat = {0} % objednané hmotnosti
-UxSpPlatesFormat = plechy {0}
-UxSpProfilesFormat = profily {0}
-UxSpSheetsFormat = tabule {0}
-UxSpSteelAll = Ocel (objednávka a sklad)
-UxSpSteelOrder = Ocel k objednání
-UxSpSurface = Plocha k úpravě
-UxSpWithGoods = Celkem s nakupovanými díly
 UxSSAutoRowsNote = Řádky, které CutOptimizer přidává sám k nákupu (tyče standardní délky), nejsou sklad a nepřesouvají se.
 UxSSBrowse = Procházet…
 UxSSBusyFormat = Sdílený sklad se právě mění na {0}; zkuste to za chvíli znovu.
@@ -1643,18 +1695,6 @@ UxSSSaveFailedFormat = Změnu se nepodařilo uložit do sdíleného skladu ({0})
 UxSSTipFolder = Síťová složka, do které mohou zapisovat všechny počítače firemní licence, např. \\\\server\\share\\CutOptimizer. Prázdné = jen sklad tohoto počítače.
 UxSSampleValue = Ukázkový text
 UxSTablesHint = … tabulky sestavy …
-UxStepCheckFormat = , {0} ke kontrole
-UxStepComplex = mnoho ploch, jen vnější rozměr
-UxStepCut = otvory nebo výřezy, {0:0.#} % materiálu
-UxStepCutsFormat = , {0} s otvory nebo výřezy
-UxStepFlat = není rovný plech (ohnutý, obrobený nebo dutý), jen vnější rozměr
-UxStepLength = volná křivka, délka je odhad
-UxStepMatchFormat = STEP: odpovídá {0} z {1} kusů
-UxStepNoMaterial = v modelu bez materiálu, počítáno jako ocel (7850 kg/m³)
-UxStepRead = Načteno jako
-UxStepSection = průřez nerozpoznán, jen vnější rozměr
-UxStepTitle = Zkontrolovat podle modelu STEP
-UxStepVolume = objem se liší od profilu o {0:0.#} %
 UxSTipAutomatic = Pole se řadí do řádků po 6 v pořadí seznamu polí (jako dosud), šířky zůstanou.
 UxSTipCell = Přetažením přesunete · pravé tlačítko: šířka a možnosti
 UxSTipChip = Není v sestavě - přetáhněte na stránku nebo dvakrát klikněte
@@ -1693,6 +1733,9 @@ UxSawTipMenuCsv = Každý řez posledního plánu v pořadí řezání, tyč po 
 UxSawTipMenuNc1 = Jeden soubor DSTV NC1 na každý kus posledního plánu (profil, délka, průřez, úhly řezu, počet) pro pily a linky na nosníky. Zapisují se kruhové otvory a drážky (blok BO), výřezy skrz stěnu (blok IK) a vnější kontura kusů s vybráním na konci (blok AK); šikmé otvory zatím nejsou zahrnuty.
 UxSawTipMenuNc1Mark = Je-li zaškrtnuto, každý soubor NC1 dostane označení kusu (blok SI) a obrys každého přivařeného dílu (bloky KO: výztuhy, styčníkové plechy, čelní desky nebo nosníky, které se dotýkají vnější plochy: tělesa stejného dílu SOLIDWORKS a v sestavě i díly z jiných souborů, bez dílů Toolbox), takže je značkovací jednotka pily nebo vrtací linky napíše na profil. Označení je na předním pohledu, písmo 10 mm, mimo otvory, výřezy, řezané konce a přivařené díly. Pro stroje bez značkovací jednotky zrušte zaškrtnutí.
 UxSawTipMenuNc1Preview = Vykreslí vybrané soubory NC1 (z CutOptimizeru nebo jiného programu) do PDF, jedna stránka na kus: pohledy v měřítku s vnější konturou, výřezy, otvory, drážkami, značkovacími čarami a označením kusu a seznam všech položek. Zkontrolujte soubor dříve, než půjde na linku.
+UxSelFollow = Zobrazit vybraný díl v seznamech
+UxSelGroup = Výběr v SOLIDWORKSu
+UxSelTipFollow = Díl, tělo nebo plocha vybraná ve stromu nebo v grafické oblasti označí svůj řádek na kartě Kusy, Plechy nebo Komponenty.
 UxSettingsSaveFailedFormat = Nastavení se nepodařilo uložit: {0}
 UxShopAluminium = Hliník
 UxShopDies = Otevření V matric [mm]
@@ -1711,6 +1754,25 @@ UxShopStainless = Nerez
 UxShopSteel = Ocel
 UxShopTitle = Stroje dílny
 UxShowAllColumns = Zobrazit všechny sloupce
+UxSpBarsFormat = tyče {0}
+UxSpColumnsHint = V PDF jsou označení, popis a poznámka v jednom sloupci Název. Prázdné sloupce se vynechají a hodnota stejná ve všech řádcích se vytiskne jednou pod tabulkou. Excel zachová všechny sloupce.
+UxSpGoodsFormat = nakupované díly {0} kg
+UxSpGoodsNoMass = nakupované díly bez hmotnosti
+UxSpMaterialAll = Materiál (objednávka a sklad)
+UxSpMaterialOrder = Materiál k objednání
+UxSpName = Název
+UxSpNetParts = Čistá hmotnost dílů
+UxSpNetSteel = Čistá hmotnost oceli
+UxSpNoMassFormat = * Bez hmotnosti položky {0} (hmotnost není zadána)
+UxSpOfAllFormat = {0} % materiálu
+UxSpOfOrderFormat = {0} % objednané hmotnosti
+UxSpPlatesFormat = plechy {0}
+UxSpProfilesFormat = profily {0}
+UxSpSheetsFormat = tabule {0}
+UxSpSteelAll = Ocel (objednávka a sklad)
+UxSpSteelOrder = Ocel k objednání
+UxSpSurface = Plocha k úpravě
+UxSpWithGoods = Celkem s nakupovanými díly
 UxStartDone = Všechny kroky jsou hotové. Otevřete vlastní model a zopakujte kroky 2 až 4.
 UxStartHiddenStatus = Panel Začínáme je skrytý. Vrátí ho Nastavení > Znovu zobrazit Začínáme.
 UxStartHide = Znovu nezobrazovat
@@ -1743,8 +1805,20 @@ UxStartTitle = Začínáme
 UxStateLoaded = ● načteno
 UxStateOutdated = ○ výsledek zastaralý
 UxStepCheck = ② Kontrola
+UxStepCheckFormat = , {0} ke kontrole
+UxStepComplex = mnoho ploch, jen vnější rozměr
+UxStepCut = otvory nebo výřezy, {0:0.#} % materiálu
+UxStepCutsFormat = , {0} s otvory nebo výřezy
 UxStepExport = ③ Export
+UxStepFlat = není rovný plech (ohnutý, obrobený nebo dutý), jen vnější rozměr
+UxStepLength = volná křivka, délka je odhad
 UxStepLoad = ① Načtení
+UxStepMatchFormat = STEP: odpovídá {0} z {1} kusů
+UxStepNoMaterial = v modelu bez materiálu, počítáno jako ocel (7850 kg/m³)
+UxStepRead = Načteno jako
+UxStepSection = průřez nerozpoznán, jen vnější rozměr
+UxStepTitle = Zkontrolovat podle modelu STEP
+UxStepVolume = objem se liší od profilu o {0:0.#} %
 UxSurfGalvanizeFormat = zinkování {0} kg ≈ {1}
 UxSurfGalvanizePrice = Žárové zinkování, cena za kg
 UxSurfGroup = Povrchová úprava
@@ -1929,24 +2003,15 @@ UxUnNoBar = žádná tyč pro tento profil a materiál
 UxUnTooFew = málo tyčí na skladě
 UxUnTooLongFormat = delší než nejdelší tyč ({0})
 UxUnassignedShortFormat = \sNepřiřazeno: {0} ks – {1}.
-# TODO
-UxV14FileName = File name of a part
-# TODO
-UxV14Folder = Folder for the DXF files of the parts
-# TODO
-UxV14FreeNote = Without a licence: one DXF per part with the cut contour and the bend lines. One DXF with all parts, engraving and the PDF cutting list are part of the licence.
-# TODO
-UxV14OnePerPart = One DXF per part (thickness, material and quantity in the file name)
-# TODO
-UxV14SavedFormat = Laser DXF saved: {0} files in {1}
-# TODO
-UxV14ThicknessFolders = One folder per thickness
-# TODO
+UxV14FileName = Název souboru dílu
+UxV14Folder = Složka pro soubory DXF dílů
+UxV14FreeNote = Bez licence: jedno DXF na díl s řeznou konturou a ohybovými čarami. Jedno DXF se všemi díly, gravírování a řezný list PDF jsou součástí licence.
+UxV14OnePerPart = Jedno DXF na díl (tloušťka, materiál a množství v názvu souboru)
+UxV14SavedFormat = Laserové DXF uloženo, souborů: {0}, do {1}
+UxV14ThicknessFolders = Jedna složka na tloušťku
 UxV14TipFileName = Template of the file name. Fields: {title} = the name from the engraving logic (drawing number and file name), {name} = file name, {drawing} = drawing number, {thickness}, {material}, {qty} = total quantity. Spaces become _, empty fields are left out, equal names get _2, _3. The line below shows the name of the first part.
-# TODO
-UxV14TipOnePerPart = Writes every part into its own DXF file with the part at 0,0: cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The quantity is the total of the loaded model. The PDF cutting list, when ticked, is saved in the same folder.
-# TODO
-UxV14TipThicknessFolders = Puts the files into subfolders such as "3mm"; when one thickness comes in several materials, one folder per material ("3mm_S235JR").
+UxV14TipOnePerPart = Zapíše každý díl do vlastního souboru DXF s dílem v bodě 0,0: řezná kontura, ohybové čáry a gravírování ve svých vrstvách, bez popisku a bez rámečku. Místo souboru volíte složku. Množství je celkové za načtený model. Řezný list PDF, je-li zaškrtnut, se uloží do stejné složky.
+UxV14TipThicknessFolders = Uloží soubory do podsložek, např. „3mm“; pokud je jedna tloušťka z více materiálů, jedna složka na materiál („3mm_S235JR“).
 UxWColDirection = Směr
 UxWColLength = Délka [mm]
 UxWColMeasure = Doraz [mm]
@@ -1996,61 +2061,35 @@ UxWTipRemnantsToStock = Přidá použitelné zbytky z posledního nástřihu do 
 UxWTipStages = Kolikrát se kus otočí a řeže znovu. 2: tabule se rozřeže na pásy a každý pás příčně na díly – nejjednodušší práce. 3: kusy pásu lze rozříznout ještě jednou. Bez omezení: nejlepší využití tabule, ale více otáčení. Díl menší než jeho kus dostane vždy ještě jeden ořezový řez.
 UxWTipTrim = Pás odříznutý ze všech čtyř okrajů tabule před řezáním dílů (čisté, pravoúhlé hrany). 0 = okraje tabule se použijí tak, jak jsou.
 UxWTrim = Oříznutí okrajů [mm]
-# TODO
-UxWdBroken = The view is shortened (break); the dimensions are true lengths.
-# TODO
-UxWdCutOutsFormat = Cut-outs: {0}
-# TODO
-UxWdCutsFormat = Cut angles: end 1 {0}°, end 2 {1}°
-# TODO
-UxWdFileName = workshop_drawings
-# TODO
-UxWdGroup = Sub-assembly
-# TODO
-UxWdHoles = Holes
-# TODO
-UxWdLength = Length
-# TODO
-UxWdMarks = Blue dashed: where parts are welded on (marking lines).
-# TODO
-UxWdMassPiece = Mass / pc
-# TODO
-UxWdMassTotal = Total mass
-# TODO
-UxWdMenu = Workshop drawings of profiles (PDF)
-# TODO
-UxWdMenuMake = Make PDF…
-# TODO
-UxWdNoGeometry = Holes and contours not read from the model: only length, section and cut angles.
-# TODO
-UxWdNoGeometryFormat = {0} pieces without holes and contours (body not found in the open model).
-# TODO
-UxWdNoSection = section unknown
-# TODO
-UxWdNotes = Notes
-# TODO
-UxWdOverflow = The piece does not fit the sheet at 1:250: choose a larger sheet.
-# TODO
-UxWdPieces = pcs
-# TODO
-UxWdProfile = Profile
-# TODO
-UxWdProject = Project
-# TODO
-UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
-# TODO
-UxWdSectionFormat = Section {0}
-# TODO
-UxWdSheetFormat = Sheet {0}
+UxWdBroken = Pohled je zkrácen (přerušení); kóty udávají skutečné délky.
+UxWdCutOutsFormat = Výřezy: {0}
+UxWdCutsFormat = Úhly řezu: konec 1 {0}°, konec 2 {1}°
+UxWdFileName = dílenské_výkresy
+UxWdGroup = Podsestava
+UxWdHoles = Otvory
+UxWdLength = Délka
+UxWdMarks = Modře čárkovaně: místa přivaření dílů (orýsovací čáry).
+UxWdMassPiece = Hmotnost / ks
+UxWdMassTotal = Celková hmotnost
+UxWdMenu = Dílenské výkresy profilů (PDF)
+UxWdMenuMake = Vytvořit PDF…
+UxWdNoGeometry = Otvory a kontury nebyly z modelu načteny: jen délka, průřez a úhly řezu.
+UxWdNoGeometryFormat = Kusy bez otvorů a kontur: {0} (tělo v otevřeném modelu nenalezeno).
+UxWdNoSection = průřez neznámý
+UxWdNotes = Poznámky
+UxWdOverflow = Kus se v měřítku 1:250 nevejde na list: zvolte větší list.
+UxWdPieces = ks
+UxWdProfile = Profil
+UxWdProject = Projekt
+UxWdSavedFormat = Dílenské výkresy, listů: {0}, uloženo do {1}.
+UxWdSectionFormat = Řez {0}
+UxWdSheetFormat = List {0}
 UxWdShowSetting = Zobrazit v nabídce Export
-# TODO
-UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipMenu = Jeden výkres na každý kus z posledního plánu: pohledy s otvory, drážkami, výřezy, zářezy a místy přivařených dílů, souřadnicové kóty od konce 1, průřez konce, úhly řezu a rohové razítko. Kreslí se z otevřeného modelu (jako soubory NC1); model se nemění a nevytváří se žádný výkres SOLIDWORKS.
 UxWdTipShowSetting = Dílenské výkresy profilů (PDF) v nabídce Export > Pila, NC1 a trubkový laser. Vytvářejí se jen tehdy, když je zvolíte; pokud je nepoužíváte, vypněte to. Agenti AI je mohou vytvářet i nadále.
-# TODO
-UxWdTitle = Workshop drawing
+UxWdTitle = Dílenský výkres
 UxWdTitleSetting = Dílenské výkresy
-# TODO
-UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
+UxWdUnits = Rozměry v mm; souřadnice od konce 1, napříč od spodní hrany každého pohledu.
 UxWeldAssembly = Montáž na díl [min]
 UxWeldAssumedA = a předpokládáno (tloušťka stěny neznámá)
 UxWeldColJoints = Styky

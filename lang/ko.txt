@@ -358,13 +358,35 @@ UxAgOpenLog = 로그 열기
 UxAgStatusFormat = AI 에이전트: {0}…
 UxAgTip = 끄기: CutOptimizerMcp.exe가 오류를 받으며 AI 어시스턴트는 CutOptimizer에서 아무것도 할 수 없습니다.
 UxAgTipModelWrite = Off: an agent can only show which Description / weight it would write. On: after you agree in the chat it writes them; you save the parts yourself.
+UxAlCheckTipFormat = 모델에서 부재가 변경되었습니다. 이전: {0}. 현재: {1}. 여유를 확인하고 다시 입력하여 확정하십시오.
+UxAlClearedFormat = 전체 여유가 다시 적용됩니다 ({0}), 행: {1}.
+UxAlColumn = 여유
+UxAlCutToFormat = {0}로 절단
+UxAlForgotten = 이어받지 못한 여유를 기록에서 지웠습니다.
+UxAlHintFormat = 전체 여유(현재 {0})를 대신합니다. 비움 = 전체 여유 적용. 0 = 모델과 똑같이.
+UxAlLoadedCheckFormat = 확인 필요 {0}
+UxAlLoadedFormat = 부재별 여유: 이어받음 {0}
+UxAlLoadedMissingFormat = 부재를 찾을 수 없음 {0}
+UxAlLoadedUnclearFormat = 부재가 불명확함 {0}
+UxAlMenu = 가공 여유…
+UxAlMenuForget = 이어받지 못한 여유 지우기 ({0})
+UxAlMissingLineFormat = 부재를 찾을 수 없어 여유를 적용하지 않음: {0}, 여유 {1}
+UxAlModelFormat = (모델 {0})
+UxAlNcFormat = NC1의 가공 여유: 추가 길이는 모두 끝 2(X가 큰 쪽)에 있고, 구멍과 절개부는 끝 1로부터의 거리를 유지합니다. 부재: {0}
+UxAlNcModelFormat = NC1 파일은 모델 길이입니다. 절단 목록에 따라 이 부재들은 더 길게 절단해야 합니다: {0}
+UxAlOfferFormat = - 개별 가공 여유가 있는 부재: {0}
+UxAlPromptFormat = 길이에 추가 [{0}], 선택한 행: {1}
+UxAlRangeFormat = {0}에서 {1} 사이의 숫자를 입력하십시오.
+UxAlSaveFailedFormat = 여유를 저장할 수 없습니다: {0}
+UxAlSetFormat = 가공 여유 {0}, 행: {1}.
+UxAlStepFormat = STEP 파일은 모델 길이이며 가공 여유가 없습니다: {0}
+UxAlTitle = 가공 여유
+UxAlUnclearLineFormat = 가능한 부재가 여러 개여서 여유를 적용하지 않음: {0}, 여유 {1}
+UxAlUnsaved = 모델이 아직 저장되지 않았습니다. 여유는 SOLIDWORKS를 닫을 때까지만 유지됩니다.
 UxArcConvert = 호와 선으로 변환
 UxArcTipCurves = 그대로 유지: 스플라인과 타원은 SPLINE / ELLIPSE로 남습니다. 호: 접하는 호(곡선이 직선인 곳은 선)로 바뀌어 부드럽게 절단되며 선분보다 엔티티가 훨씬 적습니다. 선분: 직선 선분으로 바뀝니다. 레이저 소프트웨어가 스플라인을 제대로 읽지 못하면 호나 선분을 사용하세요.
 UxArcTipTolerance = 곡선과 이를 대신하는 호 또는 선분 사이의 최대 거리(mm). 작을수록 정확하지만 엔티티가 많아집니다(보통 0.01~0.1 mm). "그대로 유지"에서는 사용하지 않습니다.
 UxBAdvanced = 고급
-UxBcHuge = 어떤 바나 판재보다 큼(바닥, 기초, 건물?), 질량은 계산하지 않음
-UxBcMassFormat = , 개당 {0} kg
-UxBcShaped = 롤 벤딩, 절곡 또는 기계 가공 부품, 절단 계획에 없음
 UxBFitToSection = 원자재 단면 안에 부재 배치 (3D)
 UxBPlatesTab = 판 부품(파트)
 UxBStockProfiles = 형강 / 원자재
@@ -403,6 +425,8 @@ UxBcDifferenceFormat = 경고: 바디 수가 맞지 않습니다(차이 {0}).
 UxBcExcludedTitle = 절단 계획에서 제외됨
 UxBcGross = 합계(부가세 포함)
 UxBcHidden = 숨겨진 바디
+UxBcHuge = 어떤 바나 판재보다 큼(바닥, 기초, 건물?), 질량은 계산하지 않음
+UxBcMassFormat = , 개당 {0} kg
 UxBcNarrow = 좁은 판재
 UxBcNarrowRatio = 평철 기준 길이 / 너비
 UxBcNarrowSheet = 판재에서 절단
@@ -411,6 +435,7 @@ UxBcNet = 합계(부가세 별도)
 UxBcNoCutList = 용접구조물 부재도 판재도 아님(감지: 절단 리스트만)
 UxBcReason = 사유
 UxBcReload = 설정이 저장되었습니다. 적용하려면 모델을 다시 불러오세요.
+UxBcShaped = 롤 벤딩, 절곡 또는 기계 가공 부품, 절단 계획에 없음
 UxBcSheetName = 계획 제외
 UxBcSheetSize = 두께 또는 크기가 없는 판금
 UxBcShowPrices = 공급업체, 단가, 부가세 포함 합계 표시
@@ -495,12 +520,6 @@ UxCMassTypedTip = 직접 입력한 질량(개당 kg). 지우면 모델에서 읽
 UxCNewItem = 새 항목
 UxCNoteTip = 선택한 모든 행의 비고 텍스트(Enter로 적용). 비우면 비고가 지워집니다.
 UxCOpenCatalog = 카탈로그에서 열기
-UxCostCutOutPrice = 구멍 및 절개, 개당 단가
-UxCostShapedPrice = 롤 벤딩, 절곡 및 기계 가공 부품, kg당 단가
-UxCostTipCutOutPrice = 가져온 STEP 모델의 견적에만 적용: 구멍이나 절개가 있는 형강을 세어 개당 단가로 계산합니다. 0 = 단가 없이 견적에 남습니다.
-UxCostTipShapedPrice = 가져온 STEP 모델의 견적에만 적용: 바나 평판에서 절단할 수 없는 부품을 질량으로 계산합니다(재료와 성형 포함). 0 = 단가 없이 견적에 남습니다.
-UxCostFormingPrice = 판재 롤 벤딩 및 절곡, kg당 단가
-UxCostTipFormingPrice = 가져온 STEP 모델의 견적에만 적용: 절단 후 롤 벤딩 또는 절곡하는 판재를 질량으로 계산합니다(성형만, 재료는 판재에 포함). 0 = 단가 없이 견적에 남습니다.
 UxCPDelete = 삭제
 UxCPDeleteConfirmFormat = 회사 프리셋 "{0}"을(를) 삭제하시겠습니까? 페이지의 필드는 그대로 유지됩니다.
 UxCPGroup = 회사 프리셋
@@ -594,8 +613,10 @@ UxChkTitle = 제작성 검사
 UxCostColMaterial = 재료 (이름 포함)
 UxCostColPrice = kg당 가격
 UxCostCurrency = 통화
+UxCostCutOutPrice = 구멍 및 절개, 개당 단가
 UxCostCutSpeed = 절단 속도 [mm/min]
 UxCostDefaultPrice = 기본 kg당 가격
+UxCostFormingPrice = 판재 롤 벤딩 및 절곡, kg당 단가
 UxCostGroupLabour = 인건비 및 보고서
 UxCostGroupMaterial = 재료 단가
 UxCostGroupSaw = 톱 (형강)
@@ -615,13 +636,16 @@ UxCostSawFormat = 톱 {0}
 UxCostSecondsPerBar = 바 1개당 초 (적재)
 UxCostSecondsPerCut = 절단 1회 초
 UxCostSecondsPerSheet = 판재 1장당 초 (적재)
+UxCostShapedPrice = 롤 벤딩, 절곡 및 기계 가공 부품, kg당 단가
 UxCostSheetFormat = 판재 {0}
 UxCostShowOnReport = PDF 및 Excel 자재 명세서에 가격과 시간 표시
 UxCostTab = 비용 및 시간
 UxCostTimeFormat = 절단 ≈ {0}
 UxCostTipCurrency = 금액 뒤에 표시되는 기호 (€, EUR, 원 …); $ 와 £ 는 금액 앞에 표시됩니다.
+UxCostTipCutOutPrice = 가져온 STEP 모델의 견적에만 적용: 구멍이나 절개가 있는 형강을 세어 개당 단가로 계산합니다. 0 = 단가 없이 견적에 남습니다.
 UxCostTipCutSpeed = 윤곽 (외곽과 구멍)을 따른 평균 이송 속도. 두께에 따라 다르지만 견적에는 일반 판재의 평균으로 충분합니다.
 UxCostTipDefaultPrice = 아래 표에 행이 없는 재료의 kg당 가격. 0 = 해당 재료는 가격이 없습니다.
+UxCostTipFormingPrice = 가져온 STEP 모델의 견적에만 적용: 절단 후 롤 벤딩 또는 절곡하는 판재를 질량으로 계산합니다(성형만, 재료는 판재에 포함). 0 = 단가 없이 견적에 남습니다.
 UxCostTipHourlyRate = 절단 1시간의 가격. 0 = 인건비 없이 시간만 표시합니다.
 UxCostTipMitreFactor = 경사 절단은 직각 절단보다 이 배수만큼 오래 걸립니다 (각도 설정). 양 끝이 경사인 부재는 절단 2회로 계산합니다.
 UxCostTipPierceSeconds = 닫힌 윤곽 (외곽과 각 구멍)은 각각 피어싱 1회로 시작합니다.
@@ -629,6 +653,7 @@ UxCostTipPrices = 이름이 재료명에 포함되면 그 행이 적용됩니다
 UxCostTipSecondsPerBar = 바를 톱으로 가져와 적재하고 남은 자재를 치우는 시간.
 UxCostTipSecondsPerCut = 측정과 고정을 포함한 직각 절단 1회. 각 부재는 절단 1회가 필요합니다. 길로틴 모드 판재의 직선 절단에도 사용됩니다.
 UxCostTipSecondsPerSheet = 판재를 기계에 올리고 부품과 잔재를 내리는 시간.
+UxCostTipShapedPrice = 가져온 STEP 모델의 견적에만 적용: 바나 평판에서 절단할 수 없는 부품을 질량으로 계산합니다(재료와 성형 포함). 0 = 단가 없이 견적에 남습니다.
 UxCostTipShowOnReport = 끔: 견적은 최적화 후 상태 표시줄에만 표시됩니다 (작업장용이 아닌 견적용).
 UxDBarLengthError = {0}~{1} mm 사이의 숫자를 입력하세요.
 UxDGroupCompany = 회사 정보
@@ -786,62 +811,34 @@ UxFTipMoveDown = 필드를 아래로 옮깁니다.
 UxFTipMoveUp = 필드를 위로 옮깁니다(탭과 보고서에서의 순서).
 UxFTipRemoveField = 선택한 사용자 정의 필드를 삭제합니다. 기본 제공 필드는 삭제할 수 없고 숨기기만 됩니다(보고서에 표시 끄기).
 UxFUnmatchedFormat = 맞는 필드가 없는 열: {0}
-# TODO
-UxFreeBannerPending = Free functions are active · the 7-day trial of everything else starts with your first export
-# TODO
-UxFreeBarM = Bar length (m)
-# TODO
-UxFreeBars = Bars to order
-# TODO
-UxFreeBarsCount = Bars
-# TODO
-UxFreeBarsNote = Estimate: total length divided by the bar length, rounded up. Saw kerf, offcuts and the order of the cuts are not counted, so the real number can be higher. The optimised cutting plan gives the exact number and the offcuts.
-# TODO
-UxFreeCardDxf = One DXF per part
-# TODO
-UxFreeCardText = These work without a licence and without the internet: the cut list and the bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part. Cutting plans, PDF reports and the rest open with the 7-day trial.
-# TODO
-UxFreeCardTitle = Free functions
-# TODO
-UxFreeCardTrial = Start the 7-day trial
-# TODO
-UxFreeCardTrialHint = All functions for 7 days. Needs the internet once.
-# TODO
-UxFreeCheck = Parts check
-# TODO
-UxFreeCheckOk = no findings
-# TODO
-UxFreeCutList = Cut list
-# TODO
-UxFreeDuplicate = same name, different size or material
-# TODO
-UxFreeFinding = Finding
-# TODO
-UxFreeGateExplanation = This export needs an active trial or licence. The free functions keep working: the cut list and bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part.
-# TODO
-UxFreeIntro = Free functions, they work without a licence: the cut list in Excel, the bars to order, a basic parts check and the basic purchased parts list.
-# TODO
-UxFreeMenu = Cut list and bars to order (free)…
-# TODO
-UxFreeNoLength = no length
-# TODO
-UxFreeNoMaterial = no material
-# TODO
-UxFreeNoThickness = no thickness
-# TODO
-UxFreePieces = Pieces
-# TODO
-UxFreeSave = Save Excel…
-# TODO
-UxFreeTitle = Cut list and bars to order
-# TODO
-UxFreeTooLong = a piece is longer than the bar
-# TODO
-UxFreeTotalM = Total length (m)
-# TODO
-UxFreeTrialFailedFormat = The 7-day trial could not be started: {0} The free functions keep working. Try again later, or enter a licence key.
-# TODO
-UxFreeUpdateOpen = The new version is on cadorix.com/download (opened in the browser).
+UxFreeBannerPending = 무료 기능 사용 중 · 그 외 모든 기능의 7일 체험은 첫 내보내기부터 시작됩니다
+UxFreeBarM = 원자재 길이(m)
+UxFreeBars = 주문할 원자재
+UxFreeBarsCount = 본수
+UxFreeBarsNote = 추정값: 총 길이를 원자재 길이로 나눈 뒤 올림한 값입니다. 톱날 폭, 잔재, 절단 순서는 고려하지 않으므로 실제 수량은 더 많을 수 있습니다. 최적화한 절단 계획에서 정확한 수량과 잔재를 확인할 수 있습니다.
+UxFreeCardDxf = 파트별 DXF
+UxFreeCardText = 라이선스와 인터넷 없이 사용할 수 있습니다: Excel 절단 목록과 주문할 원자재, 파트 검사, 기본 구매품 목록, 파트별 DXF. 절단 계획, PDF 보고서 및 그 밖의 기능은 7일 체험으로 열립니다.
+UxFreeCardTitle = 무료 기능
+UxFreeCardTrial = 7일 체험 시작
+UxFreeCardTrialHint = 7일간 모든 기능. 인터넷 연결이 한 번 필요합니다.
+UxFreeCheck = 파트 검사
+UxFreeCheckOk = 발견 사항 없음
+UxFreeCutList = 절단 목록
+UxFreeDuplicate = 이름은 같고 크기나 재질이 다름
+UxFreeFinding = 발견 사항
+UxFreeGateExplanation = 이 내보내기에는 유효한 체험판이나 라이선스가 필요합니다. 무료 기능은 계속 사용할 수 있습니다: Excel 절단 목록과 주문할 원자재, 파트 검사, 기본 구매품 목록, 파트별 DXF.
+UxFreeIntro = 라이선스 없이 사용하는 무료 기능: Excel 절단 목록, 주문할 원자재, 기본 파트 검사, 기본 구매품 목록.
+UxFreeMenu = 절단 목록 및 주문할 원자재(무료)…
+UxFreeNoLength = 길이 없음
+UxFreeNoMaterial = 재질 없음
+UxFreeNoThickness = 두께 없음
+UxFreePieces = 부재
+UxFreeSave = Excel 저장…
+UxFreeTitle = 절단 목록 및 주문할 원자재
+UxFreeTooLong = 원자재보다 긴 부재가 있음
+UxFreeTotalM = 총 길이(m)
+UxFreeTrialFailedFormat = 7일 체험을 시작할 수 없습니다: {0} 무료 기능은 계속 사용할 수 있습니다. 나중에 다시 시도하거나 라이선스 키를 입력하세요.
+UxFreeUpdateOpen = 새 버전은 cadorix.com/download에 있습니다(브라우저에서 열었습니다).
 UxGColumnsReset = 기본값으로 되돌리기
 UxGColumnsTable = 표
 UxGDensityCompact = 조밀(페이지당 더 많이)
@@ -1203,14 +1200,6 @@ UxNoModel = 모델 없음
 UxOBulkAutoFormat = 판 부품 {0}개의 압연 방향을 자동으로 설정했습니다.
 UxOBulkFreeFormat = 판 부품 {0}개의 압연 방향을 자유(제약 없음)로 설정했습니다.
 UxOConflict = ⚠ 두 방향으로 굽힘 – 굽힘 길이 합계가 더 긴 방향을 우선
-UxOffCutOuts = 형강의 구멍 및 절개
-UxOffCutOutsNote = 톱 절단 외 가공이 있는 부품
-UxOffNoMaterialFormat = {0}개 부품은 모델에 재질이 없어 강재(7850 kg/m³)로 계산했습니다. 고객에게 재질을 확인하세요.
-UxOffShaped = 롤 벤딩, 절곡 및 기계 가공 부품
-UxOffShapedNoteFormat = 절단 계획 외 {0}개, 모델의 순 질량
-UxOffForming = 판재 롤 벤딩 및 절곡
-UxOffFormingNoteFormat = {0}개, 전개 판재의 순 질량
-UxOffStepFormat = 수량은 가져온 모델 {0}에서 읽었습니다. {1}
 UxOGrain = 압연 방향
 UxOGrainHeaderTip = 판 부품의 압연 방향(결 방향). 셀을 클릭해 고릅니다. 여러 판 부품을 선택하고(Ctrl / Shift) 마우스 오른쪽 버튼: 자유 또는 자동.
 UxOGrainIgnoredFormat = \s⚠ 판 부품 {0}개의 압연 방향을 무시했습니다 – 압연 방향으로는 어느 판재에도 들어가지 않습니다: {1}.
@@ -1264,11 +1253,15 @@ UxOffColAmount = 금액
 UxOffColItem = 항목
 UxOffColPos = 번호
 UxOffColUnitPrice = 단가
+UxOffCutOuts = 형강의 구멍 및 절개
+UxOffCutOutsNote = 톱 절단 외 가공이 있는 부품
 UxOffCutting = 절단
 UxOffEstimateNoteFormat = 3D 모델과 절단 계획으로 산출한 견적, 용접은 {0} 기준.
 UxOffFileName = 견적서
 UxOffFiller = 용가재 및 가스
 UxOffFillerNoteFormat = 용착 금속 {0} kg
+UxOffForming = 판재 롤 벤딩 및 절곡
+UxOffFormingNoteFormat = {0}개, 전개 판재의 순 질량
 UxOffGalvanize = 용융 아연 도금
 UxOffIntro = 견적은 불러온 모델과 마지막 절단 계획으로 계산합니다. 가격과 단가는 설정의 비용 및 시간에서 가져옵니다.
 UxOffMargin = 마진
@@ -1276,6 +1269,7 @@ UxOffMarginPercent = 마진 [%]
 UxOffMenuExcel = 견적서(Excel)…
 UxOffMenuPdf = 견적서(PDF)…
 UxOffNoBeads = 모델에 용접 비드가 없습니다.
+UxOffNoMaterialFormat = {0}개 부품은 모델에 재질이 없어 강재(7850 kg/m³)로 계산했습니다. 고객에게 재질을 확인하세요.
 UxOffNoPriceFormat = 가격 없음(설정, 비용 및 시간): {0}.
 UxOffPaint = 도장
 UxOffPartsFormat = 부품 {0}개
@@ -1284,11 +1278,14 @@ UxOffPurchasedFormat = 구매품({0}개 항목)은 포함되지 않습니다.
 UxOffPurchasedLine = 구매품
 UxOffPurchasedNoteFormat = {1}개 항목 중 {0}개에 가격이 있음
 UxOffSavedFormat = 견적서 {0} 저장됨: {1}
+UxOffShaped = 롤 벤딩, 절곡 및 기계 가공 부품
+UxOffShapedNoteFormat = 절단 계획 외 {0}개, 모델의 순 질량
 UxOffSheet = 견적서
 UxOffSheets = 재료, 판재
 UxOffSheetsFormat = 판재 {0}장
 UxOffSourceJoints = 형강 접합부로 추정한 용접
 UxOffSourceModelFormat = 모델의 용접 비드 기준 용접(비드 {0}개, {1} m)
+UxOffStepFormat = 수량은 가져온 모델 {0}에서 읽었습니다. {1}
 UxOffSubtotal = 소계
 UxOffTipMenu = 고객용 견적 계산: 재료, 절단, 용접, 용가재, 표면 처리, 마진 및 합계. 가격과 단가: 설정, 비용 및 시간.
 UxOffTitle = 견적서 / 견적 계산
@@ -1322,6 +1319,34 @@ UxOrdSheets = 판재(구매분)
 UxOrdTipMenu = 구매해야 할 것만(구매할 바와 판재, 구매품) 회사 및 프로젝트 정보, 빈 가격 열과 함께 담아 바로 보낼 수 있습니다. 재고, 잔재, 절단 계획은 포함되지 않습니다.
 UxOrdTitle = 발주 / 견적 요청
 UxOrdUnitPrice = 단가
+UxOutArea = 면적
+UxOutBends = 굽힘
+UxOutBentFormat = 롤 벤딩, 내측 R {0}, {1}
+UxOutContinued = (계속)
+UxOutFreeform = 자유 곡선, 길이를 확인하세요
+UxOutMark = 표시
+UxOutMassEach = 질량 / 개
+UxOutMenuExcel = 외주 작업장용 Excel…
+UxOutMenuPdf = 외주 작업장용 PDF…
+UxOutNoMass = * 질량을 알 수 없는 부품은 제외.
+UxOutNoteAngles = A1 = 왼쪽 끝, A2 = 그려진 상태의 오른쪽 끝; 0° = 직각 절단. 스케치는 절단 방향을 나타내며 축척이 아닙니다.
+UxOutNoteBent = 파란 호 = 롤 벤딩 부재, 굽힘 바깥쪽으로 볼록함; 굽힘 목록을 참조하세요.
+UxOutNoteFlat = 굽힘 부품의 전개도는 모델의 굽힘 허용치로 작성되었습니다. 절단 전에 사용하는 공구에 맞는지 확인하십시오.
+UxOutNotePlanning = 봉재와 판재의 배치는 가공 업체가 계획합니다.
+UxOutNotePlates = 판 부품: 블랭크의 전체 크기; 굽힘 부품은 전개도의 크기.
+UxOutNoteSizesFormat = 모델 기준 완성 치수이며 톱 절단 여유와 용접 갭은 포함하지 않습니다. 길이 = 가장 긴 점 사이의 전체 길이(끝에서 끝까지); 롤 벤딩 부재는 전개 길이. 길이 단위: {0}.
+UxOutNothing = 목록에 표시할 부품이 없습니다.
+UxOutPkgExcel = 절단 목록(Excel)
+UxOutPkgOwn = 자체 작업장
+UxOutPkgPdf = 절단 목록(PDF)
+UxOutPkgTip = 자재를 직접 구매하는 작업장용: 모델 기준 완성 길이와 각도이며 원자재, 판재, 여유, 가격은 포함하지 않습니다.
+UxOutSetting = 외주 작업장
+UxOutSettingGoods = 구매품도 목록에 표시
+UxOutSquare = 직각 절단
+UxOutTipMenu = 원자재와 판재를 직접 구매하는 작업장용: 모든 부품의 수량, 완성 길이, 양쪽 절단 각도, 질량. 절단 계획, 재고, 잔재, 가격은 없습니다. 재고와 최적화 없이 작동합니다.
+UxOutTipSettingGoods = 외주 작업장용 PDF 및 Excel: 공급업체와 가격 없는 구매품. 직접 공급하는 경우에는 끕니다.
+UxOutTitle = 절단 목록
+UxOutTotalLength = 총 길이
 UxPMenuNest = DXF – 네스팅한 판재…
 UxPNestButton = DXF – 네스팅한 판재
 UxPNestFileSuffix = 최적화 판재
@@ -1389,6 +1414,7 @@ UxPkgItem_bends = 굽힘 목록(PDF)
 UxPkgItem_excel = Excel 보고서
 UxPkgItem_labels = 라벨(PDF)
 UxPkgItem_laser = 파트의 레이저 DXF
+UxPkgItem_laserparts = 파트마다 별도의 DXF
 UxPkgItem_nc1 = DSTV NC1 파일과 미리보기 PDF (하위 폴더 NC1)
 UxPkgItem_nest = 네스팅된 판재의 DXF
 UxPkgItem_offer = 견적서 / 견적 계산(Excel 및 PDF)
@@ -1397,6 +1423,10 @@ UxPkgItem_pdf = 자재 명세서와 절단 목록(PDF)
 UxPkgItem_sawcsv = 톱 절단 목록(CSV)
 UxPkgMenu = 생산 패키지…
 UxPkgRun = 패키지 기록
+UxPkgTipLaserParts = 모든 파트를 한 파일에 넣는 대신 파트별로 DXF를 하나씩 만듭니다. 파일 이름과 두께별 폴더는 레이저 DXF 설정을 따르며, 리비전이 있으면 이름 끝에 붙습니다(예: _Rev1).
+UxPkgItem_laserflat = 절곡 파트 제외
+UxPkgTipLaserFlat = 자체 금형에 맞춰 전개도를 직접 만드는 작업장용입니다. 절곡 및 롤 벤딩 파트는 절단 목록에 남지만 DXF는 만들지 않습니다.
+UxPkgBentLeftOutFormat = DXF가 없는 절곡 파트 ({0}): {1}
 UxPkgTipMenu = 작업장용 모든 내보내기를 한 번에 한 폴더로: 명세서, Excel, 레이저 DXF, 네스팅된 판재, 라벨, 톱 파일, 공급업체 발주서. 각 내보내기에서 마지막으로 사용한 옵션을 씁니다.
 UxPkgTitle = 생산 패키지
 UxPkgWarningsFormat = 경고({0}):
@@ -1529,10 +1559,15 @@ UxResultShortFormat = 결과: 원자재 {0}본, 판재 {1}장.
 UxRevAccept = 새 기준으로 승인
 UxRevAccepted = 현재 상태가 리비전 비교의 새 기준이 되었습니다.
 UxRevAdded = 신규
+UxRevAllowance = 가공 여유
 UxRevAngles = 각도
 UxRevArticleNumber = 품번
 UxRevBannerFormat = {0} 내보내기 이후 변경: {1}
 UxRevBannerSetting = 불러온 후 변경 사항 표시
+UxRevBendMoved = 굽힘 위치 변경
+UxRevBendTurned = 반대 방향으로 굽힘
+UxRevBends = 굽힘
+UxRevBodiesFormat = [바디 {1}개 중 {0}개]
 UxRevCatProfile = 형강
 UxRevCatPurchased = 구매 부품
 UxRevCatSheet = 판재
@@ -1542,19 +1577,33 @@ UxRevColChange = 변경
 UxRevColDetails = 변경 내용
 UxRevColKind = 종류
 UxRevColPosition = 번호
+UxRevContour = 윤곽
+UxRevCutDirection = 절단 방향
+UxRevCutoutChanged = 따내기 변경
+UxRevCutoutFormat = 따내기 {0}
+UxRevCutoutMoved = 따내기 위치 변경
 UxRevDescription = 설명
 UxRevDesignation = 규격
 UxRevEmpty = (없음)
+UxRevEndChanged = 끝단 또는 노치 변경
 UxRevFinish = 표면 처리
+UxRevHoleMoved = 구멍 위치 변경
+UxRevHoles = 구멍
 UxRevIntroFormat = 모델을 마지막 내보내기({0})와 비교했습니다: {1}. 새 문서에 따라 절단하고 주문하세요. 이전 절단 목록은 더 이상 최신이 아닙니다.
 UxRevLength = 길이
 UxRevManufacturer = 제조사
+UxRevMass = 질량
 UxRevMaterial = 재질
+UxRevMirrored = 대칭 형상
+UxRevOutlineChanged = 외곽 윤곽 변경
 UxRevPdfNoteFormat = {0} 내보내기와 비교: {1}. 이전 내보내기의 문서는 더 이상 유효하지 않습니다.
 UxRevPrint = PDF 및 Excel에 변경 사항 인쇄
 UxRevProfile = 형강
+UxRevProfilesSkipped = 형강은 비교하지 않음(꺼짐)
 UxRevQuality = 강도 등급
 UxRevQuantity = 수량
+UxRevReading = 비교를 위해 윤곽과 구멍 읽는 중…
+UxRevReadingHolesFormat = 형강 구멍 읽는 중 {0}
 UxRevRemoved = 삭제
 UxRevSheet = 변경 사항
 UxRevShow = 변경 사항 표시
@@ -1566,6 +1615,31 @@ UxRevTipBannerSetting = 모델이 마지막 내보내기와 다를 때 모델 �
 UxRevTipPrint = 변경된 것이 있을 때만 PDF의 자재 명세서 뒤에 "마지막 내보내기 이후 변경" 페이지를, Excel에 "변경 사항" 시트를 추가합니다.
 UxRevTipShow = 마지막 내보내기 이후 모델에서 바뀐 것: 신규 및 삭제된 번호, 변경된 수량, 길이, 각도, 형강과 재질, 판재와 구매 부품.
 UxRevTitle = 마지막 내보내기 이후 변경
+UxRevUncheckedPiecesFormat = 구멍 미확인: 형강 {0}개
+UxRevUncheckedPlatesFormat = 윤곽 미확인: 판 부품 {0}개
+UxRevUncheckedTip = 비교하지 않음:
+UxRnBannerFormat = {0}({1}) 이후 변경 사항: {2}
+UxRnBlank = 변경 사항을 추적하려면 리비전을 입력하세요(예: 0 또는 A). 비워 두면 리비전 없이 내보냅니다.
+UxRnChangesList = 변경 목록
+UxRnColAuthor = 작성자
+UxRnColDate = 날짜
+UxRnColReason = 변경 사유
+UxRnField = 리비전
+UxRnFirst = 최초 발행: 비교할 이전 리비전이 없습니다.
+UxRnHistory = 발행된 리비전
+UxRnHistoryDamaged = 이 모델의 발행된 리비전 파일을 읽을 수 없어 마지막 리비전 이후의 변경 사항을 알 수 없습니다. 다음 리비전부터 새 기록이 시작되며 이전 파일은 보관됩니다.
+UxRnHistoryFailedFormat = 모델 이력에 리비전을 저장할 수 없습니다: {0}
+UxRnIntroFormat = 모델을 {1}에 발행한 {0}과(와) 비교했습니다: {2}. 생산 패키지와 함께 새 리비전을 발행하세요. 그때까지 작업장에는 이전 문서가 있습니다.
+UxRnIssuedFormat = 이 모델의 {0}은(는) {1}에 이미 발행되었습니다. 새 리비전을 내보내거나 {0}을(를) 교체하시겠습니까?
+UxRnNewFormat = 새 리비전({0})
+UxRnNoChangesFormat = {0}({1}) 이후 변경 사항이 없습니다.
+UxRnNoteFormat = {1}에 발행한 {0}과(와) 비교: {2}. 이전 리비전의 문서는 더 이상 유효하지 않습니다.
+UxRnOldFilesFormat = 폴더에 이전 파일이 남아 있습니다: {0}
+UxRnReason = 변경 사유(선택 사항)
+UxRnReplaceFormat = {0} 교체
+UxRnSinceFormat = {0}({1}) 이후: {2}
+UxRnTipField = 작업장에 보내는 리비전(예: 1 또는 B). 모든 페이지와 레이블에 인쇄되고 파일 이름에 추가됩니다(_Rev1). 비워 두면 리비전 없음. 이 모델에 대해 저장되며 모델에는 아무것도 기록하지 않습니다.
+UxRnTitleFormat = {0} 이후 변경 사항
 UxRunAdd = 이 모델을 배치에 추가
 UxRunAddedFormat = {0}을(를) 배치에 추가했습니다 (모델 {1}개: {2}).
 UxRunClear = 배치 비우기
@@ -1594,28 +1668,6 @@ UxSMenuPageHeader = 모든 페이지 머리글에도 표시
 UxSMenuRemove = 보고서에서 제거
 UxSMenuWidth = 너비
 UxSNoSelection = 필드를 클릭하세요
-UxSelFollow = 선택한 파트를 목록에 표시
-UxSelGroup = SOLIDWORKS에서 선택
-UxSelTipFollow = 트리 또는 그래픽 영역에서 선택한 파트, 바디 또는 면의 행을 부재, 판 부품 또는 부품 탭에서 선택합니다.
-UxSpBarsFormat = 원자재 {0}
-UxSpColumnsHint = PDF에서는 규격, 설명, 비고가 '명칭' 열 하나에 표시됩니다. 빈 열은 생략되고 모든 행에서 같은 값은 표 아래에 한 번만 인쇄됩니다. Excel에는 모든 열이 유지됩니다.
-UxSpGoodsFormat = 구매품 {0} kg
-UxSpGoodsNoMass = 구매품 질량 없음
-UxSpMaterialAll = 자재(발주 및 재고)
-UxSpMaterialOrder = 발주할 자재
-UxSpName = 명칭
-UxSpNetParts = 부품 순질량
-UxSpNetSteel = 강재 순질량
-UxSpNoMassFormat = * 항목 {0}의 질량 제외(질량 미입력)
-UxSpOfAllFormat = 자재의 {0} %
-UxSpOfOrderFormat = 발주 질량의 {0} %
-UxSpPlatesFormat = 판 부품 {0}
-UxSpProfilesFormat = 형강 {0}
-UxSpSheetsFormat = 판재 {0}
-UxSpSteelAll = 강재(발주 및 재고)
-UxSpSteelOrder = 발주할 강재
-UxSpSurface = 표면 처리 면적
-UxSpWithGoods = 구매품 포함 합계
 UxSSAutoRowsNote = CutOptimizer가 구매용으로 자동 추가하는 행(표준 길이 바)은 재고가 아니므로 옮기지 않습니다.
 UxSSBrowse = 찾아보기…
 UxSSBusyFormat = 공유 재고를 {0}에서 변경하는 중입니다. 잠시 후 다시 시도하세요.
@@ -1643,18 +1695,6 @@ UxSSSaveFailedFormat = 공유 재고({0})에 변경을 저장할 수 없었습�
 UxSSTipFolder = 회사 라이선스의 모든 컴퓨터가 쓸 수 있는 네트워크 폴더(예: \\\\server\\share\\CutOptimizer). 비움 = 이 컴퓨터의 재고만.
 UxSSampleValue = 예시 텍스트
 UxSTablesHint = … 보고서 표 …
-UxStepCheckFormat = , 확인 필요 {0}개
-UxStepComplex = 면이 많음, 외곽 치수만
-UxStepCut = 구멍 또는 절개, 재료의 {0:0.#} %
-UxStepCutsFormat = , 구멍 또는 절개 {0}개
-UxStepFlat = 평판이 아님(절곡, 가공 또는 중공), 외곽 치수만
-UxStepLength = 자유 곡선, 길이는 추정값
-UxStepMatchFormat = STEP: {1}개 중 {0}개 일치
-UxStepNoMaterial = 모델에 재질 없음, 강재(7850 kg/m³)로 계산
-UxStepRead = 읽은 결과
-UxStepSection = 단면을 인식하지 못함, 외곽 치수만
-UxStepTitle = STEP 모델과 확인 필요
-UxStepVolume = 부피가 형강과 {0:0.#} % 다름
 UxSTipAutomatic = 필드가 필드 목록 순서대로 한 행에 6개씩 배치됩니다(이전과 같음). 너비는 유지됩니다.
 UxSTipCell = 끌어서 이동 · 마우스 오른쪽 버튼으로 너비와 옵션
 UxSTipChip = 보고서에 없음 - 페이지로 끌거나 더블클릭하세요
@@ -1693,6 +1733,9 @@ UxSawTipMenuCsv = 마지막 계획의 모든 절단을 절단 순서대로 바�
 UxSawTipMenuNc1 = 마지막 계획의 부재마다 DSTV NC1 파일 1개 (형강, 길이, 단면, 절단 각도, 수량). 톱과 빔 가공 라인용. 원형 구멍과 장공(BO 블록), 벽을 관통하는 절개부(IK 블록), 끝단 따내기가 있는 부재의 외곽 윤곽(AK 블록)이 기록됩니다. 경사 개구부는 아직 포함되지 않습니다.
 UxSawTipMenuNc1Mark = 선택하면 각 NC1 파일에 부재 마크(SI 블록)와 용접되는 각 부품의 윤곽(KO 블록: 외면에 닿는 보강재, 거싯, 엔드 플레이트 또는 보: 같은 SOLIDWORKS 파트의 바디와 어셈블리에서는 다른 파일의 부품도 포함, Toolbox 부품 제외)이 추가되어 절단기나 천공 라인의 마킹 장치가 형강에 표시합니다. 부재 마크는 정면, 글자 높이 10 mm로 구멍·절개부·절단 끝·용접 부품을 피해 배치됩니다. 마킹 장치가 없는 기계에서는 해제하십시오.
 UxSawTipMenuNc1Preview = 선택한 NC1 파일(CutOptimizer 또는 다른 프로그램에서 만든 파일)을 PDF로 그립니다. 부재마다 한 페이지에 외곽 윤곽, 절개부, 구멍, 장공, 마킹선, 부재 마크가 있는 축척 그대로의 각 면과 모든 항목 목록을 표시합니다. 라인으로 보내기 전에 파일을 확인하십시오.
+UxSelFollow = 선택한 파트를 목록에 표시
+UxSelGroup = SOLIDWORKS에서 선택
+UxSelTipFollow = 트리 또는 그래픽 영역에서 선택한 파트, 바디 또는 면의 행을 부재, 판 부품 또는 부품 탭에서 선택합니다.
 UxSettingsSaveFailedFormat = 설정을 저장할 수 없습니다: {0}
 UxShopAluminium = 알루미늄
 UxShopDies = 다이 V 폭 [mm]
@@ -1711,6 +1754,25 @@ UxShopStainless = 스테인리스
 UxShopSteel = 강
 UxShopTitle = 작업장 기계
 UxShowAllColumns = 모든 열 표시
+UxSpBarsFormat = 원자재 {0}
+UxSpColumnsHint = PDF에서는 규격, 설명, 비고가 '명칭' 열 하나에 표시됩니다. 빈 열은 생략되고 모든 행에서 같은 값은 표 아래에 한 번만 인쇄됩니다. Excel에는 모든 열이 유지됩니다.
+UxSpGoodsFormat = 구매품 {0} kg
+UxSpGoodsNoMass = 구매품 질량 없음
+UxSpMaterialAll = 자재(발주 및 재고)
+UxSpMaterialOrder = 발주할 자재
+UxSpName = 명칭
+UxSpNetParts = 부품 순질량
+UxSpNetSteel = 강재 순질량
+UxSpNoMassFormat = * 항목 {0}의 질량 제외(질량 미입력)
+UxSpOfAllFormat = 자재의 {0} %
+UxSpOfOrderFormat = 발주 질량의 {0} %
+UxSpPlatesFormat = 판 부품 {0}
+UxSpProfilesFormat = 형강 {0}
+UxSpSheetsFormat = 판재 {0}
+UxSpSteelAll = 강재(발주 및 재고)
+UxSpSteelOrder = 발주할 강재
+UxSpSurface = 표면 처리 면적
+UxSpWithGoods = 구매품 포함 합계
 UxStartDone = 모든 단계를 마쳤습니다. 내 모델을 열고 2단계부터 4단계까지 반복하세요.
 UxStartHiddenStatus = 시작하기가 숨겨져 있습니다. 설정 > 시작하기 다시 표시에서 다시 표시할 수 있습니다.
 UxStartHide = 다시 표시 안 함
@@ -1743,8 +1805,20 @@ UxStartTitle = 시작하기
 UxStateLoaded = ● 불러옴
 UxStateOutdated = ○ 결과가 최신이 아님
 UxStepCheck = ② 확인
+UxStepCheckFormat = , 확인 필요 {0}개
+UxStepComplex = 면이 많음, 외곽 치수만
+UxStepCut = 구멍 또는 절개, 재료의 {0:0.#} %
+UxStepCutsFormat = , 구멍 또는 절개 {0}개
 UxStepExport = ③ 내보내기
+UxStepFlat = 평판이 아님(절곡, 가공 또는 중공), 외곽 치수만
+UxStepLength = 자유 곡선, 길이는 추정값
 UxStepLoad = ① 불러오기
+UxStepMatchFormat = STEP: {1}개 중 {0}개 일치
+UxStepNoMaterial = 모델에 재질 없음, 강재(7850 kg/m³)로 계산
+UxStepRead = 읽은 결과
+UxStepSection = 단면을 인식하지 못함, 외곽 치수만
+UxStepTitle = STEP 모델과 확인 필요
+UxStepVolume = 부피가 형강과 {0:0.#} % 다름
 UxSurfGalvanizeFormat = 아연 도금 {0} kg ≈ {1}
 UxSurfGalvanizePrice = 용융 아연 도금, kg당 가격
 UxSurfGroup = 표면 처리
@@ -1929,24 +2003,15 @@ UxUnNoBar = 이 형강과 재질의 원자재가 없음
 UxUnTooFew = 재고 원자재 부족
 UxUnTooLongFormat = 가장 긴 원자재보다 김({0})
 UxUnassignedShortFormat = \s미할당: {0}개 – {1}.
-# TODO
-UxV14FileName = File name of a part
-# TODO
-UxV14Folder = Folder for the DXF files of the parts
-# TODO
-UxV14FreeNote = Without a licence: one DXF per part with the cut contour and the bend lines. One DXF with all parts, engraving and the PDF cutting list are part of the licence.
-# TODO
-UxV14OnePerPart = One DXF per part (thickness, material and quantity in the file name)
-# TODO
-UxV14SavedFormat = Laser DXF saved: {0} files in {1}
-# TODO
-UxV14ThicknessFolders = One folder per thickness
-# TODO
+UxV14FileName = 파트 파일 이름
+UxV14Folder = 파트 DXF 파일을 저장할 폴더
+UxV14FreeNote = 라이선스 없음: 절단 윤곽과 굽힘선이 있는 파트별 DXF. 모든 파트를 담은 DXF 하나, 각인, PDF 절단 목록은 라이선스에 포함됩니다.
+UxV14OnePerPart = 파트별 DXF(파일 이름에 두께, 재질, 수량)
+UxV14SavedFormat = 레이저 DXF 저장됨: {1}에 파일 {0}개
+UxV14ThicknessFolders = 두께별 폴더
 UxV14TipFileName = Template of the file name. Fields: {title} = the name from the engraving logic (drawing number and file name), {name} = file name, {drawing} = drawing number, {thickness}, {material}, {qty} = total quantity. Spaces become _, empty fields are left out, equal names get _2, _3. The line below shows the name of the first part.
-# TODO
-UxV14TipOnePerPart = Writes every part into its own DXF file with the part at 0,0: cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The quantity is the total of the loaded model. The PDF cutting list, when ticked, is saved in the same folder.
-# TODO
-UxV14TipThicknessFolders = Puts the files into subfolders such as "3mm"; when one thickness comes in several materials, one folder per material ("3mm_S235JR").
+UxV14TipOnePerPart = 각 파트를 0,0에 배치하여 별도의 DXF 파일로 기록합니다: 절단 윤곽, 굽힘선, 각인은 각 레이어에 두고 레이블과 테두리는 없습니다. 파일 대신 폴더를 선택합니다. 수량은 불러온 모델의 총수량입니다. PDF 절단 목록을 체크하면 같은 폴더에 저장됩니다.
+UxV14TipThicknessFolders = 파일을 "3mm" 같은 하위 폴더에 넣습니다. 한 두께에 여러 재질이 있으면 재질별로 폴더를 만듭니다("3mm_S235JR").
 UxWColDirection = 방향
 UxWColLength = 길이 [mm]
 UxWColMeasure = 스토퍼 [mm]
@@ -1996,61 +2061,35 @@ UxWTipRemnantsToStock = 마지막 네스팅의 사용 가능한 잔재를 판재
 UxWTipStages = 조각을 돌려 다시 절단하는 횟수. 2: 판재를 스트립으로 자르고 각 스트립을 가로로 잘라 부품을 만듭니다(가장 간단). 3: 스트립의 조각을 한 번 더 절단할 수 있습니다. 제한 없음: 판재를 가장 잘 활용하지만 더 많이 돌려야 합니다. 조각보다 작은 부품은 항상 트림 절단이 한 번 추가됩니다.
 UxWTipTrim = 부품을 절단하기 전에 판재의 네 가장자리에서 잘라내는 스트립(깨끗하고 직각인 가장자리). 0 = 판재 가장자리를 그대로 사용합니다.
 UxWTrim = 가장자리 트림 [mm]
-# TODO
-UxWdBroken = The view is shortened (break); the dimensions are true lengths.
-# TODO
-UxWdCutOutsFormat = Cut-outs: {0}
-# TODO
-UxWdCutsFormat = Cut angles: end 1 {0}°, end 2 {1}°
-# TODO
-UxWdFileName = workshop_drawings
-# TODO
-UxWdGroup = Sub-assembly
-# TODO
-UxWdHoles = Holes
-# TODO
-UxWdLength = Length
-# TODO
-UxWdMarks = Blue dashed: where parts are welded on (marking lines).
-# TODO
-UxWdMassPiece = Mass / pc
-# TODO
-UxWdMassTotal = Total mass
-# TODO
-UxWdMenu = Workshop drawings of profiles (PDF)
-# TODO
-UxWdMenuMake = Make PDF…
-# TODO
-UxWdNoGeometry = Holes and contours not read from the model: only length, section and cut angles.
-# TODO
-UxWdNoGeometryFormat = {0} pieces without holes and contours (body not found in the open model).
-# TODO
-UxWdNoSection = section unknown
-# TODO
-UxWdNotes = Notes
-# TODO
-UxWdOverflow = The piece does not fit the sheet at 1:250: choose a larger sheet.
-# TODO
-UxWdPieces = pcs
-# TODO
-UxWdProfile = Profile
-# TODO
-UxWdProject = Project
-# TODO
-UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
-# TODO
-UxWdSectionFormat = Section {0}
-# TODO
-UxWdSheetFormat = Sheet {0}
+UxWdBroken = 뷰는 중간을 생략(파단)하여 줄였으며 치수는 실제 길이입니다.
+UxWdCutOutsFormat = 따내기: {0}
+UxWdCutsFormat = 절단 각도: 끝 1 {0}°, 끝 2 {1}°
+UxWdFileName = 작업_도면
+UxWdGroup = 하위 어셈블리
+UxWdHoles = 구멍
+UxWdLength = 길이
+UxWdMarks = 파란 점선: 부품을 용접하는 위치(마킹선).
+UxWdMassPiece = 질량 / 개
+UxWdMassTotal = 총 질량
+UxWdMenu = 형강 작업 도면(PDF)
+UxWdMenuMake = PDF 만들기…
+UxWdNoGeometry = 모델에서 구멍과 윤곽을 읽지 않음: 길이, 단면, 절단 각도만 표시.
+UxWdNoGeometryFormat = 구멍과 윤곽이 없는 부재 {0}개(열린 모델에서 바디를 찾을 수 없음).
+UxWdNoSection = 단면 알 수 없음
+UxWdNotes = 비고
+UxWdOverflow = 1:250에서도 부재가 용지에 들어가지 않습니다: 더 큰 용지를 선택하세요.
+UxWdPieces = 개
+UxWdProfile = 형강
+UxWdProject = 프로젝트
+UxWdSavedFormat = 작업 도면: {0}장을 {1}에 저장했습니다.
+UxWdSectionFormat = 단면 {0}
+UxWdSheetFormat = 도면 {0}
 UxWdShowSetting = 내보내기 메뉴에 표시
-# TODO
-UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipMenu = 마지막 계획의 부재마다 도면 한 장: 구멍, 장공, 따내기, 노치, 용접 부품 위치가 있는 뷰, 끝 1 기준의 좌표 치수, 끝단 단면, 절단 각도, 표제란. 열린 모델에서 그리며(NC1 파일과 동일), 모델은 변경하지 않고 SOLIDWORKS 도면은 만들지 않습니다.
 UxWdTipShowSetting = 형강 작업 도면(PDF)은 내보내기 > 톱, NC1 및 파이프 레이저에 있습니다. 선택할 때만 작성됩니다. 사용하지 않으면 끄십시오. AI 에이전트는 계속 작성할 수 있습니다.
-# TODO
-UxWdTitle = Workshop drawing
+UxWdTitle = 작업 도면
 UxWdTitleSetting = 작업 도면
-# TODO
-UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
+UxWdUnits = 치수 단위 mm; 좌표 치수는 끝 1 기준, 폭 방향은 각 뷰의 아래 모서리 기준.
 UxWeldAssembly = 부품당 조립 [min]
 UxWeldAssumedA = a 가정값(벽 두께 불명)
 UxWeldColJoints = 접합부

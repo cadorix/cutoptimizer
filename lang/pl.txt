@@ -358,13 +358,35 @@ UxAgOpenLog = Otwórz dziennik
 UxAgStatusFormat = Agent AI: {0}…
 UxAgTip = Wyłączone: CutOptimizerMcp.exe otrzymuje błąd i asystent AI nie może nic zrobić w CutOptimizer.
 UxAgTipModelWrite = Off: an agent can only show which Description / weight it would write. On: after you agree in the chat it writes them; you save the parts yourself.
+UxAlCheckTipFormat = Element zmienił się w modelu. Wcześniej: {0}. Teraz: {1}. Sprawdź naddatek i potwierdź go, wpisując ponownie.
+UxAlClearedFormat = Ponownie obowiązuje ogólny naddatek ({0}), wiersze: {1}.
+UxAlColumn = Naddatek
+UxAlCutToFormat = ciąć na {0}
+UxAlForgotten = Nieprzeniesione naddatki zostały usunięte z zapisu.
+UxAlHintFormat = Zastępuje ogólny naddatek (teraz {0}). Puste = obowiązuje ogólny naddatek. 0 = dokładnie jak w modelu.
+UxAlLoadedCheckFormat = do sprawdzenia {0}
+UxAlLoadedFormat = Naddatki na sztukę: przeniesiono {0}
+UxAlLoadedMissingFormat = nie znaleziono elementu {0}
+UxAlLoadedUnclearFormat = niejednoznaczny element {0}
+UxAlMenu = Naddatek na obróbkę…
+UxAlMenuForget = Zapomnij nieprzeniesione naddatki ({0})
+UxAlMissingLineFormat = Nie znaleziono elementu, naddatek niezastosowany: {0}, naddatek {1}
+UxAlModelFormat = (model {0})
+UxAlNcFormat = Naddatek na obróbkę w NC1: cały naddatek jest na końcu 2 (większe X), otwory i wycięcia zachowują odległość od końca 1. Elementy: {0}
+UxAlNcModelFormat = Pliki NC1 mają długość z modelu. Według listy cięcia te elementy należy ciąć dłuższe: {0}
+UxAlOfferFormat = - elementy z własnym naddatkiem na obróbkę: {0}
+UxAlPromptFormat = Dodatek do długości [{0}], zaznaczone wiersze: {1}
+UxAlRangeFormat = Wpisz liczbę od {0} do {1}.
+UxAlSaveFailedFormat = Nie można było zapisać naddatków: {0}
+UxAlSetFormat = Naddatek na obróbkę {0}, wiersze: {1}.
+UxAlStepFormat = Pliki STEP mają długość z modelu, bez naddatku na obróbkę: {0}
+UxAlTitle = Naddatek na obróbkę
+UxAlUnclearLineFormat = Możliwych jest kilka elementów, naddatek niezastosowany: {0}, naddatek {1}
+UxAlUnsaved = Model nie jest jeszcze zapisany: naddatek jest pamiętany tylko do zamknięcia SOLIDWORKS.
 UxArcConvert = Zamień na łuki i odcinki
 UxArcTipCurves = Pozostaw: splajny i elipsy pozostają jako SPLINE / ELLIPSE. Łuki: są zastępowane stycznymi łukami (i odcinkami tam, gdzie krzywa jest prosta) – płynne cięcie i znacznie mniej elementów niż przy odcinkach. Odcinki: są zastępowane prostymi odcinkami. Użyj łuków lub odcinków, jeśli oprogramowanie lasera nie odczytuje poprawnie splajnów.
 UxArcTipTolerance = Największa odległość w mm między krzywą a zastępującymi ją łukami lub odcinkami. Mniejsza = dokładniej, ale więcej elementów (zwykle od 0,01 do 0,1 mm). Nie dotyczy opcji "Pozostaw bez zmian".
 UxBAdvanced = Zaawansowane
-UxBcHuge = większe niż jakikolwiek pręt lub arkusz (podłoga, fundament, budynek?), masa nie jest liczona
-UxBcMassFormat = , {0} kg za sztukę
-UxBcShaped = część walcowana, gięta lub obrabiana, poza planem cięcia
 UxBFitToSection = Umieść elementy w przekroju materiału (3D)
 UxBPlatesTab = Blachy (części)
 UxBStockProfiles = Profile / sztangi
@@ -403,6 +425,8 @@ UxBcDifferenceFormat = Uwaga: liczba brył się nie zgadza (różnica {0}).
 UxBcExcludedTitle = Wykluczone z planu cięcia
 UxBcGross = Razem z VAT
 UxBcHidden = ukryta bryła
+UxBcHuge = większe niż jakikolwiek pręt lub arkusz (podłoga, fundament, budynek?), masa nie jest liczona
+UxBcMassFormat = , {0} kg za sztukę
 UxBcNarrow = Wąskie blachy
 UxBcNarrowRatio = Płaskownik od długość / szerokość
 UxBcNarrowSheet = ciąć z arkusza
@@ -411,6 +435,7 @@ UxBcNet = Razem bez VAT
 UxBcNoCutList = ani element konstrukcji spawanej, ani blacha (wykrywanie: tylko lista elementów)
 UxBcReason = Powód
 UxBcReload = Ustawienie zapisane. Wczytaj model ponownie, aby je zastosować.
+UxBcShaped = część walcowana, gięta lub obrabiana, poza planem cięcia
 UxBcSheetName = Poza planem
 UxBcSheetSize = blacha bez grubości lub wymiarów
 UxBcShowPrices = Pokaż dostawcę, cenę i sumę z VAT
@@ -495,12 +520,6 @@ UxCMassTypedTip = Masa wpisana ręcznie (kg na sztukę). Usuń ją, aby wrócić
 UxCNewItem = Nowa pozycja
 UxCNoteTip = Tekst uwagi dla wszystkich zaznaczonych wierszy (Enter zatwierdza). Zostaw puste, aby wyczyścić uwagi.
 UxCOpenCatalog = Otwórz w katalogu
-UxCostCutOutPrice = Otwory i wycięcia, cena za sztukę
-UxCostShapedPrice = Części walcowane, gięte i obrabiane, cena za kg
-UxCostTipCutOutPrice = Tylko dla ofert z importowanych modeli STEP: profile z otworami lub wycięciami są liczone i wyceniane za sztukę. 0 = pozycja zostaje w ofercie bez ceny.
-UxCostTipShapedPrice = Tylko dla ofert z importowanych modeli STEP: części, których nie można wyciąć z pręta ani płaskiego arkusza, są wyceniane według masy, materiał i formowanie razem. 0 = pozycja zostaje w ofercie bez ceny.
-UxCostFormingPrice = Walcowanie i gięcie blach, cena za kg
-UxCostTipFormingPrice = Tylko dla ofert z importowanych modeli STEP: blachy walcowane lub gięte po cięciu są wyceniane według masy, samo formowanie (materiał jest w arkuszach). 0 = pozycja pozostaje w ofercie bez ceny.
 UxCPDelete = Usuń
 UxCPDeleteConfirmFormat = Usunąć profil firmy „{0}”? Pola na stronie pozostaną bez zmian.
 UxCPGroup = Profile firm
@@ -594,8 +613,10 @@ UxChkTitle = Kontrola wykonalności
 UxCostColMaterial = Materiał (nazwa zawiera)
 UxCostColPrice = Cena za kg
 UxCostCurrency = Waluta
+UxCostCutOutPrice = Otwory i wycięcia, cena za sztukę
 UxCostCutSpeed = Prędkość cięcia [mm/min]
 UxCostDefaultPrice = Domyślna cena za kg
+UxCostFormingPrice = Walcowanie i gięcie blach, cena za kg
 UxCostGroupLabour = Praca i raport
 UxCostGroupMaterial = Ceny materiałów
 UxCostGroupSaw = Piła (profile)
@@ -615,13 +636,16 @@ UxCostSawFormat = piła {0}
 UxCostSecondsPerBar = Sekund na pręt (załadunek)
 UxCostSecondsPerCut = Sekund na cięcie
 UxCostSecondsPerSheet = Sekund na arkusz (załadunek)
+UxCostShapedPrice = Części walcowane, gięte i obrabiane, cena za kg
 UxCostSheetFormat = arkusze {0}
 UxCostShowOnReport = Pokaż cenę i czas w specyfikacji PDF i Excel
 UxCostTab = Koszty i czas
 UxCostTimeFormat = cięcie ≈ {0}
 UxCostTipCurrency = Symbol po kwocie (€, EUR, zł …); $ i £ są pisane przed kwotą.
+UxCostTipCutOutPrice = Tylko dla ofert z importowanych modeli STEP: profile z otworami lub wycięciami są liczone i wyceniane za sztukę. 0 = pozycja zostaje w ofercie bez ceny.
 UxCostTipCutSpeed = Średni posuw wzdłuż konturów (kontur zewnętrzny i otwory). Zależy od grubości: do oferty wystarczy średnia dla typowych arkuszy.
 UxCostTipDefaultPrice = Cena za kg dla materiałów bez wiersza w tabeli poniżej. 0 = taki materiał nie ma ceny.
+UxCostTipFormingPrice = Tylko dla ofert z importowanych modeli STEP: blachy walcowane lub gięte po cięciu są wyceniane według masy, samo formowanie (materiał jest w arkuszach). 0 = pozycja pozostaje w ofercie bez ceny.
 UxCostTipHourlyRate = Cena jednej godziny cięcia; 0 = pokazywany jest tylko czas, bez kosztu pracy.
 UxCostTipMitreFactor = Cięcie pod kątem trwa tyle razy dłużej niż proste (ustawienie kąta). Element z dwoma skośnymi końcami liczy się jako dwa cięcia.
 UxCostTipPierceSeconds = Każdy zamknięty kontur (zewnętrzny i każdy otwór) zaczyna się jednym przebiciem.
@@ -629,6 +653,7 @@ UxCostTipPrices = Wiersz obowiązuje, gdy jego nazwa zawiera się w nazwie mater
 UxCostTipSecondsPerBar = Doniesienie pręta do piły, założenie i odniesienie reszty.
 UxCostTipSecondsPerCut = Jedno proste cięcie z pomiarem i mocowaniem. Każdy element wymaga jednego cięcia; dotyczy też prostych cięć arkuszy w trybie gilotynowym.
 UxCostTipSecondsPerSheet = Położenie arkusza na maszynie i zdjęcie części oraz reszty.
+UxCostTipShapedPrice = Tylko dla ofert z importowanych modeli STEP: części, których nie można wyciąć z pręta ani płaskiego arkusza, są wyceniane według masy, materiał i formowanie razem. 0 = pozycja zostaje w ofercie bez ceny.
 UxCostTipShowOnReport = Wyłączone: szacunek pojawia się tylko w wierszu stanu po optymalizacji (do Twojej oferty, nie dla warsztatu).
 UxDBarLengthError = Wpisz liczbę od {0} do {1} mm.
 UxDGroupCompany = Dane firmy
@@ -786,62 +811,34 @@ UxFTipMoveDown = Przesuń pole w dół.
 UxFTipMoveUp = Przesuń pole w górę (kolejność w zakładce i w raporcie).
 UxFTipRemoveField = Usuń zaznaczone pole własne. Pól wbudowanych nie można usunąć, tylko ukryć (W raporcie wyłączone).
 UxFUnmatchedFormat = Kolumny bez pasującego pola: {0}
-# TODO
-UxFreeBannerPending = Free functions are active · the 7-day trial of everything else starts with your first export
-# TODO
-UxFreeBarM = Bar length (m)
-# TODO
-UxFreeBars = Bars to order
-# TODO
-UxFreeBarsCount = Bars
-# TODO
-UxFreeBarsNote = Estimate: total length divided by the bar length, rounded up. Saw kerf, offcuts and the order of the cuts are not counted, so the real number can be higher. The optimised cutting plan gives the exact number and the offcuts.
-# TODO
-UxFreeCardDxf = One DXF per part
-# TODO
-UxFreeCardText = These work without a licence and without the internet: the cut list and the bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part. Cutting plans, PDF reports and the rest open with the 7-day trial.
-# TODO
-UxFreeCardTitle = Free functions
-# TODO
-UxFreeCardTrial = Start the 7-day trial
-# TODO
-UxFreeCardTrialHint = All functions for 7 days. Needs the internet once.
-# TODO
-UxFreeCheck = Parts check
-# TODO
-UxFreeCheckOk = no findings
-# TODO
-UxFreeCutList = Cut list
-# TODO
-UxFreeDuplicate = same name, different size or material
-# TODO
-UxFreeFinding = Finding
-# TODO
-UxFreeGateExplanation = This export needs an active trial or licence. The free functions keep working: the cut list and bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part.
-# TODO
-UxFreeIntro = Free functions, they work without a licence: the cut list in Excel, the bars to order, a basic parts check and the basic purchased parts list.
-# TODO
-UxFreeMenu = Cut list and bars to order (free)…
-# TODO
-UxFreeNoLength = no length
-# TODO
-UxFreeNoMaterial = no material
-# TODO
-UxFreeNoThickness = no thickness
-# TODO
-UxFreePieces = Pieces
-# TODO
-UxFreeSave = Save Excel…
-# TODO
-UxFreeTitle = Cut list and bars to order
-# TODO
-UxFreeTooLong = a piece is longer than the bar
-# TODO
-UxFreeTotalM = Total length (m)
-# TODO
-UxFreeTrialFailedFormat = The 7-day trial could not be started: {0} The free functions keep working. Try again later, or enter a licence key.
-# TODO
-UxFreeUpdateOpen = The new version is on cadorix.com/download (opened in the browser).
+UxFreeBannerPending = Darmowe funkcje są aktywne · 7-dniowy okres próbny pozostałych zaczyna się od pierwszego eksportu
+UxFreeBarM = Długość sztangi (m)
+UxFreeBars = Sztangi do zamówienia
+UxFreeBarsCount = Sztangi
+UxFreeBarsNote = Szacunek: całkowita długość podzielona przez długość sztangi, zaokrąglona w górę. Szerokość cięcia piły, resztki i kolejność cięć nie są uwzględniane, więc rzeczywista liczba może być większa. Zoptymalizowany plan cięcia podaje dokładną liczbę i resztki.
+UxFreeCardDxf = Jeden DXF na część
+UxFreeCardText = Te funkcje działają bez licencji i bez internetu: lista cięcia i sztangi do zamówienia w Excelu, kontrola części, podstawowa lista części kupowanych i jeden DXF na część. Plany cięcia, raporty PDF i reszta otwierają się z 7-dniową wersją próbną.
+UxFreeCardTitle = Darmowe funkcje
+UxFreeCardTrial = Rozpocznij 7-dniową wersję próbną
+UxFreeCardTrialHint = Wszystkie funkcje przez 7 dni. Internet potrzebny jednorazowo.
+UxFreeCheck = Kontrola części
+UxFreeCheckOk = brak uwag
+UxFreeCutList = Lista cięcia
+UxFreeDuplicate = ta sama nazwa, inny rozmiar lub materiał
+UxFreeFinding = Uwaga
+UxFreeGateExplanation = Ten eksport wymaga aktywnej wersji próbnej lub licencji. Darmowe funkcje nadal działają: lista cięcia i sztangi do zamówienia w Excelu, kontrola części, podstawowa lista części kupowanych i jeden DXF na część.
+UxFreeIntro = Darmowe funkcje, działają bez licencji: lista cięcia w Excelu, sztangi do zamówienia, podstawowa kontrola części i podstawowa lista części kupowanych.
+UxFreeMenu = Lista cięcia i sztangi do zamówienia (za darmo)…
+UxFreeNoLength = brak długości
+UxFreeNoMaterial = brak materiału
+UxFreeNoThickness = brak grubości
+UxFreePieces = Sztuki
+UxFreeSave = Zapisz Excel…
+UxFreeTitle = Lista cięcia i sztangi do zamówienia
+UxFreeTooLong = element jest dłuższy niż sztanga
+UxFreeTotalM = Całkowita długość (m)
+UxFreeTrialFailedFormat = Nie udało się uruchomić 7-dniowej wersji próbnej: {0} Darmowe funkcje nadal działają. Spróbuj później lub wpisz klucz licencyjny.
+UxFreeUpdateOpen = Nowa wersja jest na cadorix.com/download (otwarto w przeglądarce).
 UxGColumnsReset = Przywróć domyślne
 UxGColumnsTable = Tabela
 UxGDensityCompact = Zwarty (więcej na stronie)
@@ -1203,14 +1200,6 @@ UxNoModel = brak modelu
 UxOBulkAutoFormat = Kierunek walcowania automatyczny dla blach: {0}.
 UxOBulkFreeFormat = Kierunek walcowania dowolny (bez ograniczeń) dla blach: {0}.
 UxOConflict = ⚠ Gięcia w dwóch kierunkach – wygrywa kierunek z większą łączną długością gięć
-UxOffCutOuts = Otwory i wycięcia w profilach
-UxOffCutOutsNote = elementy z obróbką poza cięciem piłą
-UxOffNoMaterialFormat = {0} elementów nie ma materiału w modelu i jest liczonych jako stal (7850 kg/m³): gatunek należy potwierdzić z klientem.
-UxOffShaped = Części walcowane, gięte i obrabiane
-UxOffShapedNoteFormat = {0} szt. poza planem cięcia, masa netto z modelu
-UxOffForming = Walcowanie i gięcie blach
-UxOffFormingNoteFormat = {0} szt., masa netto rozwinięć
-UxOffStepFormat = Ilości odczytano z zaimportowanego modelu {0}. {1}
 UxOGrain = Kierunek walcowania
 UxOGrainHeaderTip = Kierunek walcowania blachy. Kliknij komórkę, aby go wybrać; zaznacz kilka blach (Ctrl / Shift) i kliknij prawym przyciskiem: dowolny lub automatyczny.
 UxOGrainIgnoredFormat = \s⚠ Kierunek walcowania pominięty dla blach: {0} – nie mieszczą się na żadnym arkuszu w kierunku walcowania: {1}.
@@ -1264,11 +1253,15 @@ UxOffColAmount = Kwota
 UxOffColItem = Pozycja
 UxOffColPos = Poz.
 UxOffColUnitPrice = Cena jedn.
+UxOffCutOuts = Otwory i wycięcia w profilach
+UxOffCutOutsNote = elementy z obróbką poza cięciem piłą
 UxOffCutting = Cięcie
 UxOffEstimateNoteFormat = Szacunek z modelu 3D i planu cięcia; spoiny z: {0}.
 UxOffFileName = Oferta
 UxOffFiller = Spoiwo i gaz
 UxOffFillerNoteFormat = stopiwo {0} kg
+UxOffForming = Walcowanie i gięcie blach
+UxOffFormingNoteFormat = {0} szt., masa netto rozwinięć
 UxOffGalvanize = Cynkowanie ogniowe
 UxOffIntro = Oferta jest obliczana z wczytanego modelu i ostatniego planu cięcia. Ceny i stawki pochodzą z Ustawień, Koszty i czas.
 UxOffMargin = Marża
@@ -1276,6 +1269,7 @@ UxOffMarginPercent = Marża [%]
 UxOffMenuExcel = Oferta (Excel)…
 UxOffMenuPdf = Oferta (PDF)…
 UxOffNoBeads = Model nie ma ściegów spoin.
+UxOffNoMaterialFormat = {0} elementów nie ma materiału w modelu i jest liczonych jako stal (7850 kg/m³): gatunek należy potwierdzić z klientem.
 UxOffNoPriceFormat = Bez ceny (Ustawienia, Koszty i czas): {0}.
 UxOffPaint = Malowanie
 UxOffPartsFormat = części: {0}
@@ -1284,11 +1278,14 @@ UxOffPurchasedFormat = Części kupowane (pozycje: {0}) nie są uwzględnione.
 UxOffPurchasedLine = Części kupowane
 UxOffPurchasedNoteFormat = {0} z {1} pozycji ma cenę
 UxOffSavedFormat = Zapisano ofertę {0}: {1}
+UxOffShaped = Części walcowane, gięte i obrabiane
+UxOffShapedNoteFormat = {0} szt. poza planem cięcia, masa netto z modelu
 UxOffSheet = Oferta
 UxOffSheets = Materiał, arkusze
 UxOffSheetsFormat = arkusze: {0}
 UxOffSourceJoints = Spoiny oszacowane ze złączy profili
 UxOffSourceModelFormat = Spoiny ze ściegów spoin modelu (ściegi: {0}, {1} m)
+UxOffStepFormat = Ilości odczytano z zaimportowanego modelu {0}. {1}
 UxOffSubtotal = Suma częściowa
 UxOffTipMenu = Kalkulacja dla klienta: materiał, cięcie, spawanie, spoiwo, obróbka powierzchni, marża i suma. Ceny i stawki: Ustawienia, Koszty i czas.
 UxOffTitle = Oferta / kalkulacja
@@ -1322,6 +1319,34 @@ UxOrdSheets = Arkusze (do zakupu)
 UxOrdTipMenu = Tylko to, co trzeba kupić (sztangi i arkusze do zakupu, części kupowane), z danymi firmy i projektu oraz pustymi kolumnami cen, gotowe do wysłania. Bez magazynu, resztek i planów cięcia.
 UxOrdTitle = Zamówienie / zapytanie ofertowe
 UxOrdUnitPrice = Cena jedn.
+UxOutArea = Powierzchnia
+UxOutBends = Gięcia
+UxOutBentFormat = walcowany, wewnętrzny R {0}, {1}
+UxOutContinued = (ciąg dalszy)
+UxOutFreeform = krzywa swobodna, sprawdź długość
+UxOutMark = Oznaczenie
+UxOutMassEach = Masa / szt.
+UxOutMenuExcel = Excel dla zewnętrznego warsztatu…
+UxOutMenuPdf = PDF dla zewnętrznego warsztatu…
+UxOutNoMass = * Bez części o nieznanej masie.
+UxOutNoteAngles = A1 = lewy koniec, A2 = prawy koniec według rysunku; 0° = cięcie proste. Szkic pokazuje kierunek cięć i nie jest w skali.
+UxOutNoteBent = Niebieski łuk = element walcowany, wybrzuszony w stronę zewnętrzną gięcia; patrz lista gięć.
+UxOutNoteFlat = Rozwinięcia części giętych wykonano z naddatkiem na gięcie z modelu; przed cięciem sprawdź, czy odpowiada Twoim narzędziom.
+UxOutNotePlanning = Rozkład na sztangi i arkusze planuje warsztat.
+UxOutNotePlates = Blachy: wymiary gabarytowe wykroju; część gięta: wymiary jej rozwinięcia.
+UxOutNoteSizesFormat = Wymiary końcowe z modelu, bez naddatku na cięcie piłą i bez odstępu spawalniczego. Długość = długość całkowita po najdłuższych punktach (od czubka do czubka); element walcowany: długość rozwinięcia. Długości w {0}.
+UxOutNothing = Brak części do wypisania.
+UxOutPkgExcel = Lista cięcia (Excel)
+UxOutPkgOwn = Własny warsztat
+UxOutPkgPdf = Lista cięcia (PDF)
+UxOutPkgTip = Dla warsztatu, który sam kupuje materiał: gotowe długości i kąty z modelu, bez sztang, arkuszy, naddatków i cen.
+UxOutSetting = Zewnętrzny warsztat
+UxOutSettingGoods = Wypisz też części kupowane
+UxOutSquare = cięcie proste
+UxOutTipMenu = Dla warsztatu, który sam kupuje sztangi i arkusze: każda część z ilością, długością gotową, oboma kątami cięcia i masą. Bez planu cięcia, magazynu, resztek i cen. Działa bez magazynu i bez optymalizacji.
+UxOutTipSettingGoods = PDF i Excel dla zewnętrznego warsztatu: części kupowane bez dostawcy i cen. Wyłączone, gdy dostarczasz je sam.
+UxOutTitle = Lista cięcia
+UxOutTotalLength = Całkowita długość
 UxPMenuNest = DXF – rozkrojone arkusze…
 UxPNestButton = DXF – rozkrojone arkusze
 UxPNestFileSuffix = zoptymalizowane arkusze
@@ -1389,6 +1414,7 @@ UxPkgItem_bends = Lista gięć (PDF)
 UxPkgItem_excel = Raport Excel
 UxPkgItem_labels = Etykiety (PDF)
 UxPkgItem_laser = DXF części do lasera
+UxPkgItem_laserparts = Osobny DXF dla każdej części
 UxPkgItem_nc1 = Pliki DSTV NC1 i ich podgląd PDF (podfolder NC1)
 UxPkgItem_nest = DXF rozkrojonych arkuszy
 UxPkgItem_offer = Oferta / kalkulacja (Excel i PDF)
@@ -1397,6 +1423,10 @@ UxPkgItem_pdf = Specyfikacja materiałów i listy cięcia (PDF)
 UxPkgItem_sawcsv = Lista dla piły (CSV)
 UxPkgMenu = Pakiet produkcyjny…
 UxPkgRun = Zapisz pakiet
+UxPkgTipLaserParts = Jeden DXF na część zamiast jednego pliku ze wszystkimi częściami. Nazwy plików i foldery według grubości jak w ustawieniach DXF do lasera; z rewizją nazwa kończy się jej oznaczeniem, na przykład _Rev1.
+UxPkgItem_laserflat = Bez części giętych
+UxPkgTipLaserFlat = Dla warsztatów, które same przygotowują rozwinięcia pod swoje narzędzia. Części gięte i walcowane zostają na liście cięcia, ale bez DXF.
+UxPkgBentLeftOutFormat = Części gięte bez DXF ({0}): {1}
 UxPkgTipMenu = Wszystkie eksporty dla warsztatu za jednym razem do jednego folderu: specyfikacja, Excel, DXF do lasera, rozkrojone arkusze, etykiety, pliki dla piły i zamówienie u dostawcy, z opcjami użytymi ostatnio w każdym eksporcie.
 UxPkgTitle = Pakiet produkcyjny
 UxPkgWarningsFormat = Ostrzeżenia ({0}):
@@ -1529,10 +1559,15 @@ UxResultShortFormat = Wynik: sztangi {0}, arkusze {1}.
 UxRevAccept = Przyjmij jako nowy stan odniesienia
 UxRevAccepted = Obecny stan jest nowym stanem odniesienia do porównania rewizji.
 UxRevAdded = Nowe
+UxRevAllowance = Naddatek na obróbkę
 UxRevAngles = Kąty
 UxRevArticleNumber = Nr katalogowy
 UxRevBannerFormat = Zmiany od eksportu z {0}: {1}
 UxRevBannerSetting = Pokaż zmiany po wczytaniu
+UxRevBendMoved = gięcie przesunięte
+UxRevBendTurned = zgięte w przeciwną stronę
+UxRevBends = Gięcia
+UxRevBodiesFormat = [bryły: {0} z {1}]
 UxRevCatProfile = Profil
 UxRevCatPurchased = Część kupowana
 UxRevCatSheet = Blacha
@@ -1542,19 +1577,33 @@ UxRevColChange = Zmiana
 UxRevColDetails = Co się zmieniło
 UxRevColKind = Typ
 UxRevColPosition = Pozycja
+UxRevContour = Kontur
+UxRevCutDirection = Kierunek cięć
+UxRevCutoutChanged = wycięcie zmienione
+UxRevCutoutFormat = wycięcie {0}
+UxRevCutoutMoved = wycięcie przesunięte
 UxRevDescription = Opis
 UxRevDesignation = Oznaczenie
 UxRevEmpty = (brak)
+UxRevEndChanged = zmieniony koniec lub podcięcie
 UxRevFinish = Powłoka
+UxRevHoleMoved = otwór przesunięty
+UxRevHoles = Otwory
 UxRevIntroFormat = Model porównano z jego ostatnim eksportem ({0}): {1}. Tnij i zamawiaj według nowych dokumentów; wcześniejsza lista cięcia jest nieaktualna.
 UxRevLength = Długość
 UxRevManufacturer = Producent
+UxRevMass = Masa
 UxRevMaterial = Materiał
+UxRevMirrored = odbicie lustrzane
+UxRevOutlineChanged = zmieniony kontur zewnętrzny
 UxRevPdfNoteFormat = Porównano z eksportem z {0}: {1}. Dokumenty wcześniejszych eksportów są już nieważne.
 UxRevPrint = Drukuj zmiany w PDF i Excel
 UxRevProfile = Profil
+UxRevProfilesSkipped = profile nieporównane (wyłączone)
 UxRevQuality = Klasa wytrzymałości
 UxRevQuantity = Ilość
+UxRevReading = Odczyt konturów i otworów do porównania…
+UxRevReadingHolesFormat = Odczyt otworów profili {0}
 UxRevRemoved = Usunięte
 UxRevSheet = Zmiany
 UxRevShow = Pokaż zmiany
@@ -1566,6 +1615,31 @@ UxRevTipBannerSetting = Żółty pasek po Wczytaj model, gdy model różni się 
 UxRevTipPrint = Strona "Zmiany od ostatniego eksportu" po specyfikacji materiałów w PDF i arkusz "Zmiany" w Excelu, tylko gdy coś się zmieniło.
 UxRevTipShow = Co zmieniło się w modelu od ostatniego eksportu: nowe i usunięte pozycje, zmienione ilości, długości, kąty, profile i materiały, blachy i części kupowane.
 UxRevTitle = Zmiany od ostatniego eksportu
+UxRevUncheckedPiecesFormat = otwory niesprawdzone (profile: {0})
+UxRevUncheckedPlatesFormat = kontur niesprawdzony (blachy: {0})
+UxRevUncheckedTip = Nie porównano:
+UxRnBannerFormat = Zmiany od {0} ({1}): {2}
+UxRnBlank = Wpisz rewizję, np. 0 lub A, aby śledzić zmiany. Puste = eksport bez rewizji.
+UxRnChangesList = Lista zmian
+UxRnColAuthor = Autor
+UxRnColDate = Data
+UxRnColReason = Powód zmiany
+UxRnField = Rewizja
+UxRnFirst = Pierwsze wydanie: brak wcześniejszej rewizji do porównania.
+UxRnHistory = Wydane rewizje
+UxRnHistoryDamaged = Nie można odczytać pliku z wydanymi rewizjami tego modelu, dlatego zmiany od ostatniej rewizji nie są znane. Następna rewizja rozpocznie nową historię; stary plik zostanie zachowany.
+UxRnHistoryFailedFormat = Nie udało się zapisać rewizji w historii modelu: {0}
+UxRnIntroFormat = Model porównano z {0}, wydaną {1}: {2}. Wydaj nową rewizję z pakietem produkcyjnym; do tego czasu warsztat ma wcześniejsze dokumenty.
+UxRnIssuedFormat = {0} tego modelu została już wydana {1}. Wyeksportować nową rewizję czy zastąpić {0}?
+UxRnNewFormat = Nowa rewizja ({0})
+UxRnNoChangesFormat = Brak zmian od {0} ({1}).
+UxRnNoteFormat = Porównano z {0} wydaną {1}: {2}. Dokumenty wcześniejszych rewizji są nieaktualne.
+UxRnOldFilesFormat = W folderze są nadal starsze pliki: {0}
+UxRnReason = Powód zmiany (opcjonalnie)
+UxRnReplaceFormat = Zastąp {0}
+UxRnSinceFormat = Od {0} ({1}): {2}
+UxRnTipField = Rewizja wysyłana do warsztatu, np. 1 lub B. Jest drukowana na każdej stronie i na etykietach oraz dodawana do nazw plików (_Rev1). Puste = bez rewizji. Zapamiętywana dla tego modelu; w modelu nic nie jest zapisywane.
+UxRnTitleFormat = Zmiany od {0}
 UxRunAdd = Dodaj ten model do partii
 UxRunAddedFormat = {0} dodano do partii ({1} modeli: {2}).
 UxRunClear = Wyczyść partię
@@ -1594,28 +1668,6 @@ UxSMenuPageHeader = Także w nagłówku każdej strony
 UxSMenuRemove = Usuń z raportu
 UxSMenuWidth = Szerokość
 UxSNoSelection = Kliknij pole
-UxSelFollow = Pokaż wybraną część na listach
-UxSelGroup = Wybór w SOLIDWORKS
-UxSelTipFollow = Część, obiekt lub ściana wybrane w drzewie albo w obszarze graficznym zaznaczają swój wiersz na karcie Elementy, Blachy lub Komponenty.
-UxSpBarsFormat = sztangi {0}
-UxSpColumnsHint = W PDF oznaczenie, opis i uwaga są w jednej kolumnie Nazwa. Puste kolumny są pomijane, a wartość jednakowa we wszystkich wierszach jest drukowana raz pod tabelą. Excel zachowuje wszystkie kolumny.
-UxSpGoodsFormat = części kupowane {0} kg
-UxSpGoodsNoMass = części kupowane bez masy
-UxSpMaterialAll = Materiał (zamówienie i magazyn)
-UxSpMaterialOrder = Materiał do zamówienia
-UxSpName = Nazwa
-UxSpNetParts = Masa netto części
-UxSpNetSteel = Masa netto stali
-UxSpNoMassFormat = * Bez masy pozycji {0} (masa nie wpisana)
-UxSpOfAllFormat = {0} % materiału
-UxSpOfOrderFormat = {0} % zamówionej masy
-UxSpPlatesFormat = blachy {0}
-UxSpProfilesFormat = profile {0}
-UxSpSheetsFormat = arkusze {0}
-UxSpSteelAll = Stal (zamówienie i magazyn)
-UxSpSteelOrder = Stal do zamówienia
-UxSpSurface = Powierzchnia do obróbki
-UxSpWithGoods = Razem z częściami kupowanymi
 UxSSAutoRowsNote = Wiersze, które CutOptimizer sam dodaje do zakupu (sztangi o standardowej długości), nie są magazynem i nie są przenoszone.
 UxSSBrowse = Przeglądaj…
 UxSSBusyFormat = Wspólny magazyn jest właśnie zmieniany na {0}; spróbuj ponownie za chwilę.
@@ -1643,18 +1695,6 @@ UxSSSaveFailedFormat = Nie udało się zapisać zmiany we wspólnym magazynie ({
 UxSSTipFolder = Folder sieciowy, do którego mogą zapisywać wszystkie komputery licencji firmowej, np. \\\\server\\share\\CutOptimizer. Puste = tylko magazyn tego komputera.
 UxSSampleValue = Przykładowy tekst
 UxSTablesHint = … tabele raportu …
-UxStepCheckFormat = , {0} do sprawdzenia
-UxStepComplex = wiele ścian, tylko wymiar zewnętrzny
-UxStepCut = otwory lub wycięcia, {0:0.#} % materiału
-UxStepCutsFormat = , {0} z otworami lub wycięciami
-UxStepFlat = to nie płaska blacha (gięta, obrabiana lub pusta), tylko wymiar zewnętrzny
-UxStepLength = krzywa swobodna, długość szacunkowa
-UxStepMatchFormat = STEP: zgodnych {0} z {1} elementów
-UxStepNoMaterial = brak materiału w modelu, liczone jako stal (7850 kg/m³)
-UxStepRead = Odczytano jako
-UxStepSection = przekrój nierozpoznany, tylko wymiar zewnętrzny
-UxStepTitle = Do sprawdzenia z modelem STEP
-UxStepVolume = objętość różni się od profilu o {0:0.#} %
 UxSTipAutomatic = Pola układają się w wiersze po 6 w kolejności listy pól (jak dotychczas), szerokości są zachowywane.
 UxSTipCell = Przeciągnij, aby przenieść · prawy przycisk: szerokość i opcje
 UxSTipChip = Nie w raporcie - przeciągnij na stronę lub kliknij dwukrotnie
@@ -1693,6 +1733,9 @@ UxSawTipMenuCsv = Każde cięcie ostatniego planu w kolejności cięcia, pręt p
 UxSawTipMenuNc1 = Jeden plik DSTV NC1 na każdy element ostatniego planu (profil, długość, przekrój, kąty cięcia, ilość) dla pił i linii do belek. Zapisywane są okrągłe otwory i otwory podłużne (blok BO), wycięcia przez ściankę (blok IK) i kontur zewnętrzny elementów z podcięciami na końcach (blok AK); ukośne otwory nie są jeszcze uwzględnione.
 UxSawTipMenuNc1Mark = Po zaznaczeniu każdy plik NC1 otrzymuje oznaczenie elementu (blok SI) i obrys każdej przyspawanej części (bloki KO: żebra, blachy węzłowe, blachy czołowe lub belki, które dotykają powierzchni zewnętrznej: bryły tej samej części SOLIDWORKS, a w złożeniu także części z innych plików, bez części Toolbox), które jednostka znakująca piły lub linii wiertarskiej nanosi na profil. Oznaczenie trafia na widok z przodu, litery 10 mm, z dala od otworów, wycięć, ciętych końców i przyspawanych części. Odznacz dla maszyn bez jednostki znakującej.
 UxSawTipMenuNc1Preview = Rysuje wybrane pliki NC1 (z CutOptimizera lub innego programu) jako PDF, jedna strona na element: widoki w skali z konturem zewnętrznym, wycięciami, otworami, otworami podłużnymi, liniami trasowania i oznaczeniem elementu oraz lista wszystkich pozycji. Sprawdź plik, zanim trafi na linię.
+UxSelFollow = Pokaż wybraną część na listach
+UxSelGroup = Wybór w SOLIDWORKS
+UxSelTipFollow = Część, obiekt lub ściana wybrane w drzewie albo w obszarze graficznym zaznaczają swój wiersz na karcie Elementy, Blachy lub Komponenty.
 UxSettingsSaveFailedFormat = Nie udało się zapisać ustawień: {0}
 UxShopAluminium = Aluminium
 UxShopDies = Otwarcia V matryc [mm]
@@ -1711,6 +1754,25 @@ UxShopStainless = Stal nierdzewna
 UxShopSteel = Stal
 UxShopTitle = Maszyny warsztatu
 UxShowAllColumns = Pokaż wszystkie kolumny
+UxSpBarsFormat = sztangi {0}
+UxSpColumnsHint = W PDF oznaczenie, opis i uwaga są w jednej kolumnie Nazwa. Puste kolumny są pomijane, a wartość jednakowa we wszystkich wierszach jest drukowana raz pod tabelą. Excel zachowuje wszystkie kolumny.
+UxSpGoodsFormat = części kupowane {0} kg
+UxSpGoodsNoMass = części kupowane bez masy
+UxSpMaterialAll = Materiał (zamówienie i magazyn)
+UxSpMaterialOrder = Materiał do zamówienia
+UxSpName = Nazwa
+UxSpNetParts = Masa netto części
+UxSpNetSteel = Masa netto stali
+UxSpNoMassFormat = * Bez masy pozycji {0} (masa nie wpisana)
+UxSpOfAllFormat = {0} % materiału
+UxSpOfOrderFormat = {0} % zamówionej masy
+UxSpPlatesFormat = blachy {0}
+UxSpProfilesFormat = profile {0}
+UxSpSheetsFormat = arkusze {0}
+UxSpSteelAll = Stal (zamówienie i magazyn)
+UxSpSteelOrder = Stal do zamówienia
+UxSpSurface = Powierzchnia do obróbki
+UxSpWithGoods = Razem z częściami kupowanymi
 UxStartDone = Wszystkie kroki wykonane. Otwórz własny model i powtórz kroki od 2 do 4.
 UxStartHiddenStatus = Pierwsze kroki są ukryte. Przywrócisz je w Ustawienia > Pokaż ponownie pierwsze kroki.
 UxStartHide = Nie pokazuj ponownie
@@ -1743,8 +1805,20 @@ UxStartTitle = Pierwsze kroki
 UxStateLoaded = ● wczytano
 UxStateOutdated = ○ wynik nieaktualny
 UxStepCheck = ② Sprawdź
+UxStepCheckFormat = , {0} do sprawdzenia
+UxStepComplex = wiele ścian, tylko wymiar zewnętrzny
+UxStepCut = otwory lub wycięcia, {0:0.#} % materiału
+UxStepCutsFormat = , {0} z otworami lub wycięciami
 UxStepExport = ③ Eksportuj
+UxStepFlat = to nie płaska blacha (gięta, obrabiana lub pusta), tylko wymiar zewnętrzny
+UxStepLength = krzywa swobodna, długość szacunkowa
 UxStepLoad = ① Wczytaj
+UxStepMatchFormat = STEP: zgodnych {0} z {1} elementów
+UxStepNoMaterial = brak materiału w modelu, liczone jako stal (7850 kg/m³)
+UxStepRead = Odczytano jako
+UxStepSection = przekrój nierozpoznany, tylko wymiar zewnętrzny
+UxStepTitle = Do sprawdzenia z modelem STEP
+UxStepVolume = objętość różni się od profilu o {0:0.#} %
 UxSurfGalvanizeFormat = cynkowanie {0} kg ≈ {1}
 UxSurfGalvanizePrice = Cynkowanie ogniowe, cena za kg
 UxSurfGroup = Obróbka powierzchni
@@ -1929,24 +2003,15 @@ UxUnNoBar = brak sztangi dla tego profilu i materiału
 UxUnTooFew = za mało sztang w magazynie
 UxUnTooLongFormat = dłuższe niż najdłuższa sztanga ({0})
 UxUnassignedShortFormat = \sNieprzydzielone: {0} szt. – {1}.
-# TODO
-UxV14FileName = File name of a part
-# TODO
-UxV14Folder = Folder for the DXF files of the parts
-# TODO
-UxV14FreeNote = Without a licence: one DXF per part with the cut contour and the bend lines. One DXF with all parts, engraving and the PDF cutting list are part of the licence.
-# TODO
-UxV14OnePerPart = One DXF per part (thickness, material and quantity in the file name)
-# TODO
-UxV14SavedFormat = Laser DXF saved: {0} files in {1}
-# TODO
-UxV14ThicknessFolders = One folder per thickness
-# TODO
+UxV14FileName = Nazwa pliku części
+UxV14Folder = Folder na pliki DXF części
+UxV14FreeNote = Bez licencji: jeden DXF na część z konturem cięcia i liniami gięcia. Jeden DXF ze wszystkimi częściami, grawerowanie i lista cięcia PDF są w licencji.
+UxV14OnePerPart = Jeden DXF na część (grubość, materiał i ilość w nazwie pliku)
+UxV14SavedFormat = Zapisano laserowe DXF, liczba plików: {0}, w {1}
+UxV14ThicknessFolders = Osobny folder dla każdej grubości
 UxV14TipFileName = Template of the file name. Fields: {title} = the name from the engraving logic (drawing number and file name), {name} = file name, {drawing} = drawing number, {thickness}, {material}, {qty} = total quantity. Spaces become _, empty fields are left out, equal names get _2, _3. The line below shows the name of the first part.
-# TODO
-UxV14TipOnePerPart = Writes every part into its own DXF file with the part at 0,0: cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The quantity is the total of the loaded model. The PDF cutting list, when ticked, is saved in the same folder.
-# TODO
-UxV14TipThicknessFolders = Puts the files into subfolders such as "3mm"; when one thickness comes in several materials, one folder per material ("3mm_S235JR").
+UxV14TipOnePerPart = Zapisuje każdą część do osobnego pliku DXF z częścią w punkcie 0,0: kontur cięcia, linie gięcia i grawerowanie na swoich warstwach, bez opisu i ramki. Zamiast pliku wybierasz folder. Ilość to suma z wczytanego modelu. Lista cięcia PDF, jeśli zaznaczona, jest zapisywana w tym samym folderze.
+UxV14TipThicknessFolders = Umieszcza pliki w podfolderach, np. „3mm”; gdy jedna grubość występuje w kilku materiałach, osobny folder dla materiału („3mm_S235JR”).
 UxWColDirection = Kierunek
 UxWColLength = Długość [mm]
 UxWColMeasure = Zderzak [mm]
@@ -1996,61 +2061,35 @@ UxWTipRemnantsToStock = Dodaje użyteczne resztki z ostatniego rozkroju do magaz
 UxWTipStages = Ile razy element jest obracany i cięty ponownie. 2: arkusz tnie się na pasy, a każdy pas w poprzek na części – najprostsza praca. 3: elementy pasa można przeciąć jeszcze raz. Bez ograniczenia: najlepsze wykorzystanie arkusza, ale więcej obracania. Część mniejsza od swojego elementu zawsze dostaje jeszcze jedno cięcie docinające.
 UxWTipTrim = Pas odcinany ze wszystkich czterech krawędzi arkusza przed cięciem części (czyste, prostopadłe krawędzie). 0 = krawędzie arkusza używane są takie, jakie są.
 UxWTrim = Obcięcie krawędzi [mm]
-# TODO
-UxWdBroken = The view is shortened (break); the dimensions are true lengths.
-# TODO
-UxWdCutOutsFormat = Cut-outs: {0}
-# TODO
-UxWdCutsFormat = Cut angles: end 1 {0}°, end 2 {1}°
-# TODO
-UxWdFileName = workshop_drawings
-# TODO
-UxWdGroup = Sub-assembly
-# TODO
-UxWdHoles = Holes
-# TODO
-UxWdLength = Length
-# TODO
-UxWdMarks = Blue dashed: where parts are welded on (marking lines).
-# TODO
-UxWdMassPiece = Mass / pc
-# TODO
-UxWdMassTotal = Total mass
-# TODO
-UxWdMenu = Workshop drawings of profiles (PDF)
-# TODO
-UxWdMenuMake = Make PDF…
-# TODO
-UxWdNoGeometry = Holes and contours not read from the model: only length, section and cut angles.
-# TODO
-UxWdNoGeometryFormat = {0} pieces without holes and contours (body not found in the open model).
-# TODO
-UxWdNoSection = section unknown
-# TODO
-UxWdNotes = Notes
-# TODO
-UxWdOverflow = The piece does not fit the sheet at 1:250: choose a larger sheet.
-# TODO
-UxWdPieces = pcs
-# TODO
-UxWdProfile = Profile
-# TODO
-UxWdProject = Project
-# TODO
-UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
-# TODO
-UxWdSectionFormat = Section {0}
-# TODO
-UxWdSheetFormat = Sheet {0}
+UxWdBroken = Widok jest skrócony (przerwanie); wymiary to rzeczywiste długości.
+UxWdCutOutsFormat = Wycięcia: {0}
+UxWdCutsFormat = Kąty cięcia: koniec 1 {0}°, koniec 2 {1}°
+UxWdFileName = rysunki_warsztatowe
+UxWdGroup = Podzespół
+UxWdHoles = Otwory
+UxWdLength = Długość
+UxWdMarks = Niebieska linia przerywana: miejsca przyspawania części (linie trasowania).
+UxWdMassPiece = Masa / szt.
+UxWdMassTotal = Masa całkowita
+UxWdMenu = Rysunki warsztatowe profili (PDF)
+UxWdMenuMake = Utwórz PDF…
+UxWdNoGeometry = Otworów i konturów nie odczytano z modelu: tylko długość, przekrój i kąty cięcia.
+UxWdNoGeometryFormat = Elementy bez otworów i konturów: {0} (nie znaleziono bryły w otwartym modelu).
+UxWdNoSection = przekrój nieznany
+UxWdNotes = Uwagi
+UxWdOverflow = Element nie mieści się na arkuszu w skali 1:250: wybierz większy arkusz.
+UxWdPieces = szt.
+UxWdProfile = Profil
+UxWdProject = Projekt
+UxWdSavedFormat = Rysunki warsztatowe, arkusze: {0}, zapisano w {1}.
+UxWdSectionFormat = Przekrój {0}
+UxWdSheetFormat = Arkusz {0}
 UxWdShowSetting = Pokaż w menu Eksport
-# TODO
-UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipMenu = Jeden rysunek na każdy element z ostatniego planu: widoki z otworami, rowkami, wycięciami, podcięciami i miejscami spawanych części, wymiary współrzędne od końca 1, przekrój końca, kąty cięcia i tabliczka rysunkowa. Rysowane z otwartego modelu (jak pliki NC1); model nie jest zmieniany i nie powstaje rysunek SOLIDWORKS.
 UxWdTipShowSetting = Rysunki warsztatowe profili (PDF) w menu Eksport > Piła, NC1 i laser do rur. Powstają tylko wtedy, gdy je wybierzesz; wyłącz to, jeśli z nich nie korzystasz. Agenci AI nadal mogą je tworzyć.
-# TODO
-UxWdTitle = Workshop drawing
+UxWdTitle = Rysunek warsztatowy
 UxWdTitleSetting = Rysunki warsztatowe
-# TODO
-UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
+UxWdUnits = Wymiary w mm; współrzędne od końca 1, w poprzek od dolnej krawędzi każdego widoku.
 UxWeldAssembly = Montaż na część [min]
 UxWeldAssumedA = przyjęte a (nieznana grubość ścianki)
 UxWeldColJoints = Złącza

@@ -358,13 +358,35 @@ UxAgOpenLog = ログを開く
 UxAgStatusFormat = AI エージェント: {0}…
 UxAgTip = オフ: CutOptimizerMcp.exe はエラーを受け取り、AI アシスタントは CutOptimizer で何もできません。
 UxAgTipModelWrite = Off: an agent can only show which Description / weight it would write. On: after you agree in the chat it writes them; you save the parts yourself.
+UxAlCheckTipFormat = モデルで部材が変更されました。変更前: {0}。現在: {1}。加工代を確認し、もう一度入力して確定してください。
+UxAlClearedFormat = 全体の加工代に戻しました ({0})、行数: {1}。
+UxAlColumn = 加工代
+UxAlCutToFormat = {0} に切断
+UxAlForgotten = 引き継がれなかった加工代を記録から消去しました。
+UxAlHintFormat = 全体の加工代（現在 {0}）の代わりに使います。空欄 = 全体の加工代を適用。0 = モデルどおり。
+UxAlLoadedCheckFormat = 要確認 {0}
+UxAlLoadedFormat = 部材ごとの加工代: 引き継ぎ {0}
+UxAlLoadedMissingFormat = 部材が見つかりません {0}
+UxAlLoadedUnclearFormat = 部材を特定できません {0}
+UxAlMenu = 加工代…
+UxAlMenuForget = 引き継がれなかった加工代を消去 ({0})
+UxAlMissingLineFormat = 部材が見つからないため加工代は適用されていません: {0}、加工代 {1}
+UxAlModelFormat = (モデル {0})
+UxAlNcFormat = NC1 の加工代: 追加分はすべて端部 2（X が大きい側）にあり、穴と切り欠きは端部 1 からの距離を保ちます。部材: {0}
+UxAlNcModelFormat = NC1 ファイルはモデルの長さです。切断リストではこれらの部材をより長く切断します: {0}
+UxAlOfferFormat = - 個別の加工代がある部材: {0}
+UxAlPromptFormat = 長さへの追加 [{0}]、選択行数: {1}
+UxAlRangeFormat = {0} から {1} までの数値を入力してください。
+UxAlSaveFailedFormat = 加工代を保存できませんでした: {0}
+UxAlSetFormat = 加工代 {0}、行数: {1}。
+UxAlStepFormat = STEP ファイルはモデルの長さで、加工代を含みません: {0}
+UxAlTitle = 加工代
+UxAlUnclearLineFormat = 候補の部材が複数あるため加工代は適用されていません: {0}、加工代 {1}
+UxAlUnsaved = モデルはまだ保存されていません。加工代は SOLIDWORKS を閉じるまで保持されます。
 UxArcConvert = 円弧と直線に変換
 UxArcTipCurves = そのまま：スプラインと楕円は SPLINE / ELLIPSE のまま残ります。円弧：接線連続の円弧（曲線が直線的な箇所は直線）に置き換えます。切断がなめらかで、線分よりはるかに少ない要素数になります。線分：直線の線分に置き換えます。レーザーソフトがスプラインを正しく読めない場合は円弧または線分を使用してください。
 UxArcTipTolerance = 曲線とそれを置き換える円弧または線分との最大距離 (mm)。小さいほど正確ですが要素が増えます（通常 0.01～0.1 mm）。「そのまま残す」の場合は使いません。
 UxBAdvanced = 詳細
-UxBcHuge = どの棒材や板よりも大きい(床、基礎、建物?)、質量は計算外
-UxBcMassFormat = 、1 個あたり {0} kg
-UxBcShaped = ロール曲げ、曲げ、または機械加工の部品、切断計画に含まれない
 UxBFitToSection = 素材断面内に部材を配置 (3D)
 UxBPlatesTab = 板部品（部品）
 UxBStockProfiles = 形鋼 / 定尺材
@@ -403,6 +425,8 @@ UxBcDifferenceFormat = 警告：ボディ数が一致しません（差 {0}）�
 UxBcExcludedTitle = 切断計画から除外
 UxBcGross = 合計（税込）
 UxBcHidden = 非表示のボディ
+UxBcHuge = どの棒材や板よりも大きい(床、基礎、建物?)、質量は計算外
+UxBcMassFormat = 、1 個あたり {0} kg
 UxBcNarrow = 幅の狭い板
 UxBcNarrowRatio = フラットバーとする長さ / 幅
 UxBcNarrowSheet = 板材から切断
@@ -411,6 +435,7 @@ UxBcNet = 合計（税抜）
 UxBcNoCutList = 溶接構造部材でも板でもありません（検出：カットリストのみ）
 UxBcReason = 理由
 UxBcReload = 設定を保存しました。適用するにはモデルを再読み込みしてください。
+UxBcShaped = ロール曲げ、曲げ、または機械加工の部品、切断計画に含まれない
 UxBcSheetName = 計画外
 UxBcSheetSize = 厚さまたは寸法のない板金
 UxBcShowPrices = 仕入先、単価、税込合計を表示
@@ -495,12 +520,6 @@ UxCMassTypedTip = 手入力した質量（1 個あたり kg）。削除すると
 UxCNewItem = 新しい項目
 UxCNoteTip = 選択したすべての行の備考テキスト（Enter で適用）。空にすると備考を消去します。
 UxCOpenCatalog = カタログで開く
-UxCostCutOutPrice = 穴と切り欠き、1 個あたりの単価
-UxCostShapedPrice = ロール曲げ、曲げ、機械加工部品、kg 単価
-UxCostTipCutOutPrice = インポートした STEP モデルの見積専用:穴や切り欠きのある形鋼を数え、1 個単位で計算します。0 = 単価なしで見積に残ります。
-UxCostTipShapedPrice = インポートした STEP モデルの見積専用:棒材や平板から切り出せない部品を質量で計算します(材料と成形を含む)。0 = 単価なしで見積に残ります。
-UxCostFormingPrice = 板材のロール曲げと曲げ加工、kg 単価
-UxCostTipFormingPrice = インポートした STEP モデルの見積専用:切断後にロール曲げまたは曲げ加工する板材を質量で計算します(成形のみ、材料は板材に含まれます)。0 = 単価なしで見積に残ります。
 UxCPDelete = 削除
 UxCPDeleteConfirmFormat = 会社プリセット「{0}」を削除しますか? ページの項目はそのまま残ります。
 UxCPGroup = 会社プリセット
@@ -594,8 +613,10 @@ UxChkTitle = 製造性チェック
 UxCostColMaterial = 材料（名前を含む）
 UxCostColPrice = kg 単価
 UxCostCurrency = 通貨
+UxCostCutOutPrice = 穴と切り欠き、1 個あたりの単価
 UxCostCutSpeed = 切断速度 [mm/min]
 UxCostDefaultPrice = 既定の kg 単価
+UxCostFormingPrice = 板材のロール曲げと曲げ加工、kg 単価
 UxCostGroupLabour = 工数とレポート
 UxCostGroupMaterial = 材料単価
 UxCostGroupSaw = 切断機（形鋼）
@@ -615,13 +636,16 @@ UxCostSawFormat = 切断機 {0}
 UxCostSecondsPerBar = 1 本あたりの秒数（段取り）
 UxCostSecondsPerCut = 1 切断の秒数
 UxCostSecondsPerSheet = 1 枚あたりの秒数（段取り）
+UxCostShapedPrice = ロール曲げ、曲げ、機械加工部品、kg 単価
 UxCostSheetFormat = 板材 {0}
 UxCostShowOnReport = PDF と Excel の材料表に価格と時間を表示
 UxCostTab = コストと時間
 UxCostTimeFormat = 切断 ≈ {0}
 UxCostTipCurrency = 金額の後に表示する記号（€、EUR、円 …）。$ と £ は金額の前に表示します。
+UxCostTipCutOutPrice = インポートした STEP モデルの見積専用:穴や切り欠きのある形鋼を数え、1 個単位で計算します。0 = 単価なしで見積に残ります。
 UxCostTipCutSpeed = 輪郭（外形と穴）に沿った平均送り速度。板厚に依存しますが、見積りには通常の板材の平均で十分です。
 UxCostTipDefaultPrice = 下の表に行がない材料の kg 単価。0 = その材料には価格がありません。
+UxCostTipFormingPrice = インポートした STEP モデルの見積専用:切断後にロール曲げまたは曲げ加工する板材を質量で計算します(成形のみ、材料は板材に含まれます)。0 = 単価なしで見積に残ります。
 UxCostTipHourlyRate = 切断 1 時間の価格。0 = 時間のみ表示し、工賃は表示しません。
 UxCostTipMitreFactor = 角度切断は直角切断のこの倍数の時間がかかります（角度設定）。両端が角度付きの部材は 2 回の切断として数えます。
 UxCostTipPierceSeconds = 閉じた輪郭（外形と各穴）はそれぞれ 1 回のピアスで始まります。
@@ -629,6 +653,7 @@ UxCostTipPrices = 名前が材料名に含まれる行が適用されます（S2
 UxCostTipSecondsPerBar = 定尺材を切断機へ運び、セットし、残材を片付ける時間。
 UxCostTipSecondsPerCut = 測定とクランプを含む直角切断 1 回。各部材に 1 回の切断が必要です。ギロチンモードの板材の直線切断にも使います。
 UxCostTipSecondsPerSheet = 板材を機械にセットし、部品と残材を取り出す時間。
+UxCostTipShapedPrice = インポートした STEP モデルの見積専用:棒材や平板から切り出せない部品を質量で計算します(材料と成形を含む)。0 = 単価なしで見積に残ります。
 UxCostTipShowOnReport = オフ：見積りは最適化後のステータス行にのみ表示されます（見積り用で、現場向けではありません）。
 UxDBarLengthError = {0} ～ {1} mm の数値を入力してください。
 UxDGroupCompany = 会社情報
@@ -786,62 +811,34 @@ UxFTipMoveDown = フィールドを下へ移動します。
 UxFTipMoveUp = フィールドを上へ移動します（タブとレポートでの順序）。
 UxFTipRemoveField = 選択したユーザー定義フィールドを削除します。組み込みフィールドは削除できず、非表示（レポートに表示をオフ）にのみできます。
 UxFUnmatchedFormat = 対応するフィールドがない列：{0}
-# TODO
-UxFreeBannerPending = Free functions are active · the 7-day trial of everything else starts with your first export
-# TODO
-UxFreeBarM = Bar length (m)
-# TODO
-UxFreeBars = Bars to order
-# TODO
-UxFreeBarsCount = Bars
-# TODO
-UxFreeBarsNote = Estimate: total length divided by the bar length, rounded up. Saw kerf, offcuts and the order of the cuts are not counted, so the real number can be higher. The optimised cutting plan gives the exact number and the offcuts.
-# TODO
-UxFreeCardDxf = One DXF per part
-# TODO
-UxFreeCardText = These work without a licence and without the internet: the cut list and the bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part. Cutting plans, PDF reports and the rest open with the 7-day trial.
-# TODO
-UxFreeCardTitle = Free functions
-# TODO
-UxFreeCardTrial = Start the 7-day trial
-# TODO
-UxFreeCardTrialHint = All functions for 7 days. Needs the internet once.
-# TODO
-UxFreeCheck = Parts check
-# TODO
-UxFreeCheckOk = no findings
-# TODO
-UxFreeCutList = Cut list
-# TODO
-UxFreeDuplicate = same name, different size or material
-# TODO
-UxFreeFinding = Finding
-# TODO
-UxFreeGateExplanation = This export needs an active trial or licence. The free functions keep working: the cut list and bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part.
-# TODO
-UxFreeIntro = Free functions, they work without a licence: the cut list in Excel, the bars to order, a basic parts check and the basic purchased parts list.
-# TODO
-UxFreeMenu = Cut list and bars to order (free)…
-# TODO
-UxFreeNoLength = no length
-# TODO
-UxFreeNoMaterial = no material
-# TODO
-UxFreeNoThickness = no thickness
-# TODO
-UxFreePieces = Pieces
-# TODO
-UxFreeSave = Save Excel…
-# TODO
-UxFreeTitle = Cut list and bars to order
-# TODO
-UxFreeTooLong = a piece is longer than the bar
-# TODO
-UxFreeTotalM = Total length (m)
-# TODO
-UxFreeTrialFailedFormat = The 7-day trial could not be started: {0} The free functions keep working. Try again later, or enter a licence key.
-# TODO
-UxFreeUpdateOpen = The new version is on cadorix.com/download (opened in the browser).
+UxFreeBannerPending = 無料機能が有効です · その他すべての機能の 7 日間試用は、最初のエクスポートから始まります
+UxFreeBarM = 定尺長さ (m)
+UxFreeBars = 発注する定尺材
+UxFreeBarsCount = 本数
+UxFreeBarsNote = 概算です：全長の合計を定尺長さで割り、切り上げています。切断代、端材、切断順序は考慮していないため、実際の本数はこれより多くなることがあります。最適化した切断計画では正確な本数と端材がわかります。
+UxFreeCardDxf = 部品ごとに 1 つの DXF
+UxFreeCardText = 以下はライセンスもインターネットも不要で使えます：切断リストと発注する定尺材の Excel 出力、部品チェック、基本の購入品リスト、部品ごとに 1 つの DXF。切断計画、PDF レポートなどは 7 日間の試用で使えます。
+UxFreeCardTitle = 無料機能
+UxFreeCardTrial = 7 日間の試用を開始
+UxFreeCardTrialHint = 7 日間すべての機能を使えます。インターネット接続は一度だけ必要です。
+UxFreeCheck = 部品チェック
+UxFreeCheckOk = 指摘事項なし
+UxFreeCutList = 切断リスト
+UxFreeDuplicate = 名前は同じで、寸法または材質が異なる
+UxFreeFinding = 指摘事項
+UxFreeGateExplanation = このエクスポートには有効な試用版またはライセンスが必要です。無料機能は引き続き使えます：切断リストと発注する定尺材の Excel 出力、部品チェック、基本の購入品リスト、部品ごとに 1 つの DXF。
+UxFreeIntro = ライセンスなしで使える無料機能：切断リストの Excel 出力、発注する定尺材、基本の部品チェック、基本の購入品リスト。
+UxFreeMenu = 切断リストと発注する定尺材（無料）…
+UxFreeNoLength = 長さなし
+UxFreeNoMaterial = 材質なし
+UxFreeNoThickness = 板厚なし
+UxFreePieces = 個数
+UxFreeSave = Excel を保存…
+UxFreeTitle = 切断リストと発注する定尺材
+UxFreeTooLong = 定尺材より長い部材があります
+UxFreeTotalM = 全長の合計 (m)
+UxFreeTrialFailedFormat = 7 日間の試用を開始できませんでした：{0} 無料機能は引き続き使えます。後でもう一度試すか、ライセンス キーを入力してください。
+UxFreeUpdateOpen = 新しいバージョンは cadorix.com/download にあります（ブラウザーで開きました）。
 UxGColumnsReset = 既定に戻す
 UxGColumnsTable = 表
 UxGDensityCompact = コンパクト（1 ページに多く）
@@ -1203,14 +1200,6 @@ UxNoModel = モデルなし
 UxOBulkAutoFormat = {0} 個の板部品の圧延方向を自動にしました。
 UxOBulkFreeFormat = {0} 個の板部品の圧延方向を自由（制約なし）にしました。
 UxOConflict = ⚠ 2 方向の曲げ – 曲げ長さの合計が大きい方向を優先
-UxOffCutOuts = 形鋼の穴と切り欠き
-UxOffCutOutsNote = のこ切断以外の加工がある部品
-UxOffNoMaterialFormat = {0} 個の部品はモデルに材質がなく、鋼 (7850 kg/m³) として計算しています。お客様に材質をご確認ください。
-UxOffShaped = ロール曲げ、曲げ、機械加工部品
-UxOffShapedNoteFormat = 切断計画外 {0} 個、モデルの正味質量
-UxOffForming = 板材のロール曲げと曲げ加工
-UxOffFormingNoteFormat = {0} 個、展開板の正味質量
-UxOffStepFormat = 数量はインポートしたモデル {0} から読み取りました。{1}
 UxOGrain = 圧延方向
 UxOGrainHeaderTip = 板部品の圧延方向。セルをクリックして選択します。複数の板部品を選択して（Ctrl / Shift）右クリック：自由または自動。
 UxOGrainIgnoredFormat = \s⚠ {0} 個の板部品の圧延方向を無視しました – 圧延方向ではどの板材にも収まりません：{1}。
@@ -1264,11 +1253,15 @@ UxOffColAmount = 金額
 UxOffColItem = 項目
 UxOffColPos = 番号
 UxOffColUnitPrice = 単価
+UxOffCutOuts = 形鋼の穴と切り欠き
+UxOffCutOutsNote = のこ切断以外の加工がある部品
 UxOffCutting = 切断
 UxOffEstimateNoteFormat = 3D モデルと切断計画からの見積り。溶接は {0} から算出。
 UxOffFileName = 見積書
 UxOffFiller = 溶加材とガス
 UxOffFillerNoteFormat = 溶着金属 {0} kg
+UxOffForming = 板材のロール曲げと曲げ加工
+UxOffFormingNoteFormat = {0} 個、展開板の正味質量
 UxOffGalvanize = 溶融亜鉛めっき
 UxOffIntro = 見積りは読み込んだモデルと最新の切断計画から計算されます。価格と単価は設定の「コストと時間」から取得します。
 UxOffMargin = 利益
@@ -1276,6 +1269,7 @@ UxOffMarginPercent = 利益率 [%]
 UxOffMenuExcel = 見積書 (Excel)…
 UxOffMenuPdf = 見積書 (PDF)…
 UxOffNoBeads = モデルに溶接ビードがありません。
+UxOffNoMaterialFormat = {0} 個の部品はモデルに材質がなく、鋼 (7850 kg/m³) として計算しています。お客様に材質をご確認ください。
 UxOffNoPriceFormat = 価格なし（設定、コストと時間）：{0}。
 UxOffPaint = 塗装
 UxOffPartsFormat = 部品 {0} 個
@@ -1284,11 +1278,14 @@ UxOffPurchasedFormat = 購入品（{0} 項目）は含まれていません。
 UxOffPurchasedLine = 購入品
 UxOffPurchasedNoteFormat = {1} 項目中 {0} 項目に価格があります
 UxOffSavedFormat = 見積書 {0} を保存しました：{1}
+UxOffShaped = ロール曲げ、曲げ、機械加工部品
+UxOffShapedNoteFormat = 切断計画外 {0} 個、モデルの正味質量
 UxOffSheet = 見積書
 UxOffSheets = 材料、板材
 UxOffSheetsFormat = 板材 {0} 枚
 UxOffSourceJoints = 形鋼の接合部から見積もった溶接
 UxOffSourceModelFormat = モデルの溶接ビードによる溶接（ビード {0} 本、{1} m）
+UxOffStepFormat = 数量はインポートしたモデル {0} から読み取りました。{1}
 UxOffSubtotal = 小計
 UxOffTipMenu = 顧客向けの計算：材料、切断、溶接、溶加材、表面処理、利益、合計。価格と単価：設定、コストと時間。
 UxOffTitle = 見積書 / 計算
@@ -1322,6 +1319,34 @@ UxOrdSheets = 板材（購入分）
 UxOrdTipMenu = 購入が必要なものだけ（購入する定尺材と板材、購入品）を、会社とプロジェクトのデータと空欄の価格列付きで、そのまま送れる形で出力します。在庫、端材、切断計画は含みません。
 UxOrdTitle = 発注 / 見積依頼
 UxOrdUnitPrice = 単価
+UxOutArea = 面積
+UxOutBends = 曲げ
+UxOutBentFormat = ロール曲げ、内側 R {0}、{1}
+UxOutContinued = （続き）
+UxOutFreeform = 自由曲線、長さを確認してください
+UxOutMark = 部材マーク
+UxOutMassEach = 単質量
+UxOutMenuExcel = 外注工場向け Excel…
+UxOutMenuPdf = 外注工場向け PDF…
+UxOutNoMass = * 質量が不明な部品は含まれていません。
+UxOutNoteAngles = A1 = 図の左端、A2 = 図の右端、0° = 直角切断。略図は切断の向きを示すもので、縮尺どおりではありません。
+UxOutNoteBent = 青い円弧 = ロール曲げ部材（曲げの外側に向かって膨らみます）。曲げリストを参照してください。
+UxOutNoteFlat = 曲げ部品の展開形状は、モデルの曲げ許容差で作成しています。切断前に、使用する金型に合うか確認してください。
+UxOutNotePlanning = 定尺材と板への割付は加工先で計画します。
+UxOutNotePlates = 板部品：ブランクの外形寸法。曲げ部品：展開形状の外形寸法。
+UxOutNoteSizesFormat = モデルから取得した仕上がり寸法で、切断代の余裕と溶接ギャップは含みません。長さ = 最も長い点どうしの全長（先端から先端まで）。ロール曲げ部材は展開長さ。長さの単位は {0}。
+UxOutNothing = 一覧にする部品がありません。
+UxOutPkgExcel = 切断リスト (Excel)
+UxOutPkgOwn = 自社工場
+UxOutPkgPdf = 切断リスト (PDF)
+UxOutPkgTip = 材料を自分で調達する工場向け：モデルから取得した仕上がり長さと角度のみ。定尺材、板材、余裕代、価格は含みません。
+UxOutSetting = 外注工場
+UxOutSettingGoods = 購入品も一覧に含める
+UxOutSquare = 直角切断
+UxOutTipMenu = 定尺材と板材を自分で調達する工場向け：全部品の数量、仕上がり長さ、両端の切断角度、質量。切断計画、在庫、端材、価格は含みません。在庫や最適化がなくても使えます。
+UxOutTipSettingGoods = 外注工場向けの PDF と Excel：仕入先と価格を除いた購入品を含めます。購入品を自社で支給する場合はオフにします。
+UxOutTitle = 切断リスト
+UxOutTotalLength = 全長の合計
 UxPMenuNest = DXF – ネスティングした板材…
 UxPNestButton = DXF – ネスティングした板材
 UxPNestFileSuffix = 最適化した板材
@@ -1389,6 +1414,7 @@ UxPkgItem_bends = 曲げリスト (PDF)
 UxPkgItem_excel = Excel レポート
 UxPkgItem_labels = ラベル (PDF)
 UxPkgItem_laser = 部品のレーザー DXF
+UxPkgItem_laserparts = 部品ごとに個別の DXF
 UxPkgItem_nc1 = DSTV NC1 ファイルとそのプレビュー PDF（サブフォルダー NC1）
 UxPkgItem_nest = ネスティングした板材の DXF
 UxPkgItem_offer = 見積書 / 計算（Excel と PDF）
@@ -1397,6 +1423,10 @@ UxPkgItem_pdf = 材料明細と切断リスト (PDF)
 UxPkgItem_sawcsv = 切断機用リスト (CSV)
 UxPkgMenu = 製造パッケージ…
 UxPkgRun = パッケージを書き出す
+UxPkgTipLaserParts = すべての部品を 1 つのファイルにまとめず、部品ごとに 1 つの DXF を出力します。ファイル名と板厚別フォルダーはレーザー DXF の設定に従います。リビジョンがある場合は、名前の末尾に付きます（例: _Rev1）。
+UxPkgItem_laserflat = 曲げ部品を除く
+UxPkgTipLaserFlat = 自社の金型に合わせて展開図を作成する工場向けです。曲げ部品とロール曲げ部品はカットリストに残りますが、DXF は出力されません。
+UxPkgBentLeftOutFormat = DXF なしの曲げ部品 ({0}): {1}
 UxPkgTipMenu = 工場向けのすべてのエクスポートを 1 つのフォルダーに一度に：材料明細、Excel、レーザー DXF、ネスティングした板材、ラベル、切断機用ファイル、仕入先への発注を、各エクスポートで最後に使ったオプションで書き出します。
 UxPkgTitle = 製造パッケージ
 UxPkgWarningsFormat = 警告（{0}）：
@@ -1529,10 +1559,15 @@ UxResultShortFormat = 結果：定尺材 {0} 本、板材 {1} 枚。
 UxRevAccept = 新しい基準として承認
 UxRevAccepted = 現在の状態が改訂比較の新しい基準になりました。
 UxRevAdded = 新規
+UxRevAllowance = 加工代
 UxRevAngles = 角度
 UxRevArticleNumber = 型番
 UxRevBannerFormat = {0} のエクスポート以降の変更：{1}
 UxRevBannerSetting = 読み込み後に変更を表示
+UxRevBendMoved = 曲げ位置の移動
+UxRevBendTurned = 逆方向に曲げ
+UxRevBends = 曲げ
+UxRevBodiesFormat = [{1} ボディ中 {0}]
 UxRevCatProfile = 形鋼
 UxRevCatPurchased = 購入品
 UxRevCatSheet = 板部品
@@ -1542,19 +1577,33 @@ UxRevColChange = 変更
 UxRevColDetails = 変更内容
 UxRevColKind = 種類
 UxRevColPosition = 番号
+UxRevContour = 輪郭
+UxRevCutDirection = 切断の向き
+UxRevCutoutChanged = 切り欠きの変更
+UxRevCutoutFormat = 切り欠き {0}
+UxRevCutoutMoved = 切り欠きの移動
 UxRevDescription = 説明
 UxRevDesignation = 呼称
 UxRevEmpty = （なし）
+UxRevEndChanged = 端部またはノッチの変更
 UxRevFinish = 表面処理
+UxRevHoleMoved = 穴の移動
+UxRevHoles = 穴
 UxRevIntroFormat = モデルを最後のエクスポート（{0}）と比較しました：{1}。新しい書類に従って切断と発注を行ってください。以前の切断リストは古くなっています。
 UxRevLength = 長さ
 UxRevManufacturer = メーカー
+UxRevMass = 質量
 UxRevMaterial = 材質
+UxRevMirrored = ミラー反転
+UxRevOutlineChanged = 外形輪郭の変更
 UxRevPdfNoteFormat = {0} のエクスポートと比較：{1}。以前のエクスポートの書類は無効です。
 UxRevPrint = PDF と Excel に変更点を印刷
 UxRevProfile = 形鋼
+UxRevProfilesSkipped = 形材は比較していません(オフ)
 UxRevQuality = 強度区分
 UxRevQuantity = 数量
+UxRevReading = 比較のために輪郭と穴を読み取り中…
+UxRevReadingHolesFormat = 形鋼の穴を読み取り中 {0}
 UxRevRemoved = 削除
 UxRevSheet = 変更点
 UxRevShow = 変更点を表示
@@ -1566,6 +1615,31 @@ UxRevTipBannerSetting = モデルが前回のエクスポートと異なる場�
 UxRevTipPrint = 変更があった場合のみ、PDF の材料明細の後に「前回のエクスポート以降の変更」ページを、Excel に「変更点」シートを追加します。
 UxRevTipShow = 前回のエクスポート以降にモデルで変更された内容：追加・削除された番号、変更された数量、長さ、角度、形鋼と材質、板部品と購入品。
 UxRevTitle = 前回のエクスポート以降の変更
+UxRevUncheckedPiecesFormat = 穴は未チェック：形鋼 {0} 件
+UxRevUncheckedPlatesFormat = 輪郭は未チェック：板部品 {0} 件
+UxRevUncheckedTip = 比較していないもの：
+UxRnBannerFormat = {0}（{1}）以降の変更：{2}
+UxRnBlank = 変更を追跡するにはリビジョンを入力してください（例：0 または A）。空欄 = リビジョンなしでエクスポート。
+UxRnChangesList = 変更一覧
+UxRnColAuthor = 作成者
+UxRnColDate = 日付
+UxRnColReason = 変更理由
+UxRnField = リビジョン
+UxRnFirst = 初版：比較できる以前のリビジョンはありません。
+UxRnHistory = 発行済みリビジョン
+UxRnHistoryDamaged = このモデルの発行済みリビジョンのファイルを読み取れないため、前回のリビジョンからの変更は不明です。次のリビジョンから新しい履歴が始まります。古いファイルは保存されます。
+UxRnHistoryFailedFormat = リビジョンをモデルの履歴に保存できませんでした：{0}
+UxRnIntroFormat = モデルを {0}（{1} 発行）と比較しました：{2}。製作用パッケージと一緒に新しいリビジョンを発行してください。発行するまで、工場には以前の書類しかありません。
+UxRnIssuedFormat = このモデルの {0} は {1} に発行済みです。新しいリビジョンをエクスポートしますか、それとも {0} を置き換えますか？
+UxRnNewFormat = 新しいリビジョン（{0}）
+UxRnNoChangesFormat = {0}（{1}）以降の変更はありません。
+UxRnNoteFormat = {1} 発行の {0} との比較：{2}。以前のリビジョンの書類は無効です。
+UxRnOldFilesFormat = フォルダーに古いファイルが残っています: {0}
+UxRnReason = 変更理由（任意）
+UxRnReplaceFormat = {0} を置き換える
+UxRnSinceFormat = {0}（{1}）以降：{2}
+UxRnTipField = 工場に送るリビジョン（例：1 または B）。すべてのページとラベルに印刷され、ファイル名に追加されます (_Rev1)。空欄 = リビジョンなし。このモデル用に記憶され、モデルには何も書き込みません。
+UxRnTitleFormat = {0} 以降の変更
 UxRunAdd = このモデルをバッチに追加
 UxRunAddedFormat = {0} をバッチに追加しました（{1} モデル：{2}）。
 UxRunClear = バッチを空にする
@@ -1594,28 +1668,6 @@ UxSMenuPageHeader = 各ページのヘッダーにも表示
 UxSMenuRemove = レポートから外す
 UxSMenuWidth = 幅
 UxSNoSelection = フィールドをクリックしてください
-UxSelFollow = 選択した部品をリストに表示
-UxSelGroup = SOLIDWORKS での選択
-UxSelTipFollow = ツリーまたはグラフィックス領域で選択した部品、ボディ、面の行を、「部材」「板部品」「構成部品」タブで選択します。
-UxSpBarsFormat = 定尺材 {0}
-UxSpColumnsHint = PDFでは呼び、説明、備考を「名称」列にまとめます。空の列は省略し、全行で同じ値は表の下に一度だけ印刷します。Excelではすべての列を残します。
-UxSpGoodsFormat = 購入品 {0} kg
-UxSpGoodsNoMass = 購入品の質量なし
-UxSpMaterialAll = 材料（発注と在庫）
-UxSpMaterialOrder = 発注する材料
-UxSpName = 名称
-UxSpNetParts = 部品の正味質量
-UxSpNetSteel = 鋼材の正味質量
-UxSpNoMassFormat = * 項目 {0} の質量を含みません（質量未入力）
-UxSpOfAllFormat = 材料の {0} %
-UxSpOfOrderFormat = 発注質量の {0} %
-UxSpPlatesFormat = 板部品 {0}
-UxSpProfilesFormat = 形鋼 {0}
-UxSpSheetsFormat = 板材 {0}
-UxSpSteelAll = 鋼材（発注と在庫）
-UxSpSteelOrder = 発注する鋼材
-UxSpSurface = 表面処理面積
-UxSpWithGoods = 購入品を含む合計
 UxSSAutoRowsNote = CutOptimizer が購入用に自動で追加する行（標準長さの定尺材）は在庫ではないため、移動されません。
 UxSSBrowse = 参照…
 UxSSBusyFormat = 共有在庫は {0} で変更中です。しばらくしてからもう一度お試しください。
@@ -1643,18 +1695,6 @@ UxSSSaveFailedFormat = 変更を共有在庫（{0}）に保存できませんで
 UxSSTipFolder = 会社ライセンスのすべてのコンピューターが書き込めるネットワーク フォルダー（例：\\\\server\\share\\CutOptimizer）。空欄 = このコンピューターの在庫のみ。
 UxSSampleValue = サンプル テキスト
 UxSTablesHint = … レポートの表 …
-UxStepCheckFormat = 、要確認 {0} 個
-UxStepComplex = 面が多いため外形寸法のみ
-UxStepCut = 穴または切り欠き(材料の {0:0.#} %)
-UxStepCutsFormat = 、穴または切り欠きあり {0} 個
-UxStepFlat = 平板ではありません(曲げ、加工、中空)。外形寸法のみ
-UxStepLength = 自由曲線のため長さは推定値
-UxStepMatchFormat = STEP: {1} 個中 {0} 個が一致
-UxStepNoMaterial = モデルに材質なし、鋼 (7850 kg/m³) として計算
-UxStepRead = 読み取り結果
-UxStepSection = 断面を認識できません(外形寸法のみ)
-UxStepTitle = STEP モデルと照合が必要
-UxStepVolume = 体積が形鋼と {0:0.#} % 異なります
 UxSTipAutomatic = フィールドはフィールド リストの順に 1 行 6 個ずつ並びます（従来どおり）。幅は維持されます。
 UxSTipCell = ドラッグで移動 · 右クリックで幅とオプション
 UxSTipChip = レポートに未表示 - ページにドラッグするかダブルクリック
@@ -1693,6 +1733,9 @@ UxSawTipMenuCsv = 最新の切断計画のすべての切断を切断順に、�
 UxSawTipMenuNc1 = 最新の計画の部材ごとに 1 つの DSTV NC1 ファイル（形鋼、長さ、断面、切断角度、数量）。切断機や形鋼加工ライン用。丸穴と長穴（BO ブロック）、壁を貫通する切り欠き（IK ブロック）、端部に切り欠きのある部材の外形輪郭（AK ブロック）を書き出します。斜めの開口はまだ含まれません。
 UxSawTipMenuNc1Mark = オンにすると、各 NC1 ファイルに部材マーク（SI ブロック）と溶接される各部品の輪郭（KO ブロック：外面に接するスチフナ、ガセット、エンドプレート、梁。同じ SOLIDWORKS パーツのボディと、アセンブリでは他ファイルの部品も対象、Toolbox 部品は除外）が追加され、切断機や穴あけラインのマーキング装置が形鋼に書き込みます。部材マークは正面、文字高 10 mm で、穴・切り欠き・切断端・溶接部品を避けて配置します。マーキング装置のない機械ではオフにしてください。
 UxSawTipMenuNc1Preview = 選択した NC1 ファイル（CutOptimizer または他のプログラムで作成）を PDF に描画します。部材ごとに 1 ページで、外形輪郭、切り欠き、穴、長穴、マーキング線、部材マークを含む縮尺どおりの各面と、全項目の一覧を表示します。ラインに送る前にファイルを確認できます。
+UxSelFollow = 選択した部品をリストに表示
+UxSelGroup = SOLIDWORKS での選択
+UxSelTipFollow = ツリーまたはグラフィックス領域で選択した部品、ボディ、面の行を、「部材」「板部品」「構成部品」タブで選択します。
 UxSettingsSaveFailedFormat = 設定を保存できませんでした：{0}
 UxShopAluminium = アルミニウム
 UxShopDies = ダイの V 幅 [mm]
@@ -1711,6 +1754,25 @@ UxShopStainless = ステンレス
 UxShopSteel = 鋼
 UxShopTitle = 工場の機械
 UxShowAllColumns = すべての列を表示
+UxSpBarsFormat = 定尺材 {0}
+UxSpColumnsHint = PDFでは呼び、説明、備考を「名称」列にまとめます。空の列は省略し、全行で同じ値は表の下に一度だけ印刷します。Excelではすべての列を残します。
+UxSpGoodsFormat = 購入品 {0} kg
+UxSpGoodsNoMass = 購入品の質量なし
+UxSpMaterialAll = 材料（発注と在庫）
+UxSpMaterialOrder = 発注する材料
+UxSpName = 名称
+UxSpNetParts = 部品の正味質量
+UxSpNetSteel = 鋼材の正味質量
+UxSpNoMassFormat = * 項目 {0} の質量を含みません（質量未入力）
+UxSpOfAllFormat = 材料の {0} %
+UxSpOfOrderFormat = 発注質量の {0} %
+UxSpPlatesFormat = 板部品 {0}
+UxSpProfilesFormat = 形鋼 {0}
+UxSpSheetsFormat = 板材 {0}
+UxSpSteelAll = 鋼材（発注と在庫）
+UxSpSteelOrder = 発注する鋼材
+UxSpSurface = 表面処理面積
+UxSpWithGoods = 購入品を含む合計
 UxStartDone = すべてのステップが完了しました。自分のモデルを開き、ステップ 2 から 4 を繰り返してください。
 UxStartHiddenStatus = 「はじめに」は非表示です。設定 > 「はじめに」を再表示 で元に戻せます。
 UxStartHide = 今後表示しない
@@ -1743,8 +1805,20 @@ UxStartTitle = はじめに
 UxStateLoaded = ● 読み込み済み
 UxStateOutdated = ○ 結果が古くなっています
 UxStepCheck = ② 確認
+UxStepCheckFormat = 、要確認 {0} 個
+UxStepComplex = 面が多いため外形寸法のみ
+UxStepCut = 穴または切り欠き(材料の {0:0.#} %)
+UxStepCutsFormat = 、穴または切り欠きあり {0} 個
 UxStepExport = ③ エクスポート
+UxStepFlat = 平板ではありません(曲げ、加工、中空)。外形寸法のみ
+UxStepLength = 自由曲線のため長さは推定値
 UxStepLoad = ① 読み込み
+UxStepMatchFormat = STEP: {1} 個中 {0} 個が一致
+UxStepNoMaterial = モデルに材質なし、鋼 (7850 kg/m³) として計算
+UxStepRead = 読み取り結果
+UxStepSection = 断面を認識できません(外形寸法のみ)
+UxStepTitle = STEP モデルと照合が必要
+UxStepVolume = 体積が形鋼と {0:0.#} % 異なります
 UxSurfGalvanizeFormat = 亜鉛めっき {0} kg ≈ {1}
 UxSurfGalvanizePrice = 溶融亜鉛めっき、kg 単価
 UxSurfGroup = 表面処理
@@ -1929,24 +2003,15 @@ UxUnNoBar = この形鋼と材質の定尺材がない
 UxUnTooFew = 在庫の定尺材が不足
 UxUnTooLongFormat = 最長の定尺材より長い（{0}）
 UxUnassignedShortFormat = \s未割り当て：{0} 個 – {1}。
-# TODO
-UxV14FileName = File name of a part
-# TODO
-UxV14Folder = Folder for the DXF files of the parts
-# TODO
-UxV14FreeNote = Without a licence: one DXF per part with the cut contour and the bend lines. One DXF with all parts, engraving and the PDF cutting list are part of the licence.
-# TODO
-UxV14OnePerPart = One DXF per part (thickness, material and quantity in the file name)
-# TODO
-UxV14SavedFormat = Laser DXF saved: {0} files in {1}
-# TODO
-UxV14ThicknessFolders = One folder per thickness
-# TODO
+UxV14FileName = 部品のファイル名
+UxV14Folder = 部品の DXF ファイルを保存するフォルダー
+UxV14FreeNote = ライセンスなし：部品ごとに 1 つの DXF（切断輪郭と曲げ線）。全部品をまとめた 1 つの DXF、刻印、PDF 切断リストはライセンスに含まれます。
+UxV14OnePerPart = 部品ごとに 1 つの DXF（ファイル名に板厚、材質、数量）
+UxV14SavedFormat = レーザー DXF を保存しました：{0} ファイル、保存先 {1}
+UxV14ThicknessFolders = 板厚ごとに 1 フォルダー
 UxV14TipFileName = Template of the file name. Fields: {title} = the name from the engraving logic (drawing number and file name), {name} = file name, {drawing} = drawing number, {thickness}, {material}, {qty} = total quantity. Spaces become _, empty fields are left out, equal names get _2, _3. The line below shows the name of the first part.
-# TODO
-UxV14TipOnePerPart = Writes every part into its own DXF file with the part at 0,0: cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The quantity is the total of the loaded model. The PDF cutting list, when ticked, is saved in the same folder.
-# TODO
-UxV14TipThicknessFolders = Puts the files into subfolders such as "3mm"; when one thickness comes in several materials, one folder per material ("3mm_S235JR").
+UxV14TipOnePerPart = 各部品を原点 0,0 に置いて個別の DXF ファイルに書き出します：切断輪郭、曲げ線、刻印はそれぞれの画層に配置し、ラベルと枠は付けません。ファイルではなくフォルダーを選択します。数量は読み込んだモデルの合計です。PDF 切断リストにチェックがある場合は、同じフォルダーに保存されます。
+UxV14TipThicknessFolders = ファイルを「3mm」のようなサブフォルダーに分けて保存します。同じ板厚に複数の材質がある場合は、材質ごとに 1 フォルダーになります（「3mm_S235JR」）。
 UxWColDirection = 方向
 UxWColLength = 長さ [mm]
 UxWColMeasure = ストッパー [mm]
@@ -1996,61 +2061,35 @@ UxWTipRemnantsToStock = 前回のネスティングの使用可能な端材を�
 UxWTipStages = 材料を回して再度切断する回数。2: 板を帯に切り、各帯を横に切って部品にします（最も簡単）。3: 帯の各片をもう一度切断できます。制限なし: 板を最も有効に使えますが、回す回数が増えます。片より小さい部品には常にトリム切断が 1 回追加されます。
 UxWTipTrim = 部品を切る前に板の四辺から切り落とす帯（きれいで直角な端面）。0 = 板の端をそのまま使用します。
 UxWTrim = 端部トリム [mm]
-# TODO
-UxWdBroken = The view is shortened (break); the dimensions are true lengths.
-# TODO
-UxWdCutOutsFormat = Cut-outs: {0}
-# TODO
-UxWdCutsFormat = Cut angles: end 1 {0}°, end 2 {1}°
-# TODO
-UxWdFileName = workshop_drawings
-# TODO
-UxWdGroup = Sub-assembly
-# TODO
-UxWdHoles = Holes
-# TODO
-UxWdLength = Length
-# TODO
-UxWdMarks = Blue dashed: where parts are welded on (marking lines).
-# TODO
-UxWdMassPiece = Mass / pc
-# TODO
-UxWdMassTotal = Total mass
-# TODO
-UxWdMenu = Workshop drawings of profiles (PDF)
-# TODO
-UxWdMenuMake = Make PDF…
-# TODO
-UxWdNoGeometry = Holes and contours not read from the model: only length, section and cut angles.
-# TODO
-UxWdNoGeometryFormat = {0} pieces without holes and contours (body not found in the open model).
-# TODO
-UxWdNoSection = section unknown
-# TODO
-UxWdNotes = Notes
-# TODO
-UxWdOverflow = The piece does not fit the sheet at 1:250: choose a larger sheet.
-# TODO
-UxWdPieces = pcs
-# TODO
-UxWdProfile = Profile
-# TODO
-UxWdProject = Project
-# TODO
-UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
-# TODO
-UxWdSectionFormat = Section {0}
-# TODO
-UxWdSheetFormat = Sheet {0}
+UxWdBroken = 図は省略表示（破断）していますが、寸法は実長です。
+UxWdCutOutsFormat = 切り欠き：{0}
+UxWdCutsFormat = 切断角度：端 1 {0}°、端 2 {1}°
+UxWdFileName = 製作図
+UxWdGroup = サブアセンブリ
+UxWdHoles = 穴
+UxWdLength = 長さ
+UxWdMarks = 青の破線：部品を溶接する位置（マーキング線）。
+UxWdMassPiece = 単質量
+UxWdMassTotal = 総質量
+UxWdMenu = 形鋼の製作図 (PDF)
+UxWdMenuMake = PDF を作成…
+UxWdNoGeometry = 穴と輪郭はモデルから読み取っていません：長さ、断面、切断角度のみです。
+UxWdNoGeometryFormat = 穴と輪郭のない部材が {0} 個あります（開いているモデルにボディが見つかりません）。
+UxWdNoSection = 断面不明
+UxWdNotes = 注記
+UxWdOverflow = 1:250 でも部材が用紙に収まりません：より大きい用紙を選択してください。
+UxWdPieces = 個
+UxWdProfile = 形鋼
+UxWdProject = プロジェクト
+UxWdSavedFormat = 製作図：{0} 枚を {1} に保存しました。
+UxWdSectionFormat = 断面 {0}
+UxWdSheetFormat = シート {0}
 UxWdShowSetting = エクスポートメニューに表示
-# TODO
-UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipMenu = 直近の計画の部材ごとに 1 枚の図面を作成します：穴、長穴、切り欠き、ノッチ、溶接部品の位置を示す投影図、端 1 からの累進寸法、端面の断面、切断角度、表題欄。開いているモデルから作図します（NC1 ファイルと同様）。モデルは変更せず、SOLIDWORKS 図面は作成しません。
 UxWdTipShowSetting = 形鋼の工作図 (PDF) は エクスポート > 切断機、NC1、パイプレーザー にあります。選択したときだけ作成されます。使わない場合はオフにしてください。AI エージェントは引き続き作成できます。
-# TODO
-UxWdTitle = Workshop drawing
+UxWdTitle = 製作図
 UxWdTitleSetting = 工作図
-# TODO
-UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
+UxWdUnits = 寸法は mm。累進寸法は端 1 から、幅方向は各投影図の下端から。
 UxWeldAssembly = 部品あたりの組立 [min]
 UxWeldAssumedA = a は仮定値（肉厚不明）
 UxWeldColJoints = 接合部

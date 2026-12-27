@@ -358,13 +358,35 @@ UxAgOpenLog = 開啟記錄
 UxAgStatusFormat = AI 代理：{0}…
 UxAgTip = 關閉：CutOptimizerMcp.exe 會收到錯誤，AI 助理無法在 CutOptimizer 中執行任何動作。
 UxAgTipModelWrite = Off: an agent can only show which Description / weight it would write. On: after you agree in the chat it writes them; you save the parts yourself.
+UxAlCheckTipFormat = 此零件在模型中已變更。之前：{0}。現在：{1}。請檢查餘量並重新輸入以確認。
+UxAlClearedFormat = 重新使用通用餘量 ({0})，列數：{1}。
+UxAlColumn = 餘量
+UxAlCutToFormat = 切割至 {0}
+UxAlForgotten = 未沿用的餘量已從記錄中清除。
+UxAlHintFormat = 取代通用餘量（目前 {0}）。留空 = 使用通用餘量。0 = 與模型完全一致。
+UxAlLoadedCheckFormat = 待檢查 {0}
+UxAlLoadedFormat = 單件餘量：已沿用 {0}
+UxAlLoadedMissingFormat = 找不到零件 {0}
+UxAlLoadedUnclearFormat = 零件不明確 {0}
+UxAlMenu = 加工餘量…
+UxAlMenuForget = 清除未沿用的餘量 ({0})
+UxAlMissingLineFormat = 找不到零件，餘量未套用：{0}，餘量 {1}
+UxAlModelFormat = (模型 {0})
+UxAlNcFormat = NC1 中的加工餘量：全部餘量位於端部 2（X 較大一側），孔和切口與端部 1 的距離保持不變。零件：{0}
+UxAlNcModelFormat = NC1 檔案採用模型長度。根據切割清單，這些零件需要切得更長：{0}
+UxAlOfferFormat = - 有單獨加工餘量的零件：{0}
+UxAlPromptFormat = 長度增加值 [{0}]，已選列數：{1}
+UxAlRangeFormat = 請輸入 {0} 到 {1} 之間的數字。
+UxAlSaveFailedFormat = 無法儲存餘量：{0}
+UxAlSetFormat = 加工餘量 {0}，列數：{1}。
+UxAlStepFormat = STEP 檔案採用模型長度，不含加工餘量：{0}
+UxAlTitle = 加工餘量
+UxAlUnclearLineFormat = 可能對應多個零件，餘量未套用：{0}，餘量 {1}
+UxAlUnsaved = 模型尚未儲存：餘量僅保留到 SOLIDWORKS 關閉為止。
 UxArcConvert = 轉換為圓弧和直線
 UxArcTipCurves = 保持原樣：樣條曲線和橢圓保留為 SPLINE / ELLIPSE。圓弧：以相切圓弧（曲線平直處為直線）取代，切割平順，圖元數量遠少於線段。線段：以直線段取代。若雷射軟體無法正確讀取樣條曲線，請使用圓弧或線段。
 UxArcTipTolerance = 曲線與取代它的圓弧或線段之間的最大距離 (mm)。越小越精確，但圖元越多（通常為 0.01 到 0.1 mm）。選擇「保持原樣」時不使用。
 UxBAdvanced = 進階
-UxBcHuge = 大於任何棒材或板材(地面、基礎、建築?),重量不計入
-UxBcMassFormat = ,每件 {0} kg
-UxBcShaped = 捲圓、折彎或機加工零件,不在切割計畫中
 UxBFitToSection = 在原料截面內排布零件 (3D)
 UxBPlatesTab = 板件（零件）
 UxBStockProfiles = 型材 / 原料
@@ -403,6 +425,8 @@ UxBcDifferenceFormat = 警告：實體數量不符（差 {0}）。
 UxBcExcludedTitle = 已從切割計畫中排除
 UxBcGross = 合計（含稅）
 UxBcHidden = 隱藏的實體
+UxBcHuge = 大於任何棒材或板材(地面、基礎、建築?),重量不計入
+UxBcMassFormat = ,每件 {0} kg
 UxBcNarrow = 窄板
 UxBcNarrowRatio = 扁鋼起始長寬比
 UxBcNarrowSheet = 從板材切割
@@ -411,6 +435,7 @@ UxBcNet = 合計（未稅）
 UxBcNoCutList = 既不是熔接件構件也不是板件（識別方式：僅除料清單）
 UxBcReason = 原因
 UxBcReload = 設定已儲存。請重新載入模型以套用。
+UxBcShaped = 捲圓、折彎或機加工零件,不在切割計畫中
 UxBcSheetName = 不在計畫中
 UxBcSheetSize = 沒有厚度或尺寸的鈑金
 UxBcShowPrices = 顯示供應商、單價和含稅合計
@@ -495,12 +520,6 @@ UxCMassTypedTip = 手動輸入的質量（每件 kg）。刪除後恢復為從�
 UxCNewItem = 新項目
 UxCNoteTip = 所有所選列的備註文字（按 Enter 套用）。留空則清除備註。
 UxCOpenCatalog = 在型錄中開啟
-UxCostCutOutPrice = 孔和切口,每件價格
-UxCostShapedPrice = 捲圓、折彎和機加工零件,每公斤價格
-UxCostTipCutOutPrice = 僅用於匯入 STEP 模型的報價:帶孔或切口的型材按件計數並計價。0 = 該項保留在報價中但無價格。
-UxCostTipShapedPrice = 僅用於匯入 STEP 模型的報價:無法從棒材或平板切出的零件按重量計價,含材料和成形。0 = 該項保留在報價中但無價格。
-UxCostFormingPrice = 板材捲圓和折彎,每公斤價格
-UxCostTipFormingPrice = 僅用於匯入 STEP 模型的報價:切割後需要捲圓或折彎的板材按重量計價,僅含成形(材料已計入板材)。0 = 該項保留在報價中但無價格。
 UxCPDelete = 刪除
 UxCPDeleteConfirmFormat = 刪除公司預設「{0}」？頁面上的欄位保持不變。
 UxCPGroup = 公司預設
@@ -594,8 +613,10 @@ UxChkTitle = 可製造性檢查
 UxCostColMaterial = 材料（名稱包含）
 UxCostColPrice = 每 kg 單價
 UxCostCurrency = 貨幣
+UxCostCutOutPrice = 孔和切口,每件價格
 UxCostCutSpeed = 切割速度 [mm/min]
 UxCostDefaultPrice = 預設每 kg 單價
+UxCostFormingPrice = 板材捲圓和折彎,每公斤價格
 UxCostGroupLabour = 人工與報告
 UxCostGroupMaterial = 材料單價
 UxCostGroupSaw = 鋸床（型材）
@@ -615,13 +636,16 @@ UxCostSawFormat = 鋸床 {0}
 UxCostSecondsPerBar = 每根秒數（上料）
 UxCostSecondsPerCut = 每刀秒數
 UxCostSecondsPerSheet = 每張秒數（上料）
+UxCostShapedPrice = 捲圓、折彎和機加工零件,每公斤價格
 UxCostSheetFormat = 板材 {0}
 UxCostShowOnReport = 在 PDF 和 Excel 材料清單中顯示價格和工時
 UxCostTab = 成本與工時
 UxCostTimeFormat = 切割 ≈ {0}
 UxCostTipCurrency = 金額後顯示的符號（€、EUR、元 …）；$ 和 £ 顯示在金額前。
+UxCostTipCutOutPrice = 僅用於匯入 STEP 模型的報價:帶孔或切口的型材按件計數並計價。0 = 該項保留在報價中但無價格。
 UxCostTipCutSpeed = 沿輪廓（外輪廓和孔）的平均進給速度。與板厚有關：報價時用常用板材的平均值即可。
 UxCostTipDefaultPrice = 下表中沒有對應列的材料的每 kg 單價。0 = 該材料沒有價格。
+UxCostTipFormingPrice = 僅用於匯入 STEP 模型的報價:切割後需要捲圓或折彎的板材按重量計價,僅含成形(材料已計入板材)。0 = 該項保留在報價中但無價格。
 UxCostTipHourlyRate = 一小時切割的價格；0 = 只顯示工時，不計人工費。
 UxCostTipMitreFactor = 斜切所需時間是直角切割的這個倍數（調整角度）。兩端都是斜切的零件按兩刀計算。
 UxCostTipPierceSeconds = 每個封閉輪廓（外輪廓和每個孔）以一次穿孔開始。
@@ -629,6 +653,7 @@ UxCostTipPrices = 當列名稱包含在材料名稱中時該列生效（S235 符
 UxCostTipSecondsPerBar = 把棒料運到鋸床、上料並移走餘料的時間。
 UxCostTipSecondsPerCut = 一次直角切割，含量測和夾緊。每個零件需要一刀；也用於剪切模式下板材的直線切割。
 UxCostTipSecondsPerSheet = 把板材放上機台並取下零件和餘料的時間。
+UxCostTipShapedPrice = 僅用於匯入 STEP 模型的報價:無法從棒材或平板切出的零件按重量計價,含材料和成形。0 = 該項保留在報價中但無價格。
 UxCostTipShowOnReport = 關閉：估算只顯示在最佳化後的狀態列中（用於報價，不給工廠）。
 UxDBarLengthError = 請輸入 {0} 到 {1} mm 之間的數字。
 UxDGroupCompany = 公司資訊
@@ -786,62 +811,34 @@ UxFTipMoveDown = 將欄位下移。
 UxFTipMoveUp = 將欄位上移（頁籤和報告中的順序）。
 UxFTipRemoveField = 刪除所選的自訂欄位。內建欄位不能刪除，只能隱藏（關閉「在報告中」）。
 UxFUnmatchedFormat = 沒有符合欄位的欄：{0}
-# TODO
-UxFreeBannerPending = Free functions are active · the 7-day trial of everything else starts with your first export
-# TODO
-UxFreeBarM = Bar length (m)
-# TODO
-UxFreeBars = Bars to order
-# TODO
-UxFreeBarsCount = Bars
-# TODO
-UxFreeBarsNote = Estimate: total length divided by the bar length, rounded up. Saw kerf, offcuts and the order of the cuts are not counted, so the real number can be higher. The optimised cutting plan gives the exact number and the offcuts.
-# TODO
-UxFreeCardDxf = One DXF per part
-# TODO
-UxFreeCardText = These work without a licence and without the internet: the cut list and the bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part. Cutting plans, PDF reports and the rest open with the 7-day trial.
-# TODO
-UxFreeCardTitle = Free functions
-# TODO
-UxFreeCardTrial = Start the 7-day trial
-# TODO
-UxFreeCardTrialHint = All functions for 7 days. Needs the internet once.
-# TODO
-UxFreeCheck = Parts check
-# TODO
-UxFreeCheckOk = no findings
-# TODO
-UxFreeCutList = Cut list
-# TODO
-UxFreeDuplicate = same name, different size or material
-# TODO
-UxFreeFinding = Finding
-# TODO
-UxFreeGateExplanation = This export needs an active trial or licence. The free functions keep working: the cut list and bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part.
-# TODO
-UxFreeIntro = Free functions, they work without a licence: the cut list in Excel, the bars to order, a basic parts check and the basic purchased parts list.
-# TODO
-UxFreeMenu = Cut list and bars to order (free)…
-# TODO
-UxFreeNoLength = no length
-# TODO
-UxFreeNoMaterial = no material
-# TODO
-UxFreeNoThickness = no thickness
-# TODO
-UxFreePieces = Pieces
-# TODO
-UxFreeSave = Save Excel…
-# TODO
-UxFreeTitle = Cut list and bars to order
-# TODO
-UxFreeTooLong = a piece is longer than the bar
-# TODO
-UxFreeTotalM = Total length (m)
-# TODO
-UxFreeTrialFailedFormat = The 7-day trial could not be started: {0} The free functions keep working. Try again later, or enter a licence key.
-# TODO
-UxFreeUpdateOpen = The new version is on cadorix.com/download (opened in the browser).
+UxFreeBannerPending = 免費功能已啟用 · 其他全部功能的 7 天試用從第一次匯出時開始
+UxFreeBarM = 棒料長度 (m)
+UxFreeBars = 需訂購的棒料
+UxFreeBarsCount = 支數
+UxFreeBarsNote = 估算值：總長度除以棒料長度後無條件進位。未計入鋸路、餘料和切割順序，實際數量可能更多。最佳化後的下料方案可算出正確的支數和餘料。
+UxFreeCardDxf = 每個零件一個 DXF
+UxFreeCardText = 以下功能不需授權和網路即可使用：Excel 格式的下料清單和需訂購棒料、零件檢查、基本外購件清單，以及每個零件一個 DXF。下料方案、PDF 報告等其他功能在 7 天試用中開放。
+UxFreeCardTitle = 免費功能
+UxFreeCardTrial = 開始 7 天試用
+UxFreeCardTrialHint = 7 天內可使用全部功能。只需連網一次。
+UxFreeCheck = 零件檢查
+UxFreeCheckOk = 沒有問題
+UxFreeCutList = 下料清單
+UxFreeDuplicate = 名稱相同，尺寸或材料不同
+UxFreeFinding = 問題
+UxFreeGateExplanation = 此匯出需要有效的試用或授權。免費功能仍可使用：Excel 格式的下料清單和需訂購棒料、零件檢查、基本外購件清單，以及每個零件一個 DXF。
+UxFreeIntro = 不需授權即可使用的免費功能：Excel 下料清單、需訂購的棒料、基本零件檢查和基本外購件清單。
+UxFreeMenu = 下料清單和需訂購棒料（免費）…
+UxFreeNoLength = 無長度
+UxFreeNoMaterial = 無材料
+UxFreeNoThickness = 無厚度
+UxFreePieces = 件數
+UxFreeSave = 儲存 Excel…
+UxFreeTitle = 下料清單和需訂購棒料
+UxFreeTooLong = 有零件比棒料長
+UxFreeTotalM = 總長度 (m)
+UxFreeTrialFailedFormat = 無法開始 7 天試用：{0} 免費功能仍可使用。請稍後再試，或輸入授權金鑰。
+UxFreeUpdateOpen = 新版本位於 cadorix.com/download（已在瀏覽器中開啟）。
 UxGColumnsReset = 恢復預設
 UxGColumnsTable = 表格
 UxGDensityCompact = 精簡（每頁更多）
@@ -1203,14 +1200,6 @@ UxNoModel = 無模型
 UxOBulkAutoFormat = {0} 個板件的軋製方向設為自動。
 UxOBulkFreeFormat = {0} 個板件的軋製方向設為自由（無約束）。
 UxOConflict = ⚠ 雙向折彎 – 總折彎長度較大的方向優先
-UxOffCutOuts = 型材上的孔和切口
-UxOffCutOutsNote = 除鋸切外還需加工的零件
-UxOffNoMaterialFormat = {0} 件在模型中沒有材料,按鋼 (7850 kg/m³) 計算:請與客戶確認牌號。
-UxOffShaped = 捲圓、折彎和機加工零件
-UxOffShapedNoteFormat = 切割計畫外 {0} 件,模型淨重
-UxOffForming = 板材捲圓和折彎
-UxOffFormingNoteFormat = {0} 件,展開料淨重
-UxOffStepFormat = 數量讀取自匯入的模型 {0}。{1}
 UxOGrain = 軋製方向
 UxOGrainHeaderTip = 板件的軋製方向。按一下儲存格進行選擇；選擇多個板件（Ctrl / Shift）後右鍵：自由或自動。
 UxOGrainIgnoredFormat = \s⚠ 已忽略 {0} 個板件的軋製方向 – 沿軋製方向放不進任何板材：{1}。
@@ -1264,11 +1253,15 @@ UxOffColAmount = 金額
 UxOffColItem = 項目
 UxOffColPos = 序號
 UxOffColUnitPrice = 單價
+UxOffCutOuts = 型材上的孔和切口
+UxOffCutOutsNote = 除鋸切外還需加工的零件
 UxOffCutting = 切割
 UxOffEstimateNoteFormat = 依 3D 模型和下料方案估算；焊縫依據：{0}。
 UxOffFileName = 報價單
 UxOffFiller = 焊材和保護氣體
 UxOffFillerNoteFormat = 熔敷金屬 {0} kg
+UxOffForming = 板材捲圓和折彎
+UxOffFormingNoteFormat = {0} 件,展開料淨重
 UxOffGalvanize = 熱浸鍍鋅
 UxOffIntro = 報價依已載入的模型和最近一次下料方案計算。價格和費率來自 設定 › 成本與工時。
 UxOffMargin = 利潤
@@ -1276,6 +1269,7 @@ UxOffMarginPercent = 利潤 [%]
 UxOffMenuExcel = 報價單 (Excel)…
 UxOffMenuPdf = 報價單 (PDF)…
 UxOffNoBeads = 模型沒有熔珠。
+UxOffNoMaterialFormat = {0} 件在模型中沒有材料,按鋼 (7850 kg/m³) 計算:請與客戶確認牌號。
 UxOffNoPriceFormat = 沒有價格（設定 › 成本與工時）：{0}。
 UxOffPaint = 塗裝
 UxOffPartsFormat = {0} 個零件
@@ -1284,11 +1278,14 @@ UxOffPurchasedFormat = 不含外購件（{0} 項）。
 UxOffPurchasedLine = 外購件
 UxOffPurchasedNoteFormat = {1} 個項目中有 {0} 個有價格
 UxOffSavedFormat = 報價單 {0} 已儲存：{1}
+UxOffShaped = 捲圓、折彎和機加工零件
+UxOffShapedNoteFormat = 切割計畫外 {0} 件,模型淨重
 UxOffSheet = 報價單
 UxOffSheets = 材料，板材
 UxOffSheetsFormat = {0} 張板材
 UxOffSourceJoints = 依型材接頭估算的焊縫
 UxOffSourceModelFormat = 焊縫來自模型的熔珠（{0} 條熔珠，{1} m）
+UxOffStepFormat = 數量讀取自匯入的模型 {0}。{1}
 UxOffSubtotal = 小計
 UxOffTipMenu = 給客戶的計算：材料、切割、焊接、焊材、表面處理、利潤和總計。價格和費率：設定 › 成本與工時。
 UxOffTitle = 報價 / 計算
@@ -1322,6 +1319,34 @@ UxOrdSheets = 板材（需採購）
 UxOrdTipMenu = 只包含需要購買的內容（需採購的棒料和板材、外購件），附公司和專案資料及空白的價格欄，可直接寄出。不含庫存、餘料或下料方案。
 UxOrdTitle = 訂單 / 詢價
 UxOrdUnitPrice = 單價
+UxOutArea = 面積
+UxOutBends = 折彎
+UxOutBentFormat = 捲圓，內半徑 R {0}，{1}
+UxOutContinued = （續）
+UxOutFreeform = 自由曲線，請確認長度
+UxOutMark = 零件標記
+UxOutMassEach = 單件質量
+UxOutMenuExcel = 外包工廠用 Excel…
+UxOutMenuPdf = 外包工廠用 PDF…
+UxOutNoMass = * 不含質量未知的零件。
+UxOutNoteAngles = A1 = 圖示左端，A2 = 圖示右端；0° = 直切。簡圖僅表示切割方向，未按比例。
+UxOutNoteBent = 藍色圓弧 = 捲圓件，向彎曲外側凸出；請參閱折彎清單。
+UxOutNoteFlat = 折彎件的展開圖依模型的折彎裕度製作；切割前請確認是否適合您的模具。
+UxOutNotePlanning = 棒料和板材的排料由加工廠規劃。
+UxOutNotePlates = 板件：胚料外形尺寸；折彎件：展開圖外形尺寸。
+UxOutNoteSizesFormat = 尺寸為模型中的完成尺寸，不含鋸路裕量和銲接間隙。長度 = 最長點之間的總長（尖端到尖端）；捲圓件：展開長度。長度單位：{0}。
+UxOutNothing = 沒有可列出的零件。
+UxOutPkgExcel = 下料清單 (Excel)
+UxOutPkgOwn = 自家工廠
+UxOutPkgPdf = 下料清單 (PDF)
+UxOutPkgTip = 適用於自行備料的工廠：模型中的完成長度和角度，不含棒料、板材、裕量和價格。
+UxOutSetting = 外包工廠
+UxOutSettingGoods = 同時列出外購件
+UxOutSquare = 直切
+UxOutTipMenu = 適用於自行採購棒料和板材的工廠：列出每個零件的數量、完成長度、兩端切割角度和質量。不含下料方案、庫存、餘料和價格。不需庫存和最佳化即可使用。
+UxOutTipSettingGoods = 外包工廠用 PDF 和 Excel：列出外購件，不含供應商和價格。如外購件由您自行供應，請關閉。
+UxOutTitle = 下料清單
+UxOutTotalLength = 總長度
 UxPMenuNest = DXF – 已排版板材…
 UxPNestButton = DXF – 已排版板材
 UxPNestFileSuffix = 最佳化板材
@@ -1389,6 +1414,7 @@ UxPkgItem_bends = 折彎清單 (PDF)
 UxPkgItem_excel = Excel 報告
 UxPkgItem_labels = 標籤 (PDF)
 UxPkgItem_laser = 零件的雷射 DXF
+UxPkgItem_laserparts = 每個零件單獨一個 DXF
 UxPkgItem_nc1 = DSTV NC1 檔案及其 PDF 預覽（子資料夾 NC1）
 UxPkgItem_nest = 板材排版 DXF
 UxPkgItem_offer = 報價 / 計算（Excel 和 PDF）
@@ -1397,6 +1423,10 @@ UxPkgItem_pdf = 材料清單和下料清單 (PDF)
 UxPkgItem_sawcsv = 鋸床清單 (CSV)
 UxPkgMenu = 生產套件…
 UxPkgRun = 寫入套件
+UxPkgTipLaserParts = 每個零件一個 DXF，而不是一個包含所有零件的檔案。檔名和厚度資料夾依雷射 DXF 設定；有版次時，檔名以版次結尾，例如 _Rev1。
+UxPkgItem_laserflat = 不含折彎零件
+UxPkgTipLaserFlat = 適用於依自身模具自行製作展開圖的加工廠。折彎和滾彎零件仍保留在下料清單中，但不產生 DXF。
+UxPkgBentLeftOutFormat = 沒有 DXF 的折彎零件（{0}）：{1}
 UxPkgTipMenu = 一次將車間所需的所有匯出寫入同一資料夾：材料清單、Excel、雷射 DXF、板材排版、標籤、鋸床檔案和供應商訂單，各使用上次匯出時的選項。
 UxPkgTitle = 生產套件
 UxPkgWarningsFormat = 警告（{0}）：
@@ -1529,10 +1559,15 @@ UxResultShortFormat = 結果：{0} 根原料，{1} 張板材。
 UxRevAccept = 接受為新的基準
 UxRevAccepted = 目前狀態已成為版本比較的新基準。
 UxRevAdded = 新增
+UxRevAllowance = 加工餘量
 UxRevAngles = 角度
 UxRevArticleNumber = 型號
 UxRevBannerFormat = 自 {0} 匯出以來的變更：{1}
 UxRevBannerSetting = 載入後顯示變更
+UxRevBendMoved = 折彎位置移動
+UxRevBendTurned = 折彎方向相反
+UxRevBends = 折彎
+UxRevBodiesFormat = [{1} 個本體中的 {0} 個]
 UxRevCatProfile = 型材
 UxRevCatPurchased = 外購件
 UxRevCatSheet = 板件
@@ -1542,19 +1577,33 @@ UxRevColChange = 變更
 UxRevColDetails = 變更內容
 UxRevColKind = 類型
 UxRevColPosition = 序號
+UxRevContour = 輪廓
+UxRevCutDirection = 切割方向
+UxRevCutoutChanged = 切口已變更
+UxRevCutoutFormat = 切口 {0}
+UxRevCutoutMoved = 切口移動
 UxRevDescription = 說明
 UxRevDesignation = 規格
 UxRevEmpty = （無）
+UxRevEndChanged = 端部或缺口已變更
 UxRevFinish = 表面處理
+UxRevHoleMoved = 孔位移動
+UxRevHoles = 孔
 UxRevIntroFormat = 模型已與其上次匯出（{0}）比較：{1}。請依新文件切割和訂購；先前的下料清單已過期。
 UxRevLength = 長度
 UxRevManufacturer = 製造商
+UxRevMass = 質量
 UxRevMaterial = 材料
+UxRevMirrored = 已鏡射
+UxRevOutlineChanged = 外輪廓已變更
 UxRevPdfNoteFormat = 與 {0} 的匯出比較：{1}。先前匯出的文件已失效。
 UxRevPrint = 在 PDF 和 Excel 中列印變更
 UxRevProfile = 型材
+UxRevProfilesSkipped = 型材未比較(已關閉)
 UxRevQuality = 強度等級
 UxRevQuantity = 數量
+UxRevReading = 正在讀取輪廓和孔以進行比較…
+UxRevReadingHolesFormat = 正在讀取型材的孔 {0}
 UxRevRemoved = 已移除
 UxRevSheet = 變更
 UxRevShow = 顯示變更
@@ -1566,6 +1615,31 @@ UxRevTipBannerSetting = 當模型與上次匯出不同時，「載入模型」�
 UxRevTipPrint = 僅在有變更時，在 PDF 的材料清單後加入「自上次匯出以來的變更」頁，並在 Excel 中加入「變更」工作表。
 UxRevTipShow = 自上次匯出以來模型中的變更：新增和移除的序號，變更的數量、長度、角度、型材和材料，板件和外購件。
 UxRevTitle = 自上次匯出以來的變更
+UxRevUncheckedPiecesFormat = 未檢查孔：{0} 個型材
+UxRevUncheckedPlatesFormat = 未檢查輪廓：{0} 個板件
+UxRevUncheckedTip = 未比較：
+UxRnBannerFormat = 自 {0}（{1}）以來的變更：{2}
+UxRnBlank = 輸入版次（例如 0 或 A）即可追蹤變更。空白 = 匯出時不加版次。
+UxRnChangesList = 變更清單
+UxRnColAuthor = 製表人
+UxRnColDate = 日期
+UxRnColReason = 變更原因
+UxRnField = 版次
+UxRnFirst = 首次發行：沒有可比較的先前版次。
+UxRnHistory = 已發行版次
+UxRnHistoryDamaged = 無法讀取此模型已發行版次的檔案,因此不知道自上一版次以來的變更。下一版次將開始新的歷程;舊檔案會保留。
+UxRnHistoryFailedFormat = 無法將版次儲存到模型的歷程記錄：{0}
+UxRnIntroFormat = 模型已與 {0}（發行日期 {1}）比較：{2}。請連同生產資料包發行新版次；在此之前，工廠手上仍是舊文件。
+UxRnIssuedFormat = 此模型的 {0} 已於 {1} 發行。要匯出新版次，還是取代 {0}？
+UxRnNewFormat = 新版次（{0}）
+UxRnNoChangesFormat = 自 {0}（{1}）以來沒有變更。
+UxRnNoteFormat = 與 {1} 發行的 {0} 比較：{2}。先前版次的文件不再有效。
+UxRnOldFilesFormat = 資料夾中仍有較舊的檔案:{0}
+UxRnReason = 變更原因（選填）
+UxRnReplaceFormat = 取代 {0}
+UxRnSinceFormat = 自 {0}（{1}）以來：{2}
+UxRnTipField = 發給工廠的版次，例如 1 或 B。會列印在每一頁和標籤上，並加到檔名中 (_Rev1)。空白 = 無版次。依此模型記住；不會寫入模型。
+UxRnTitleFormat = 自 {0} 以來的變更
 UxRunAdd = 將此模型加入批次
 UxRunAddedFormat = {0} 已加入批次（{1} 個模型：{2}）。
 UxRunClear = 清空批次
@@ -1594,28 +1668,6 @@ UxSMenuPageHeader = 同時顯示在每頁頁首中
 UxSMenuRemove = 從報告中移除
 UxSMenuWidth = 寬度
 UxSNoSelection = 按一下一個欄位
-UxSelFollow = 在清單中顯示所選零件
-UxSelGroup = SOLIDWORKS 中的選取
-UxSelTipFollow = 在樹狀結構或圖形區域中選取零件、本體或面時，會在「零件」、「板件」或「零組件」分頁中選取對應的列。
-UxSpBarsFormat = 原料 {0}
-UxSpColumnsHint = PDF 中規格、說明和備註合併在「名稱」一欄。空白欄會省略，所有列都相同的值只在表格下方列印一次。Excel 保留所有欄位。
-UxSpGoodsFormat = 外購件 {0} kg
-UxSpGoodsNoMass = 外購件無質量
-UxSpMaterialAll = 材料（訂購和庫存）
-UxSpMaterialOrder = 待訂購材料
-UxSpName = 名稱
-UxSpNetParts = 零件淨質量
-UxSpNetSteel = 鋼材淨質量
-UxSpNoMassFormat = * 不含第 {0} 項的質量（未輸入質量）
-UxSpOfAllFormat = 材料的 {0} %
-UxSpOfOrderFormat = 訂購質量的 {0} %
-UxSpPlatesFormat = 板件 {0}
-UxSpProfilesFormat = 型材 {0}
-UxSpSheetsFormat = 板材 {0}
-UxSpSteelAll = 鋼材（訂購和庫存）
-UxSpSteelOrder = 待訂購鋼材
-UxSpSurface = 表面處理面積
-UxSpWithGoods = 含外購件總計
 UxSSAutoRowsNote = CutOptimizer 自動新增用於採購的列（標準長度的棒料）不屬於庫存，不會移動。
 UxSSBrowse = 瀏覽…
 UxSSBusyFormat = 共用庫存正在 {0} 上變更；請稍後再試。
@@ -1643,18 +1695,6 @@ UxSSSaveFailedFormat = 變更無法儲存到共用庫存（{0}）。變更保留
 UxSSTipFolder = 公司授權的所有電腦都能寫入的網路資料夾，例如 \\\\server\\share\\CutOptimizer。空白 = 僅使用此電腦的庫存。
 UxSSampleValue = 範例文字
 UxSTablesHint = … 報告表格 …
-UxStepCheckFormat = ,{0} 件需檢查
-UxStepComplex = 面數過多,僅外形尺寸
-UxStepCut = 孔或切口,占材料的 {0:0.#} %
-UxStepCutsFormat = ,{0} 件帶孔或切口
-UxStepFlat = 不是平板(折彎、機加工或中空),僅外形尺寸
-UxStepLength = 自由曲線,長度為估算值
-UxStepMatchFormat = STEP:{1} 件中有 {0} 件一致
-UxStepNoMaterial = 模型中沒有材料,按鋼 (7850 kg/m³) 計算
-UxStepRead = 讀取為
-UxStepSection = 截面未識別,僅外形尺寸
-UxStepTitle = 需對照 STEP 模型檢查
-UxStepVolume = 體積與型材相差 {0:0.#} %
 UxSTipAutomatic = 欄位按欄位清單順序每列 6 個排列（與以前相同），寬度保持不變。
 UxSTipCell = 拖曳以移動 · 右鍵設定寬度和選項
 UxSTipChip = 不在報告中 - 拖到頁面上或按兩下
@@ -1693,6 +1733,9 @@ UxSawTipMenuCsv = 依切割順序逐根列出最近一次方案的每一刀：�
 UxSawTipMenuNc1 = 最近一次方案的每個零件一個 DSTV NC1 檔案（型材、長度、斷面、切割角度、數量），用於鋸床和型鋼加工線。會寫入圓孔和長圓孔（BO 區塊）、貫穿壁的切口（IK 區塊）以及端部有切口的零件外輪廓（AK 區塊）；暫不包含斜開口。
 UxSawTipMenuNc1Mark = 勾選時，每個 NC1 檔案都會加入零件標記（SI 區塊）以及每個焊接零件的輪廓（KO 區塊：接觸外表面的加勁板、節點板、端板或梁：同一 SOLIDWORKS 零件的本體，在組合件中也包括其他檔案的零件，Toolbox 零件除外），由鋸床或鑽孔線的標記裝置寫在型材上。零件標記位於正面，字高 10 mm，避開孔、切口、切割端與焊接零件。沒有標記裝置的機器請取消勾選。
 UxSawTipMenuNc1Preview = 將選取的 NC1 檔案（來自 CutOptimizer 或其他程式）繪製成 PDF，每個零件一頁：依比例繪製各視圖，含外輪廓、切口、孔、長圓孔、標記線與零件標記，並列出所有項目。在檔案送到生產線前先檢查。
+UxSelFollow = 在清單中顯示所選零件
+UxSelGroup = SOLIDWORKS 中的選取
+UxSelTipFollow = 在樹狀結構或圖形區域中選取零件、本體或面時，會在「零件」、「板件」或「零組件」分頁中選取對應的列。
 UxSettingsSaveFailedFormat = 無法儲存設定：{0}
 UxShopAluminium = 鋁
 UxShopDies = 下模 V 開口 [mm]
@@ -1711,6 +1754,25 @@ UxShopStainless = 不鏽鋼
 UxShopSteel = 鋼
 UxShopTitle = 工廠設備
 UxShowAllColumns = 顯示所有欄
+UxSpBarsFormat = 原料 {0}
+UxSpColumnsHint = PDF 中規格、說明和備註合併在「名稱」一欄。空白欄會省略，所有列都相同的值只在表格下方列印一次。Excel 保留所有欄位。
+UxSpGoodsFormat = 外購件 {0} kg
+UxSpGoodsNoMass = 外購件無質量
+UxSpMaterialAll = 材料（訂購和庫存）
+UxSpMaterialOrder = 待訂購材料
+UxSpName = 名稱
+UxSpNetParts = 零件淨質量
+UxSpNetSteel = 鋼材淨質量
+UxSpNoMassFormat = * 不含第 {0} 項的質量（未輸入質量）
+UxSpOfAllFormat = 材料的 {0} %
+UxSpOfOrderFormat = 訂購質量的 {0} %
+UxSpPlatesFormat = 板件 {0}
+UxSpProfilesFormat = 型材 {0}
+UxSpSheetsFormat = 板材 {0}
+UxSpSteelAll = 鋼材（訂購和庫存）
+UxSpSteelOrder = 待訂購鋼材
+UxSpSurface = 表面處理面積
+UxSpWithGoods = 含外購件總計
 UxStartDone = 所有步驟已完成。開啟您自己的模型並重複步驟 2 至 4。
 UxStartHiddenStatus = 入門已隱藏。可透過「設定 > 重新顯示入門」恢復。
 UxStartHide = 不再顯示
@@ -1743,8 +1805,20 @@ UxStartTitle = 入門
 UxStateLoaded = ● 已載入
 UxStateOutdated = ○ 結果已過期
 UxStepCheck = ② 檢查
+UxStepCheckFormat = ,{0} 件需檢查
+UxStepComplex = 面數過多,僅外形尺寸
+UxStepCut = 孔或切口,占材料的 {0:0.#} %
+UxStepCutsFormat = ,{0} 件帶孔或切口
 UxStepExport = ③ 匯出
+UxStepFlat = 不是平板(折彎、機加工或中空),僅外形尺寸
+UxStepLength = 自由曲線,長度為估算值
 UxStepLoad = ① 載入
+UxStepMatchFormat = STEP:{1} 件中有 {0} 件一致
+UxStepNoMaterial = 模型中沒有材料,按鋼 (7850 kg/m³) 計算
+UxStepRead = 讀取為
+UxStepSection = 截面未識別,僅外形尺寸
+UxStepTitle = 需對照 STEP 模型檢查
+UxStepVolume = 體積與型材相差 {0:0.#} %
 UxSurfGalvanizeFormat = 鍍鋅 {0} kg ≈ {1}
 UxSurfGalvanizePrice = 熱浸鍍鋅，每 kg 單價
 UxSurfGroup = 表面處理
@@ -1929,24 +2003,15 @@ UxUnNoBar = 沒有此型材和材料的原料
 UxUnTooFew = 庫存原料不足
 UxUnTooLongFormat = 長於最長的原料（{0}）
 UxUnassignedShortFormat = \s未分配：{0} 件 – {1}。
-# TODO
-UxV14FileName = File name of a part
-# TODO
-UxV14Folder = Folder for the DXF files of the parts
-# TODO
-UxV14FreeNote = Without a licence: one DXF per part with the cut contour and the bend lines. One DXF with all parts, engraving and the PDF cutting list are part of the licence.
-# TODO
-UxV14OnePerPart = One DXF per part (thickness, material and quantity in the file name)
-# TODO
-UxV14SavedFormat = Laser DXF saved: {0} files in {1}
-# TODO
-UxV14ThicknessFolders = One folder per thickness
-# TODO
+UxV14FileName = 零件的檔名
+UxV14Folder = 零件 DXF 檔案的儲存資料夾
+UxV14FreeNote = 沒有授權時：每個零件一個 DXF，含切割輪廓和折彎線。全部零件合一的 DXF、刻印和 PDF 下料清單包含在授權中。
+UxV14OnePerPart = 每個零件一個 DXF（檔名含厚度、材料和數量）
+UxV14SavedFormat = 雷射 DXF 已儲存：{0} 個檔案，位於 {1}
+UxV14ThicknessFolders = 每種厚度一個資料夾
 UxV14TipFileName = Template of the file name. Fields: {title} = the name from the engraving logic (drawing number and file name), {name} = file name, {drawing} = drawing number, {thickness}, {material}, {qty} = total quantity. Spaces become _, empty fields are left out, equal names get _2, _3. The line below shows the name of the first part.
-# TODO
-UxV14TipOnePerPart = Writes every part into its own DXF file with the part at 0,0: cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The quantity is the total of the loaded model. The PDF cutting list, when ticked, is saved in the same folder.
-# TODO
-UxV14TipThicknessFolders = Puts the files into subfolders such as "3mm"; when one thickness comes in several materials, one folder per material ("3mm_S235JR").
+UxV14TipOnePerPart = 將每個零件寫入個別的 DXF 檔案，零件位於 0,0：切割輪廓、折彎線和刻印各在自己的圖層，沒有標籤和邊框。需選擇資料夾而非檔案。數量為已載入模型的總數。若勾選 PDF 下料清單，會儲存在同一資料夾。
+UxV14TipThicknessFolders = 將檔案放入「3mm」之類的子資料夾；同一厚度有多種材料時，每種材料一個資料夾（「3mm_S235JR」）。
 UxWColDirection = 方向
 UxWColLength = 長度 [mm]
 UxWColMeasure = 擋塊 [mm]
@@ -1996,61 +2061,35 @@ UxWTipRemnantsToStock = 將上次排料的可用餘料加入板材庫存（厚�
 UxWTipStages = 料塊被轉向並再次切割的次數。2：板材切成條料，每條再橫切成零件 – 最簡單。3：條料上的料塊可以再切一次。不限：板材利用率最高，但轉向更多。小於其料塊的零件總會再多一次修邊切割。
 UxWTipTrim = 切割零件前從板材四邊切掉的條料（邊緣整齊、垂直）。0 = 直接使用板材原邊。
 UxWTrim = 修邊 [mm]
-# TODO
-UxWdBroken = The view is shortened (break); the dimensions are true lengths.
-# TODO
-UxWdCutOutsFormat = Cut-outs: {0}
-# TODO
-UxWdCutsFormat = Cut angles: end 1 {0}°, end 2 {1}°
-# TODO
-UxWdFileName = workshop_drawings
-# TODO
-UxWdGroup = Sub-assembly
-# TODO
-UxWdHoles = Holes
-# TODO
-UxWdLength = Length
-# TODO
-UxWdMarks = Blue dashed: where parts are welded on (marking lines).
-# TODO
-UxWdMassPiece = Mass / pc
-# TODO
-UxWdMassTotal = Total mass
-# TODO
-UxWdMenu = Workshop drawings of profiles (PDF)
-# TODO
-UxWdMenuMake = Make PDF…
-# TODO
-UxWdNoGeometry = Holes and contours not read from the model: only length, section and cut angles.
-# TODO
-UxWdNoGeometryFormat = {0} pieces without holes and contours (body not found in the open model).
-# TODO
-UxWdNoSection = section unknown
-# TODO
-UxWdNotes = Notes
-# TODO
-UxWdOverflow = The piece does not fit the sheet at 1:250: choose a larger sheet.
-# TODO
-UxWdPieces = pcs
-# TODO
-UxWdProfile = Profile
-# TODO
-UxWdProject = Project
-# TODO
-UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
-# TODO
-UxWdSectionFormat = Section {0}
-# TODO
-UxWdSheetFormat = Sheet {0}
+UxWdBroken = 視圖已縮短（中斷畫法）；標註尺寸為實際長度。
+UxWdCutOutsFormat = 切口：{0}
+UxWdCutsFormat = 切割角度：端 1 {0}°，端 2 {1}°
+UxWdFileName = 工廠加工圖
+UxWdGroup = 次組合件
+UxWdHoles = 孔
+UxWdLength = 長度
+UxWdMarks = 藍色虛線：零件銲接位置（標記線）。
+UxWdMassPiece = 單件質量
+UxWdMassTotal = 總質量
+UxWdMenu = 型材加工圖 (PDF)
+UxWdMenuMake = 產生 PDF…
+UxWdNoGeometry = 未從模型讀取孔和輪廓：只有長度、斷面和切割角度。
+UxWdNoGeometryFormat = {0} 個零件沒有孔和輪廓（在開啟的模型中找不到本體）。
+UxWdNoSection = 斷面不明
+UxWdNotes = 備註
+UxWdOverflow = 即使以 1:250 繪製，零件仍超出圖紙：請選擇更大的圖紙尺寸。
+UxWdPieces = 件
+UxWdProfile = 型材
+UxWdProject = 專案
+UxWdSavedFormat = 加工圖：已將 {0} 張儲存到 {1}。
+UxWdSectionFormat = 斷面 {0}
+UxWdSheetFormat = 圖紙 {0}
 UxWdShowSetting = 在匯出選單中顯示
-# TODO
-UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipMenu = 為上次方案中的每個零件產生一張圖面：標示孔、長圓孔、切口、缺口和銲接零件位置的視圖，從端 1 起算的座標式尺寸、端部斷面、切割角度和標題欄。依開啟的模型繪製（與 NC1 檔案相同）；不會變更模型，也不會建立 SOLIDWORKS 工程圖。
 UxWdTipShowSetting = 型材車間圖紙 (PDF) 位於 匯出 > 鋸切、NC1 與管材雷射。僅在您選擇時產生；如不使用請關閉此項。AI 代理仍可產生。
-# TODO
-UxWdTitle = Workshop drawing
+UxWdTitle = 加工圖
 UxWdTitleSetting = 車間圖紙
-# TODO
-UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
+UxWdUnits = 尺寸單位 mm；座標式尺寸從端 1 起算，橫向從各視圖下緣起算。
 UxWeldAssembly = 每個零件的組裝時間 [min]
 UxWeldAssumedA = 假設的 a 值（壁厚未知）
 UxWeldColJoints = 接頭

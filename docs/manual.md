@@ -1,4 +1,4 @@
-# CutOptimizer user manual (v2.20)
+# CutOptimizer user manual (v2.21)
 
 CutOptimizer is a 64-bit C# COM add-in for SOLIDWORKS 2023, 2024, 2025 and 2026 (developed and tested on 2026). It reads weldment cut lists, or the plain solid-body geometry of imported (for example STEP) models, from the active part or assembly, manages stock and purchased bar lengths, optimizes one-dimensional cutting, and exports PDF and Excel reports.
 
@@ -244,6 +244,7 @@ Loading, the piece list and the comparison are free; the offer needs the trial o
 ## Machining allowance and placement in the stock section
 
 - **Machining allowance on length [mm]** (Project tab) is added to every cut length before optimisation, for example +5 mm for later machining. The value is remembered. The PDF and Excel cutting plans state the allowance used.
+- **Machining allowance per piece** (v2.21): right click on one or more rows of the **Pieces** tab → *Machining allowance…* (0 to 200 mm). It replaces the general allowance for that row: 0 = exactly as in the model, empty = the general value. The cutting plan shows *705 (model 700)*. The saw list, the labels and NC1 have the cut length (in NC1 the whole extra is at end 2); the workshop drawing and the mass stay as in the model. The value is kept for the model.
 - **Place pieces in the stock section (best orientation, several pieces per cut)** is meant for block or bar stock that pieces are machined from. Enter the stock on the **Stock** tab with its section as the profile, for example `87x91.5`, length `1000`, quantity `11`. For every piece the add-in tries all three axes of its envelope (the **Envelope L x W x H** column, filled automatically for geometry pieces and editable) as the cutting direction and both rotations in the section, and counts how many pieces fit side by side across the section including the kerf. It chooses the orientation that uses the least bar length for the required quantity. A sawn slice that yields several pieces is shown as `136.8 ÷2` - the slice is split lengthwise into two pieces.
 - Typing a profile such as `87x91,5` or `87 x 91.5` on the **Stock** tab is recognised as the two dimensions of a solid stock section (decimal comma or point). `87x91,5x1000` also fills in the length 1000. The row gets the note *Solid section 87 × 91,5 mm* and placement in the stock section is switched on automatically. A small third value such as `40x40x2` is read as a wall thickness, so tubes and other hollow or open profiles are never used as solid sections.
 - Stock rows with an explicit quantity are preferred; rows with quantity 0 (unlimited, such as the defaults added per profile) are used only when a piece fits no counted stock.
@@ -749,6 +750,31 @@ traceable to the heat (cast) and the certificate of the material it was cut from
 - A folder that already holds files is confirmed once; files with the same names are replaced. The laser DXF is always written as a DXF (not *PDF only*), so the package never carries an old DXF.
 - A failed export does not stop the others. At the end a summary lists every file written, what failed and the laser warnings; the folder opens when *View after saving* is on.
 
+### Own or outside workshop (v2.21)
+
+At the top of the package window you choose who gets it:
+
+- **Own workshop**: every export as before.
+- **Outside workshop**: for a workshop that buys and cuts its own material. It gets the *Cut list* as PDF and Excel instead of the cutting plan, the laser DXF of the parts, the bend list and, when ticked, NC1 files with the finished lengths of the model (without your machining allowance and rounding). Bars, nested sheets, labels, the saw list, the supplier order and the offer are not offered, and no prices are written.
+
+*Separate DXF for each part* below *Laser DXF of the parts* writes one DXF per part instead of one file with all parts, with the file names and thickness folders of the laser DXF settings. It is off by default. With a revision every name ends with it (`4mm/CX-041-203_Bracket_4mm_x2_Rev1.dxf`), also for parts that did not change, so the laser shop always gets a complete set. When the file name of a part already starts with its drawing number, the number is written only once.
+
+*Without bent parts*, offered for an outside workshop, writes the laser DXF of the flat parts only. It is for workshops that make their own flat patterns for their tooling: the bent and rolled parts stay in the cut list, and the message at the end names them. It is off by default and remembered.
+
+The ticks are remembered separately for both, and the package for the outside workshop goes into its own folder (`…_cut_list`).
+
+### Revisions (v2.21)
+
+Type a **Revision** (`0`, `1`, `B` …) and, if you like, the reason for the change. The package is then an *issued revision* of the model:
+
+- `Rev 1` is printed on the pages, in Excel and on the labels, and added to the file names (`CX-014_Frame_cutting_plan_Rev1.pdf`) and to the folder. Separate part DXF files of the package get it too. NC1 files, and part DXF files exported outside the package, keep their names, because they belong to a part and not to a revision (the DXF name template has the field `{rev}` for those who want it).
+- From the second revision on the package also has `…_changes_Rev1.pdf`: the issued revisions with date, author and reason, and below them what changed since the one before.
+- The window shows what changed since the last issued revision before you export. The next free revision is suggested; when nothing has changed, the same revision stays, for example for a second workshop. A revision that was already issued in another state can be replaced or continued with a new one.
+- The history (the last 20 revisions) is kept on this computer and belongs to the path of the model file: a renamed or moved model starts a new history. Nothing is written into the model.
+- When you replace a revision in its folder, older files that the new package did not write again (for example of a part that is gone) are named at the end. They are not deleted.
+
+An empty field means a package without a revision, exactly as before.
+
 ## Supplier order (v2.10)
 
 **Export ▾ → Supplier order (Excel)…** writes an order or request for quotation with only what has to be bought:
@@ -778,6 +804,25 @@ The most common workshop mistake is cutting from an old cutting list. Every expo
 - **Switching it off while drafting** (v2.14): *Settings → Reports → Changes since the last export* has two switches, also at the bottom of the changes table: *Show the changes after loading* (the banner) and *Print the changes in the PDF and Excel*. With both off nothing about changes is shown or printed; every export still saves the reference, so switch them on again before the model goes to the workshop and the next load compares with the last export.
 - **Accept as the new reference** stores the state now without exporting (for example when the workshop already knows about the change).
 - Snapshots: `%APPDATA%\CutOptimizer\revisions\<hash of the model path>.xml`, one per model file (configurations of the same file share it). A model that was never exported has nothing to compare with. AI agents: `compare_revision`.
+
+**More precise comparison (v2.21).** Besides sizes and quantities the comparison now finds a moved, added, removed or resized hole or cut-out, a changed outer contour, a mirrored plate, changed bends, and holes, notches and the direction of the mitres of profiles.
+
+- The shapes are read when they are needed: for a package with a revision, with *Show changes* and for AI agents, not while a model is loading. On a large assembly this can take a while; Esc stops it.
+- A shape that could not be compared is never called unchanged. The table, the PDF and Excel say *contour not checked* or *holes not checked* with the number of parts. This applies to rolled profiles, to round tubes with holes and to references saved by an older version. With profiles switched off it says *profiles not compared*.
+- A hole moved after the model was loaded is noticed too: before each comparison the add-in checks whether the part has changed since its shape was read.
+- *Export ▾ → Changes since …* opens the comparison at any time, also when there is no yellow line.
+- As soon as a model has an issued revision, the changes are listed against that revision. Exports for your own check do not move the reference any more.
+
+## Cut list for an outside workshop (v2.21)
+
+**Export ▾ → PDF for an outside workshop…** and the same in Excel. Many workshops buy the material themselves and plan their own bars, so a cutting plan for your stock is of no use to them. This report lists the parts only:
+
+- **Profiles** by section and material: mark, quantity, finished length, both cutting angles, a sketch of the cut directions, mass.
+- **Plates** by thickness and material: size of the blank, holes, bends, mass; then the bending list of the rolled pieces, the purchased parts and the changes since the last revision.
+- **Not in it:** bars, sheets, offcuts, kerf, machining allowance, prices, suppliers and the link to the cutting plan.
+
+Lengths are the finished sizes of the model over the longest points; the note on the first page says so. It also says that the workshop plans the layout on bars and sheets and, when there are bent parts, that their flat patterns are made with the bend allowance of the model, which has to suit the tooling of the workshop. The report needs no stock and no optimisation. *Settings → Reports → Outside workshop* leaves out the purchased parts when you supply them yourself. AI agents get it with `export_report` and `audience: "outside"`.
+
 ## Offer with a weld estimate (v2.10)
 
 **Export ▾ → Offer (Excel)…** / **Offer (PDF)…** writes a calculation for the customer from the loaded model and the last cutting plan, with the company and project block as in the other reports:

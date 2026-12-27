@@ -9,7 +9,7 @@
   {
     "name": "load_model",
     "title": "Load the active model",
-    "description": "Loads the part or assembly that is active in SOLIDWORKS into CutOptimizer (weldment cut lists, plates and sheet metal, purchased parts) and computes the cutting plan right away. Same as the 'Load model' button. For an imported STEP model 'step_check' compares the bodies with the pieces: tell the user about 'to_check' and about pieces without a material (counted as steel). Its rolled, bent and machined parts are in 'unclassified_bodies' with 'mass_kg_each': they are not in the cutting plan and need a price of their own. Never opens, changes or saves the model; the user must have activated the model in SOLIDWORKS. Large assemblies can take minutes: if the answer says 'running', poll get_status. Undoes earlier exclusions. If the answer has a 'warning' with saved_items_of_missing_model, hand-typed purchased items are saved for a model file that no longer exists: pass the warning on to the user and take them over only when they agree.",
+    "description": "Loads the part or assembly that is active in SOLIDWORKS into CutOptimizer (weldment cut lists, plates and sheet metal, purchased parts) and computes the cutting plan right away. Same as the 'Load model' button. For an imported STEP model 'step_check' compares the bodies with the pieces: tell the user about 'to_check' and about pieces without a material (counted as steel). Its rolled, bent and machined parts are in 'unclassified_bodies' with 'mass_kg_each': they are not in the cutting plan and need a price of their own. Never opens, changes or saves the model; the user must have activated the model in SOLIDWORKS. Large assemblies can take minutes: if the answer says 'running', poll get_status. Undoes earlier exclusions. If the answer has a 'warning' with saved_items_of_missing_model, hand-typed purchased items are saved for a model file that no longer exists: pass the warning on to the user and take them over only when they agree. piece_allowances (only when the user saved machining allowances for pieces of this model) says how many were carried over and which were not found or not clear: those are not applied, tell the user.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -22,7 +22,7 @@
   {
     "name": "get_pieces",
     "title": "List pieces and plates",
-    "description": "Profile pieces of the loaded model (id, profile, type, material, length_mm, cut angles, quantity, group, excluded) and the plates / sheet-metal parts. Paged with offset / limit.",
+    "description": "Profile pieces of the loaded model (id, profile, type, material, length_mm, cut angles, quantity, group, excluded; allowance_mm only for a piece with its own machining allowance, allowance_to_check when that piece changed in the model since) and the plates / sheet-metal parts. Paged with offset / limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -37,18 +37,19 @@
   },
   {
     "name": "set_pieces",
-    "title": "Exclude / include pieces or change quantities",
-    "description": "Excludes profile pieces from the cutting plan (quantity 0), includes them again, or sets their quantity. Changes are temporary (until the next load_model) and never touch the SOLIDWORKS model. Select by ids, profile, material (* = wildcard) or all. Call optimize afterwards. Excluded pieces are printed at the end of the material specification with the reason.",
+    "title": "Exclude / include pieces, change quantities or the machining allowance",
+    "description": "Excludes profile pieces from the cutting plan (quantity 0), includes them again, or sets their quantity. These changes are temporary (until the next load_model) and never touch the SOLIDWORKS model. set_allowance gives the selected pieces their own machining allowance (they are cut longer than in the model); it replaces the general allowance of the settings, 0 = exactly the model length, and unlike the other changes CutOptimizer keeps it for this model and carries it over on the next load_model; clear_allowance = the general allowance applies again. Select by ids, profile, material (* = wildcard) or all. Call optimize afterwards. Excluded pieces are printed at the end of the material specification with the reason.",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "action": { "type": "string", "enum": ["exclude", "include", "set_quantity"] },
+        "action": { "type": "string", "enum": ["exclude", "include", "set_quantity", "set_allowance", "clear_allowance"] },
         "ids": { "type": "array", "items": { "type": "string" }, "description": "Piece ids from get_pieces." },
         "profile": { "type": "string" },
         "material": { "type": "string" },
         "all": { "type": "boolean", "description": "true = every piece (e.g. include all again)." },
         "reason": { "type": "string", "description": "For exclude: why (e.g. already cut); printed next to the piece in the PDF and Excel. Ask the user or leave it out." },
-        "quantity": { "type": "integer", "minimum": 0, "description": "For set_quantity: pieces per assembly." }
+        "quantity": { "type": "integer", "minimum": 0, "description": "For set_quantity: pieces per assembly." },
+        "allowance_mm": { "type": "number", "minimum": 0, "maximum": 200, "description": "For set_allowance: extra length in mm of every piece of the row, instead of the general allowance." }
       },
       "required": ["action"],
       "additionalProperties": false
@@ -144,7 +145,7 @@
   {
     "name": "get_settings",
     "title": "Cutting settings",
-    "description": "Cutting and nesting settings of the task pane (all lengths in mm), what the reports show about prices, and the allowed values of the choice settings. galvanizing_price_per_kg null = unknown; cost_note \"\" = default text; cost_note_text = the note as the next report prints it; currency is read only.",
+    "description": "Cutting and nesting settings of the task pane (all lengths in mm), what the reports show about prices, and the allowed values of the choice settings. galvanizing_price_per_kg null = unknown; cost_note \"\" = default text; cost_note_text = the note as the next report prints it; currency is read only. revision = the project field of the loaded model.",
     "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
     "annotations": { "readOnlyHint": true }
   },
@@ -162,6 +163,7 @@
         "fit_to_section": { "type": "boolean", "description": "Place pieces inside a larger solid stock section." },
         "round_up_lengths": { "type": "boolean" },
         "assembly_count": { "type": "integer", "minimum": 1, "description": "How many assemblies are built (multiplies all quantities)." },
+        "revision": { "type": "string", "maxLength": 20, "description": "Revision of the loaded model, e.g. 1 or B (project field, kept per model, nothing is written into the model). Printed as Rev 1 on every page and label and added to the default file names (_Rev1). Empty = no revision. It does not issue the revision: that is done by the user with the production package." },
         "sheet_gap_mm": { "type": "number", "minimum": 0, "description": "Gap between nested plates." },
         "sheet_margin_mm": { "type": "number", "minimum": 0, "description": "Edge margin of the sheet." },
         "sheet_cut_mode": { "type": "string", "enum": ["Contour", "Rectangle", "Guillotine"], "description": "Contour = laser/plasma true shape; Rectangle = bounding boxes; Guillotine = straight through cuts (saw / shear)." },
@@ -209,7 +211,7 @@
   {
     "name": "export_report",
     "title": "Export PDF / Excel report",
-    "description": "Writes the report of the current cutting plan: PDF (material specification and cutting plans, as set in CutOptimizer Settings > Reports) or Excel. Default folder = the model's folder, default name = the one the export dialog offers. An existing file is only replaced with overwrite: true. Needs a licence or trial (trial = TRIAL watermark).",
+    "description": "Writes the report of the current cutting plan: PDF (material specification and cutting plans, as set in CutOptimizer Settings > Reports) or Excel. With audience: \"outside\" it writes the list for a workshop that buys its own bars and sheets instead: parts with finished lengths, both cutting angles, quantities and mass, plates, bending list, purchased parts and changes, without cutting plans, stock, offcuts, prices or plan link; this needs a loaded model but no stock and no optimization. Default folder = the model's folder, default name = the one the export dialog offers. An existing file is only replaced with overwrite: true. Needs a licence or trial (trial = TRIAL watermark).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -218,6 +220,7 @@
         "folder": { "type": "string", "description": "Absolute folder." },
         "file_name": { "type": "string" },
         "language": { "type": "string", "description": "Report language for this export only (en, de, fr, it, es, hr, …)." },
+        "audience": { "type": "string", "enum": ["own", "outside"], "default": "own", "description": "own = the report with the cutting plan for your own workshop. outside = the cut list for an outside workshop (default file name ends with _cut_list); it never has prices." },
         "no_prices": { "type": "boolean", "default": false, "description": "Workshop report: this export has no price at all, the settings stay as they are. The answer says prices: \"none\" or \"shown\"." },
         "overwrite": { "type": "boolean", "default": false }
       },
@@ -237,7 +240,7 @@
         "pdf_cutting_list": { "type": "boolean", "description": "Also write the PDF cutting list (default: as in the settings)." },
         "pdf_only": { "type": "boolean", "default": false, "description": "Only the PDF cutting list, no DXF." },
         "one_per_part": { "type": "boolean", "default": false, "description": "One DXF per part in the folder instead of one DXF with all parts." },
-        "file_name_template": { "type": "string", "description": "With one_per_part: file name of a part. Fields {title} {name} {drawing} {thickness} {material} {qty}; default as in the settings ({title}_{thickness}mm_{material}_x{qty})." },
+        "file_name_template": { "type": "string", "description": "With one_per_part: file name of a part. Fields {title} {name} {drawing} {thickness} {material} {qty} {rev} ({rev} = Rev1, empty without a revision); default as in the settings ({title}_{thickness}mm_{material}_x{qty})." },
         "thickness_folders": { "type": "boolean", "description": "With one_per_part: one subfolder per thickness, e.g. 3mm (default: as in the settings)." },
         "overwrite": { "type": "boolean", "default": false }
       },
@@ -247,7 +250,7 @@
   {
     "name": "export_saw",
     "title": "Export saw list or DSTV NC1",
-    "description": "Writes the bars of the last result for the saw or drill line: format 'nc1' (default) = one DSTV NC1 file per distinct piece in a folder (default: an NC1 folder next to the model), with the profile, length, section, cut angles and quantity, plus the holes and slots (BO), cut-outs (IK) and outer contour of notched pieces (AK) read from the open model the marking lines of parts welded on (KO) and the piece mark (SI, see marking), optionally drawn back as a PDF (preview); format 'csv' = saw list, one row per cut; format 'step' = files for a tube laser: one STEP AP214 file per distinct piece with its holes, cut-outs and mitred ends (default folder: a STEP folder next to the model) and tube_laser_list.csv with mark, profile, length, angles and quantity (the model is not changed). Existing files are only replaced with overwrite: true. Needs an optimization result (optimize).",
+    "description": "Writes the bars of the last result for the saw or drill line: format 'nc1' (default) = one DSTV NC1 file per distinct piece in a folder (default: an NC1 folder next to the model), with the profile, length, section, cut angles and quantity, plus the holes and slots (BO), cut-outs (IK) and outer contour of notched pieces (AK) read from the open model the marking lines of parts welded on (KO) and the piece mark (SI, see marking), optionally drawn back as a PDF (preview); format 'csv' = saw list, one row per cut; format 'step' = files for a tube laser: one STEP AP214 file per distinct piece with its holes, cut-outs and mitred ends (default folder: a STEP folder next to the model) and tube_laser_list.csv with mark, profile, length, angles and quantity (the model is not changed). For pieces with their own machining allowance the answer has a warning: NC1 has the whole extra at end 2, the STEP files have the model length. Existing files are only replaced with overwrite: true. Needs an optimization result (optimize).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -707,7 +710,7 @@
   {
     "name": "compare_revision",
     "title": "Changes since the last export",
-    "description": "Compares the loaded model with its last export (every export of a report, laser DXF, labels, saw list or production package saves what was sent to the workshop). Lists new and removed positions, changed quantities, lengths, cut angles, profiles and materials, new / removed / changed plates (thickness, size, quantity) and purchased parts (quantity and unit, designation, strength class, finish, manufacturer, article number, material), each with before and after. has_reference false = the model has not been exported yet. The same changes are printed as a page in the PDF and a sheet in Excel (printed_on_reports). Read-only. Needs a loaded model.",
+    "description": "Compares the loaded model with its last export (every export of a report, laser DXF, labels, saw list or production package saves what was sent to the workshop). Lists new and removed positions, changed quantities, lengths, cut angles, profiles and materials, new / removed / changed plates (thickness, size, quantity; contour, holes, cut-outs, bends, mirrored), holes, notches and cut direction of the profiles, and purchased parts (quantity and unit, designation, strength class, finish, manufacturer, article number, material), each with before and after. Contours and holes not known yet are read first, which can take minutes on a large model. contour_not_checked / holes_not_checked > 0 = the shape of that many plates / profiles could not be compared (names in plates_not_checked, pieces_not_checked): never tell the user those are unchanged. When the model has issued revisions (production packages exported with a revision) the comparison is made with the last issued one (reference_revision) and ordinary exports do not move it. Also returns revision (the current project field), last_issued_revision (null = none) and issued_revisions (oldest first: revision, issued_at, author, reason, folder). has_reference false = the model has not been exported yet. The same changes are printed as a page in the PDF and a sheet in Excel (printed_on_reports). Read-only. Needs a loaded model.",
     "inputSchema": {
       "type": "object",
       "properties": {},

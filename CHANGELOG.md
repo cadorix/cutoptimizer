@@ -1,5 +1,22 @@
 # Changelog
 
+## Version 2.21
+
+- **Revisions of the production package:** a revision with a reason, `Rev 1` in the file names, on the pages and on the labels, a PDF with the changes and the history of the issued revisions, see *Production package*.
+- **Cut list for an outside workshop** as PDF and Excel, and as a choice in the production package: parts with finished lengths, angles and masses, without bars, sheets and prices, see *Cut list for an outside workshop*.
+- **More precise comparison:** moved, added and resized holes, contours, bends and cut directions; what could not be checked is named, see *Changes since the last export*.
+- **Export ▾ → Changes since …** opens the comparison at any time.
+- **Machining allowance per piece:** right click on one or more rows of the *Pieces* tab → *Machining allowance…* (0 to 200 mm). It replaces the general allowance for that row, 0 = exactly as in the model, empty = the general value. The cutting plan shows *705 (model 700)*; saw list, labels and NC1 have the cut length (NC1: the whole extra at end 2), the workshop drawing and the mass stay as in the model, the outside workshop gets a note *cut to 705 mm*. The value is kept for the model; after loading, the status line says how many were carried over and which pieces were not found.
+- **Fixed: SOLIDWORKS could freeze during the bar optimisation** with straight cuts when the available bars could not hold all the pieces (stock only, or a limited purchase quantity). The search now ends and the pieces on no bar are listed.
+- **Fixed: pieces of the same length with other holes.** Rows with the same profile, length and angles but another mark, such as `SHS 50x50x3<1>` and `<5>`, could be counted under the first mark on the cutting plan, the labels and the saw list, and then had no NC1 file or workshop drawing of their own. Every row now keeps its mark, its files and its quantity. The number of bars and the waste stay the same; the plan can have a few more layouts. Rows typed by hand without a label are still counted together.
+- **Fixed: one row with bodies of different shape.** In assemblies and imported STEP models, equal long bodies of one part are one row, whatever holes they have, and the NC1 file and the drawing showed only the first body. NC1 files, workshop drawings and tube laser STEP files are now made for every different shape, with its own quantity (`A1.nc1`, `A1_2.nc1`). A mirrored piece is a different shape. The plan and the labels keep one mark, because the pieces are cut the same.
+- **Fixed: mitred tubes in NC1 files.** The header could name the wrong pair of walls for the mitre: on rectangular tubes mitred across the smaller side, and on square tubes, where the holes could then be on the wrong walls compared with the cut. The cut and the holes now always agree. Please export NC1 files of mitred rectangular and square tubes again.
+- **Fixed: NC1 files and workshop drawings of short pieces without holes and cut-outs.** When the general allowance with the rounding was more than about 2 % of the piece length, e.g. 100 + 5 mm, the geometry was not found in the model. It is now read with the model length. In NC1 the outer contour of a longer piece now ends at the cut length, like the header; the workshop drawing shows the finished piece with the model length (it used to show the cut length). Bent pieces keep the length of their blank.
+- **Faster:** opening the pane, loading a model, bar cutting (above all with cut angles and many profiles), sheet nesting, PDF reports and labels. The faster code writes the same files; the bar search with straight cuts sometimes finds a better plan. A production package publishes its 3D preview once instead of once per file.
+- `load_log.txt` lists the time of every step of a load.
+- The additional interface languages (`lang/`) have all texts again.
+- **AI agents:** machining allowance per piece in `get_pieces` and `set_pieces`, `revision` in `set_settings`, `audience: "outside"` in `export_report`, issued revisions in `compare_revision`.
+
 ## Version 2.20
 
 - **Handrails and other swept profiles:** a tube modelled as a sweep along a spline in a weldment part is a cutting piece in *Weldment cut list only* mode too, with its section and developed length. Before, it was listed as unclassified in that mode. Such a piece is named after its cut-list description (*Post / Handrail*), not after its last feature.

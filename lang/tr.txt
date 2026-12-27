@@ -358,13 +358,35 @@ UxAgOpenLog = Günlüğü aç
 UxAgStatusFormat = Yapay zekâ ajanı: {0}…
 UxAgTip = Kapalı: CutOptimizerMcp.exe hata alır ve yapay zekâ asistanı CutOptimizer'da hiçbir şey yapamaz.
 UxAgTipModelWrite = Off: an agent can only show which Description / weight it would write. On: after you agree in the chat it writes them; you save the parts yourself.
+UxAlCheckTipFormat = Parça modelde değişti. Önce: {0}. Şimdi: {1}. Payı kontrol edin ve yeniden girerek onaylayın.
+UxAlClearedFormat = Genel pay yeniden geçerli ({0}), satır: {1}.
+UxAlColumn = Pay
+UxAlCutToFormat = {0} olarak kes
+UxAlForgotten = Aktarılmayan paylar kayıttan silindi.
+UxAlHintFormat = Genel payın yerine geçer (şu an {0}). Boş = genel pay geçerlidir. 0 = tam modeldeki gibi.
+UxAlLoadedCheckFormat = kontrol edilecek {0}
+UxAlLoadedFormat = Parça başına paylar: aktarılan {0}
+UxAlLoadedMissingFormat = bulunamayan parça {0}
+UxAlLoadedUnclearFormat = belirsiz parça {0}
+UxAlMenu = İşleme payı…
+UxAlMenuForget = Aktarılmayan payları unut ({0})
+UxAlMissingLineFormat = Parça bulunamadı, pay uygulanmadı: {0}, pay {1}
+UxAlModelFormat = (model {0})
+UxAlNcFormat = NC1 içinde işleme payı: payın tamamı 2. uçtadır (büyük X), delikler ve kesikler 1. uca olan mesafesini korur. Parçalar: {0}
+UxAlNcModelFormat = NC1 dosyaları model uzunluğundadır. Kesim listesine göre bu parçalar daha uzun kesilmelidir: {0}
+UxAlOfferFormat = - kendi işleme payı olan parçalar: {0}
+UxAlPromptFormat = Uzunluğa eklenen [{0}], seçili satırlar: {1}
+UxAlRangeFormat = {0} ile {1} arasında bir sayı girin.
+UxAlSaveFailedFormat = Paylar kaydedilemedi: {0}
+UxAlSetFormat = İşleme payı {0}, satır: {1}.
+UxAlStepFormat = STEP dosyaları model uzunluğundadır, işleme payı yoktur: {0}
+UxAlTitle = İşleme payı
+UxAlUnclearLineFormat = Birden fazla parça olabilir, pay uygulanmadı: {0}, pay {1}
+UxAlUnsaved = Model henüz kaydedilmedi: pay yalnızca SOLIDWORKS kapanana kadar tutulur.
 UxArcConvert = Yaylara ve çizgilere dönüştür
 UxArcTipCurves = Bırak: spline'lar ve elipsler SPLINE / ELLIPSE olarak kalır. Yaylar: teğet yaylarla (eğrinin düz olduğu yerlerde çizgilerle) değiştirilir; kesimi düzgündür ve düz parçalara göre çok daha az nesne oluşur. Düz parçalar: düz parçalarla değiştirilir. Lazer yazılımı spline'ları doğru okumuyorsa yayları veya düz parçaları kullanın.
 UxArcTipTolerance = Eğri ile onun yerini alan yaylar veya düz parçalar arasındaki mm cinsinden en büyük mesafe. Daha küçük = daha doğru ama daha çok nesne (tipik olarak 0,01 - 0,1 mm). "Olduğu gibi bırak" ile kullanılmaz.
 UxBAdvanced = Gelişmiş
-UxBcHuge = herhangi bir çubuk veya sacdan büyük (zemin, temel, bina?), kütlesi hesaba katılmaz
-UxBcMassFormat = , parça başına {0} kg
-UxBcShaped = haddelenmiş, bükülmüş veya işlenmiş parça, kesim planında değil
 UxBFitToSection = Parçaları stok kesitine yerleştir (3D)
 UxBPlatesTab = Saclar (parçalar)
 UxBStockProfiles = Profiller / boylar
@@ -403,6 +425,8 @@ UxBcDifferenceFormat = Uyarı: gövde sayısı tutmuyor (fark {0}).
 UxBcExcludedTitle = Kesim planından çıkarılanlar
 UxBcGross = KDV dahil toplam
 UxBcHidden = gizli gövde
+UxBcHuge = herhangi bir çubuk veya sacdan büyük (zemin, temel, bina?), kütlesi hesaba katılmaz
+UxBcMassFormat = , parça başına {0} kg
 UxBcNarrow = Dar saclar
 UxBcNarrowRatio = Lama için uzunluk / genişlik
 UxBcNarrowSheet = levhadan kes
@@ -411,6 +435,7 @@ UxBcNet = KDV hariç toplam
 UxBcNoCutList = ne kaynaklı konstrüksiyon elemanı ne sac (algılama: yalnızca kesim listesi)
 UxBcReason = Neden
 UxBcReload = Ayar kaydedildi. Uygulamak için modeli yeniden yükleyin.
+UxBcShaped = haddelenmiş, bükülmüş veya işlenmiş parça, kesim planında değil
 UxBcSheetName = Plan dışı
 UxBcSheetSize = kalınlığı veya boyutu olmayan sac
 UxBcShowPrices = Tedarikçi, fiyat ve KDV dahil toplamı göster
@@ -495,12 +520,6 @@ UxCMassTypedTip = Elle yazılan kütle (parça başına kg). Modelden okunan kü
 UxCNewItem = Yeni kalem
 UxCNoteTip = Tüm seçili satırlar için not metni (Enter uygular). Notları temizlemek için boş bırakın.
 UxCOpenCatalog = Katalogda aç
-UxCostCutOutPrice = Delikler ve kesikler, parça başı fiyat
-UxCostShapedPrice = Haddelenmiş, bükülmüş ve işlenmiş parçalar, kg fiyatı
-UxCostTipCutOutPrice = Yalnızca içe aktarılan STEP modellerinin teklifleri için: delikli veya kesikli profiller sayılır ve parça başına fiyatlandırılır. 0 = kalem teklifte fiyatsız kalır.
-UxCostTipShapedPrice = Yalnızca içe aktarılan STEP modellerinin teklifleri için: çubuktan veya düz sacdan kesilemeyen parçalar kütleye göre fiyatlandırılır, malzeme ve şekillendirme birlikte. 0 = kalem teklifte fiyatsız kalır.
-UxCostFormingPrice = Sacların haddelenmesi ve bükülmesi, kg fiyatı
-UxCostTipFormingPrice = Yalnızca içe aktarılan STEP modellerinin teklifleri için: kesimden sonra haddelenen veya bükülen saclar kütleye göre fiyatlandırılır, yalnızca şekillendirme (malzeme levhalardadır). 0 = kalem teklifte fiyatsız kalır.
 UxCPDelete = Sil
 UxCPDeleteConfirmFormat = "{0}" firma ön ayarı silinsin mi? Sayfadaki alanlar olduğu gibi kalır.
 UxCPGroup = Firma ön ayarları
@@ -594,8 +613,10 @@ UxChkTitle = Üretilebilirlik kontrolü
 UxCostColMaterial = Malzeme (ad içerir)
 UxCostColPrice = kg fiyatı
 UxCostCurrency = Para birimi
+UxCostCutOutPrice = Delikler ve kesikler, parça başı fiyat
 UxCostCutSpeed = Kesme hızı [mm/dk]
 UxCostDefaultPrice = Varsayılan kg fiyatı
+UxCostFormingPrice = Sacların haddelenmesi ve bükülmesi, kg fiyatı
 UxCostGroupLabour = İşçilik ve rapor
 UxCostGroupMaterial = Malzeme fiyatları
 UxCostGroupSaw = Testere (profiller)
@@ -615,13 +636,16 @@ UxCostSawFormat = testere {0}
 UxCostSecondsPerBar = Boy başına saniye (yükleme)
 UxCostSecondsPerCut = Kesim başına saniye
 UxCostSecondsPerSheet = Sac başına saniye (yükleme)
+UxCostShapedPrice = Haddelenmiş, bükülmüş ve işlenmiş parçalar, kg fiyatı
 UxCostSheetFormat = saclar {0}
 UxCostShowOnReport = Fiyatı ve süreyi PDF ve Excel listesinde göster
 UxCostTab = Maliyet ve süre
 UxCostTimeFormat = kesim ≈ {0}
 UxCostTipCurrency = Tutarın arkasındaki simge (€, EUR, ₺ …); $ ve £ tutarın önüne yazılır.
+UxCostTipCutOutPrice = Yalnızca içe aktarılan STEP modellerinin teklifleri için: delikli veya kesikli profiller sayılır ve parça başına fiyatlandırılır. 0 = kalem teklifte fiyatsız kalır.
 UxCostTipCutSpeed = Konturlar boyunca ortalama ilerleme (dış kontur ve delikler). Kalınlığa bağlıdır: teklif için olağan sacların ortalaması yeterlidir.
 UxCostTipDefaultPrice = Aşağıdaki tabloda satırı olmayan malzemeler için kg fiyatı. 0 = bu malzemenin fiyatı yok.
+UxCostTipFormingPrice = Yalnızca içe aktarılan STEP modellerinin teklifleri için: kesimden sonra haddelenen veya bükülen saclar kütleye göre fiyatlandırılır, yalnızca şekillendirme (malzeme levhalardadır). 0 = kalem teklifte fiyatsız kalır.
 UxCostTipHourlyRate = Bir saatlik kesimin fiyatı; 0 = işçilik maliyeti olmadan yalnızca süre gösterilir.
 UxCostTipMitreFactor = Açılı kesim düz kesimden bu kadar kat uzun sürer (açı ayarı). İki ucu açılı parça iki kesim sayılır.
 UxCostTipPierceSeconds = Her kapalı kontur (dış kontur ve her delik) bir delme ile başlar.
@@ -629,6 +653,7 @@ UxCostTipPrices = Adı malzeme adında geçiyorsa satır geçerlidir (S235, "S23
 UxCostTipSecondsPerBar = Boyu testereye getirme, yükleme ve kalanı kaldırma.
 UxCostTipSecondsPerCut = Ölçme ve sıkma dahil bir düz kesim. Her parça bir kesim gerektirir; giyotin modundaki sacların düz kesimleri için de kullanılır.
 UxCostTipSecondsPerSheet = Sacı makineye koyma, parçaları ve kalanı alma.
+UxCostTipShapedPrice = Yalnızca içe aktarılan STEP modellerinin teklifleri için: çubuktan veya düz sacdan kesilemeyen parçalar kütleye göre fiyatlandırılır, malzeme ve şekillendirme birlikte. 0 = kalem teklifte fiyatsız kalır.
 UxCostTipShowOnReport = Kapalı: tahmin yalnızca optimizasyondan sonra durum satırında görünür (atölye için değil, teklifiniz için).
 UxDBarLengthError = {0} ile {1} mm arasında bir sayı girin.
 UxDGroupCompany = Firma bilgileri
@@ -786,62 +811,34 @@ UxFTipMoveDown = Alanı aşağı taşı.
 UxFTipMoveUp = Alanı yukarı taşı (sekmedeki ve rapordaki sıra).
 UxFTipRemoveField = Seçili özel alanı kaldır. Yerleşik alanlar kaldırılamaz, yalnızca gizlenebilir (Raporda kapalı).
 UxFUnmatchedFormat = Eşleşen alanı olmayan sütunlar: {0}
-# TODO
-UxFreeBannerPending = Free functions are active · the 7-day trial of everything else starts with your first export
-# TODO
-UxFreeBarM = Bar length (m)
-# TODO
-UxFreeBars = Bars to order
-# TODO
-UxFreeBarsCount = Bars
-# TODO
-UxFreeBarsNote = Estimate: total length divided by the bar length, rounded up. Saw kerf, offcuts and the order of the cuts are not counted, so the real number can be higher. The optimised cutting plan gives the exact number and the offcuts.
-# TODO
-UxFreeCardDxf = One DXF per part
-# TODO
-UxFreeCardText = These work without a licence and without the internet: the cut list and the bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part. Cutting plans, PDF reports and the rest open with the 7-day trial.
-# TODO
-UxFreeCardTitle = Free functions
-# TODO
-UxFreeCardTrial = Start the 7-day trial
-# TODO
-UxFreeCardTrialHint = All functions for 7 days. Needs the internet once.
-# TODO
-UxFreeCheck = Parts check
-# TODO
-UxFreeCheckOk = no findings
-# TODO
-UxFreeCutList = Cut list
-# TODO
-UxFreeDuplicate = same name, different size or material
-# TODO
-UxFreeFinding = Finding
-# TODO
-UxFreeGateExplanation = This export needs an active trial or licence. The free functions keep working: the cut list and bars to order in Excel, the parts check, the basic purchased parts list and one DXF per part.
-# TODO
-UxFreeIntro = Free functions, they work without a licence: the cut list in Excel, the bars to order, a basic parts check and the basic purchased parts list.
-# TODO
-UxFreeMenu = Cut list and bars to order (free)…
-# TODO
-UxFreeNoLength = no length
-# TODO
-UxFreeNoMaterial = no material
-# TODO
-UxFreeNoThickness = no thickness
-# TODO
-UxFreePieces = Pieces
-# TODO
-UxFreeSave = Save Excel…
-# TODO
-UxFreeTitle = Cut list and bars to order
-# TODO
-UxFreeTooLong = a piece is longer than the bar
-# TODO
-UxFreeTotalM = Total length (m)
-# TODO
-UxFreeTrialFailedFormat = The 7-day trial could not be started: {0} The free functions keep working. Try again later, or enter a licence key.
-# TODO
-UxFreeUpdateOpen = The new version is on cadorix.com/download (opened in the browser).
+UxFreeBannerPending = Ücretsiz işlevler etkin · diğer her şeyin 7 günlük denemesi ilk dışa aktarımınızla başlar
+UxFreeBarM = Boy uzunluğu (m)
+UxFreeBars = Sipariş edilecek boylar
+UxFreeBarsCount = Boylar
+UxFreeBarsNote = Tahmin: toplam uzunluk boy uzunluğuna bölünüp yukarı yuvarlanır. Testere kesim payı, artıklar ve kesim sırası hesaba katılmaz, bu yüzden gerçek sayı daha fazla olabilir. Optimize edilmiş kesim planı kesin sayıyı ve artıkları verir.
+UxFreeCardDxf = Parça başına bir DXF
+UxFreeCardText = Bunlar lisans ve internet olmadan çalışır: Excel'de kesim listesi ve sipariş edilecek boylar, parça kontrolü, temel satın alınan parça listesi ve parça başına bir DXF. Kesim planları, PDF raporları ve diğerleri 7 günlük denemeyle açılır.
+UxFreeCardTitle = Ücretsiz işlevler
+UxFreeCardTrial = 7 günlük denemeyi başlat
+UxFreeCardTrialHint = 7 gün boyunca tüm işlevler. Bir kez internet gerekir.
+UxFreeCheck = Parça kontrolü
+UxFreeCheckOk = bulgu yok
+UxFreeCutList = Kesim listesi
+UxFreeDuplicate = aynı ad, farklı ölçü veya malzeme
+UxFreeFinding = Bulgu
+UxFreeGateExplanation = Bu dışa aktarma için etkin bir deneme veya lisans gerekir. Ücretsiz işlevler çalışmaya devam eder: Excel'de kesim listesi ve sipariş edilecek boylar, parça kontrolü, temel satın alınan parça listesi ve parça başına bir DXF.
+UxFreeIntro = Ücretsiz işlevler, lisanssız çalışır: Excel'de kesim listesi, sipariş edilecek boylar, temel parça kontrolü ve temel satın alınan parça listesi.
+UxFreeMenu = Kesim listesi ve sipariş edilecek boylar (ücretsiz)…
+UxFreeNoLength = uzunluk yok
+UxFreeNoMaterial = malzeme yok
+UxFreeNoThickness = kalınlık yok
+UxFreePieces = Parçalar
+UxFreeSave = Excel kaydet…
+UxFreeTitle = Kesim listesi ve sipariş edilecek boylar
+UxFreeTooLong = bir parça boydan uzun
+UxFreeTotalM = Toplam uzunluk (m)
+UxFreeTrialFailedFormat = 7 günlük deneme başlatılamadı: {0} Ücretsiz işlevler çalışmaya devam eder. Daha sonra tekrar deneyin veya bir lisans anahtarı girin.
+UxFreeUpdateOpen = Yeni sürüm cadorix.com/download adresinde (tarayıcıda açıldı).
 UxGColumnsReset = Varsayılana sıfırla
 UxGColumnsTable = Tablo
 UxGDensityCompact = Sıkı (sayfa başına daha fazla)
@@ -1203,14 +1200,6 @@ UxNoModel = model yok
 UxOBulkAutoFormat = {0} sac için hadde yönü otomatik.
 UxOBulkFreeFormat = {0} sac için hadde yönü serbest (kısıtlama yok).
 UxOConflict = ⚠ İki yönde bükümler – toplam büküm uzunluğu daha büyük olan yön kazanır
-UxOffCutOuts = Profillerde delikler ve kesikler
-UxOffCutOutsNote = testere kesimi dışında işi olan parçalar
-UxOffNoMaterialFormat = {0} parçanın modelde malzemesi yok, çelik olarak hesaplandı (7850 kg/m³): kaliteyi müşteriyle teyit edin.
-UxOffShaped = Haddelenmiş, bükülmüş ve işlenmiş parçalar
-UxOffShapedNoteFormat = kesim planı dışında {0} adet, modelden net kütle
-UxOffForming = Sacların haddelenmesi ve bükülmesi
-UxOffFormingNoteFormat = {0} adet, açınımların net kütlesi
-UxOffStepFormat = Miktarlar içe aktarılan {0} modelinden okundu. {1}
 UxOGrain = Hadde yönü
 UxOGrainHeaderTip = Sacın hadde yönü. Seçmek için bir hücreye tıklayın; birden çok sac seçin (Ctrl / Shift) ve sağ tıklayın: serbest veya otomatik.
 UxOGrainIgnoredFormat = \s⚠ {0} sac için hadde yönü yok sayıldı – hadde yönünde hiçbir levhaya sığmıyorlar: {1}.
@@ -1264,11 +1253,15 @@ UxOffColAmount = Tutar
 UxOffColItem = Kalem
 UxOffColPos = Poz.
 UxOffColUnitPrice = Birim fiyat
+UxOffCutOuts = Profillerde delikler ve kesikler
+UxOffCutOutsNote = testere kesimi dışında işi olan parçalar
 UxOffCutting = Kesim
 UxOffEstimateNoteFormat = 3D modelden ve kesim planından tahmin; kaynaklar: {0}.
 UxOffFileName = Teklif
 UxOffFiller = İlave metal ve gaz
 UxOffFillerNoteFormat = kaynak metali {0} kg
+UxOffForming = Sacların haddelenmesi ve bükülmesi
+UxOffFormingNoteFormat = {0} adet, açınımların net kütlesi
 UxOffGalvanize = Sıcak daldırma galvaniz
 UxOffIntro = Teklif, yüklenen modelden ve son kesim planından hesaplanır. Fiyatlar ve ücretler Ayarlar, Maliyet ve süre bölümünden alınır.
 UxOffMargin = Kâr marjı
@@ -1276,6 +1269,7 @@ UxOffMarginPercent = Kâr marjı [%]
 UxOffMenuExcel = Teklif (Excel)…
 UxOffMenuPdf = Teklif (PDF)…
 UxOffNoBeads = Modelde kaynak dikişi yok.
+UxOffNoMaterialFormat = {0} parçanın modelde malzemesi yok, çelik olarak hesaplandı (7850 kg/m³): kaliteyi müşteriyle teyit edin.
 UxOffNoPriceFormat = Fiyatı olmayanlar (Ayarlar, Maliyet ve süre): {0}.
 UxOffPaint = Boya
 UxOffPartsFormat = {0} parça
@@ -1284,11 +1278,14 @@ UxOffPurchasedFormat = Satın alınan parçalar ({0} kalem) dahil değildir.
 UxOffPurchasedLine = Satın alınan parçalar
 UxOffPurchasedNoteFormat = {1} kalemin {0} tanesinin fiyatı var
 UxOffSavedFormat = Teklif {0} kaydedildi: {1}
+UxOffShaped = Haddelenmiş, bükülmüş ve işlenmiş parçalar
+UxOffShapedNoteFormat = kesim planı dışında {0} adet, modelden net kütle
 UxOffSheet = Teklif
 UxOffSheets = Malzeme, saclar
 UxOffSheetsFormat = {0} levha
 UxOffSourceJoints = Kaynaklar profil bağlantılarından tahmin edildi
 UxOffSourceModelFormat = Kaynaklar modelin kaynak dikişlerinden ({0} dikiş, {1} m)
+UxOffStepFormat = Miktarlar içe aktarılan {0} modelinden okundu. {1}
 UxOffSubtotal = Ara toplam
 UxOffTipMenu = Müşteri için hesaplama: malzeme, kesim, kaynak, ilave metal, yüzey işlemi, kâr marjı ve toplam. Fiyatlar ve ücretler: Ayarlar, Maliyet ve süre.
 UxOffTitle = Teklif / hesaplama
@@ -1322,6 +1319,34 @@ UxOrdSheets = Levhalar (satın alınacak)
 UxOrdTipMenu = Yalnızca satın alınması gerekenler (satın alınacak boylar ve levhalar, satın alınan parçalar), firma ve proje verileri ve boş fiyat sütunlarıyla, gönderilmeye hazır. Stok, artıklar veya kesim planları yok.
 UxOrdTitle = Sipariş / teklif talebi
 UxOrdUnitPrice = Birim fiyat
+UxOutArea = Alan
+UxOutBends = Bükümler
+UxOutBentFormat = haddelenmiş, iç R {0}, {1}
+UxOutContinued = (devam)
+UxOutFreeform = serbest eğri, uzunluğu kontrol edin
+UxOutMark = İşaret
+UxOutMassEach = Kütle / adet
+UxOutMenuExcel = Dış atölye için Excel…
+UxOutMenuPdf = Dış atölye için PDF…
+UxOutNoMass = * Kütlesi bilinmeyen parçalar hariç.
+UxOutNoteAngles = A1 = sol uç, A2 = çizildiği gibi sağ uç; 0° = düz kesim. Kroki kesimlerin yönünü gösterir, ölçekli değildir.
+UxOutNoteBent = Mavi yay = haddelenmiş parça, bükümün dış tarafına doğru kavisli; büküm listesine bakın.
+UxOutNoteFlat = Bükülmüş parçaların açınımları modeldeki büküm payıyla hazırlanmıştır; kesmeden önce takımlarınıza uygun olduğunu kontrol edin.
+UxOutNotePlanning = Çubuk ve levha yerleşimini atölye planlar.
+UxOutNotePlates = Saclar: taslağın dış ölçüsü; bükülmüş parçada açınımın ölçüsü.
+UxOutNoteSizesFormat = Modelden net ölçüler, testere kesim payı ve kaynak aralığı olmadan. Uzunluk = en uç noktalar arasındaki toplam boy (uçtan uca); haddelenmiş parçada açınım boyu. Uzunluklar {0} cinsindendir.
+UxOutNothing = Listelenecek parça yok.
+UxOutPkgExcel = Kesim listesi (Excel)
+UxOutPkgOwn = Kendi atölyemiz
+UxOutPkgPdf = Kesim listesi (PDF)
+UxOutPkgTip = Kendi malzemesini satın alan atölye için: modelden bitmiş uzunluklar ve açılar; boylar, levhalar, paylar ve fiyatlar olmadan.
+UxOutSetting = Dış atölye
+UxOutSettingGoods = Satın alınan parçaları da listele
+UxOutSquare = düz kesim
+UxOutTipMenu = Kendi boylarını ve levhalarını satın alan atölye için: her parça miktarı, bitmiş uzunluğu, iki kesim açısı ve kütlesiyle. Kesim planı, stok, artık ve fiyat yoktur. Stok ve optimizasyon olmadan çalışır.
+UxOutTipSettingGoods = Dış atölye için PDF ve Excel: tedarikçi ve fiyat olmadan satın alınan parçalar. Bunları kendiniz temin ediyorsanız kapalı tutun.
+UxOutTitle = Kesim listesi
+UxOutTotalLength = Toplam uzunluk
 UxPMenuNest = DXF – yerleştirilmiş levhalar…
 UxPNestButton = DXF – yerleştirilmiş levhalar
 UxPNestFileSuffix = optimize edilmiş levhalar
@@ -1389,6 +1414,7 @@ UxPkgItem_bends = Büküm listesi (PDF)
 UxPkgItem_excel = Excel raporu
 UxPkgItem_labels = Etiketler (PDF)
 UxPkgItem_laser = Parçaların lazer DXF'i
+UxPkgItem_laserparts = Her parça için ayrı DXF
 UxPkgItem_nc1 = DSTV NC1 dosyaları ve PDF önizlemesi (NC1 alt klasörü)
 UxPkgItem_nest = Yerleştirilmiş levhaların DXF'i
 UxPkgItem_offer = Teklif / hesaplama (Excel ve PDF)
@@ -1397,6 +1423,10 @@ UxPkgItem_pdf = Malzeme listesi ve kesim listeleri (PDF)
 UxPkgItem_sawcsv = Testere listesi (CSV)
 UxPkgMenu = Üretim paketi…
 UxPkgRun = Paketi yaz
+UxPkgTipLaserParts = Tüm parçaların bulunduğu tek dosya yerine parça başına bir DXF. Dosya adları ve kalınlık klasörleri lazer DXF ayarlarındaki gibidir; revizyon varsa ad onunla biter, örneğin _Rev1.
+UxPkgItem_laserflat = Bükümlü parçalar olmadan
+UxPkgTipLaserFlat = Açınımları kendi takımlarına göre hazırlayan atölyeler için. Bükümlü ve silindirik bükülmüş parçalar kesim listesinde kalır, ancak DXF oluşturulmaz.
+UxPkgBentLeftOutFormat = DXF'siz bükümlü parçalar ({0}): {1}
 UxPkgTipMenu = Atölye için tüm dışa aktarmalar tek seferde tek bir klasöre: malzeme listesi, Excel, lazer DXF, yerleştirilmiş levhalar, etiketler, testere dosyaları ve tedarikçi siparişi, her dışa aktarmada en son kullanılan seçeneklerle.
 UxPkgTitle = Üretim paketi
 UxPkgWarningsFormat = Uyarılar ({0}):
@@ -1529,10 +1559,15 @@ UxResultShortFormat = Sonuç: {0} boy, {1} levha.
 UxRevAccept = Yeni referans olarak kabul et
 UxRevAccepted = Mevcut durum artık revizyon karşılaştırması için yeni referanstır.
 UxRevAdded = Yeni
+UxRevAllowance = İşleme payı
 UxRevAngles = Açılar
 UxRevArticleNumber = Katalog no.
 UxRevBannerFormat = {0} dışa aktarmasından bu yana değişiklikler: {1}
 UxRevBannerSetting = Yüklemeden sonra değişiklikleri göster
+UxRevBendMoved = büküm kaydı
+UxRevBendTurned = ters yöne büküldü
+UxRevBends = Bükümler
+UxRevBodiesFormat = [{1} gövdeden {0} tanesi]
 UxRevCatProfile = Profil
 UxRevCatPurchased = Satın alınan parça
 UxRevCatSheet = Plaka
@@ -1542,19 +1577,33 @@ UxRevColChange = Değişiklik
 UxRevColDetails = Ne değişti
 UxRevColKind = Tür
 UxRevColPosition = Pozisyon
+UxRevContour = Kontur
+UxRevCutDirection = Kesim yönü
+UxRevCutoutChanged = kesik değişti
+UxRevCutoutFormat = kesik {0}
+UxRevCutoutMoved = kesik kaydı
 UxRevDescription = Açıklama
 UxRevDesignation = Tanım
 UxRevEmpty = (yok)
+UxRevEndChanged = uç veya çentik değişti
 UxRevFinish = Yüzey
+UxRevHoleMoved = delik kaydı
+UxRevHoles = Delikler
 UxRevIntroFormat = Model son dışa aktarmasıyla ({0}) karşılaştırıldı: {1}. Yeni belgelere göre kesin ve sipariş verin; önceki kesim listesi güncel değil.
 UxRevLength = Uzunluk
 UxRevManufacturer = Üretici
+UxRevMass = Kütle
 UxRevMaterial = Malzeme
+UxRevMirrored = aynalanmış
+UxRevOutlineChanged = dış kontur değişti
 UxRevPdfNoteFormat = {0} dışa aktarmasıyla karşılaştırıldı: {1}. Önceki dışa aktarmaların belgeleri artık geçerli değildir.
 UxRevPrint = Değişiklikleri PDF ve Excel'e yazdır
 UxRevProfile = Profil
+UxRevProfilesSkipped = profiller karşılaştırılmadı (kapalı)
 UxRevQuality = Mukavemet sınıfı
 UxRevQuantity = Miktar
+UxRevReading = Karşılaştırma için konturlar ve delikler okunuyor…
+UxRevReadingHolesFormat = Profillerin delikleri okunuyor {0}
 UxRevRemoved = Kaldırıldı
 UxRevSheet = Değişiklikler
 UxRevShow = Değişiklikleri göster
@@ -1566,6 +1615,31 @@ UxRevTipBannerSetting = Model son dışa aktarımdan farklı olduğunda Modeli y
 UxRevTipPrint = PDF'te malzeme listesinden sonra "Son dışa aktarmadan bu yana değişiklikler" sayfası ve Excel'de "Değişiklikler" sayfası, yalnızca bir şey değiştiğinde.
 UxRevTipShow = Model en son dışa aktarıldığından bu yana ne değişti: yeni ve kaldırılan pozisyonlar, değişen miktarlar, uzunluklar, açılar, profiller ve malzemeler, plakalar ve satın alınan parçalar.
 UxRevTitle = Son dışa aktarmadan bu yana değişiklikler
+UxRevUncheckedPiecesFormat = delikler kontrol edilmedi: {0} profil
+UxRevUncheckedPlatesFormat = kontur kontrol edilmedi: {0} sac
+UxRevUncheckedTip = Karşılaştırılmayanlar:
+UxRnBannerFormat = {0} ({1}) sürümünden bu yana değişiklikler: {2}
+UxRnBlank = Değişiklikleri izlemek için bir revizyon girin, ör. 0 veya A. Boş = revizyonsuz dışa aktar.
+UxRnChangesList = Değişiklik listesi
+UxRnColAuthor = Hazırlayan
+UxRnColDate = Tarih
+UxRnColReason = Değişiklik nedeni
+UxRnField = Revizyon
+UxRnFirst = İlk yayın: karşılaştırılacak önceki bir revizyon yok.
+UxRnHistory = Yayınlanan revizyonlar
+UxRnHistoryDamaged = Bu modelin yayımlanan revizyonlarını içeren dosya okunamıyor, bu nedenle son revizyondan bu yana yapılan değişiklikler bilinmiyor. Bir sonraki revizyon yeni bir geçmiş başlatır; eski dosya saklanır.
+UxRnHistoryFailedFormat = Revizyon modelin geçmişine kaydedilemedi: {0}
+UxRnIntroFormat = Model, {1} tarihinde yayınlanan {0} ile karşılaştırıldı: {2}. Üretim paketiyle birlikte yeni bir revizyon yayınlayın; o zamana kadar atölyede önceki belgeler vardır.
+UxRnIssuedFormat = Bu modelin {0} revizyonu {1} tarihinde zaten yayınlandı. Yeni bir revizyon mu dışa aktarılsın, yoksa {0} mı değiştirilsin?
+UxRnNewFormat = Yeni revizyon ({0})
+UxRnNoChangesFormat = {0} ({1}) sürümünden bu yana değişiklik yok.
+UxRnNoteFormat = {1} tarihinde yayınlanan {0} ile karşılaştırıldı: {2}. Önceki revizyonların belgeleri artık geçerli değildir.
+UxRnOldFilesFormat = Klasörde hâlâ daha eski dosyalar var: {0}
+UxRnReason = Değişiklik nedeni (isteğe bağlı)
+UxRnReplaceFormat = {0} revizyonunu değiştir
+UxRnSinceFormat = {0} ({1}) sürümünden bu yana: {2}
+UxRnTipField = Atölyeye gönderilen revizyon, ör. 1 veya B. Her sayfaya ve etiketlere basılır ve dosya adlarına eklenir (_Rev1). Boş = revizyon yok. Bu model için saklanır; modele hiçbir şey yazılmaz.
+UxRnTitleFormat = {0} sürümünden bu yana değişiklikler
 UxRunAdd = Bu modeli partiye ekle
 UxRunAddedFormat = {0} partiye eklendi ({1} model: {2}).
 UxRunClear = Partiyi boşalt
@@ -1594,28 +1668,6 @@ UxSMenuPageHeader = Her sayfanın başlığında da
 UxSMenuRemove = Rapordan kaldır
 UxSMenuWidth = Genişlik
 UxSNoSelection = Bir alana tıklayın
-UxSelFollow = Seçilen parçayı listelerde göster
-UxSelGroup = SOLIDWORKS'te seçim
-UxSelTipFollow = Ağaçta veya grafik alanında seçilen parça, gövde veya yüz; Parçalar, Saclar veya Bileşenler sekmesindeki satırını seçer.
-UxSpBarsFormat = boylar {0}
-UxSpColumnsHint = PDF'de tanım, açıklama ve not tek Ad sütununda yer alır. Boş sütunlar atlanır, tüm satırlarda aynı olan değer tablonun altında bir kez yazılır. Excel tüm sütunları korur.
-UxSpGoodsFormat = satın alınan parçalar {0} kg
-UxSpGoodsNoMass = satın alınan parçalar kütlesiz
-UxSpMaterialAll = Malzeme (sipariş ve stok)
-UxSpMaterialOrder = Sipariş edilecek malzeme
-UxSpName = Ad
-UxSpNetParts = Parçaların net kütlesi
-UxSpNetSteel = Çeliğin net kütlesi
-UxSpNoMassFormat = * Kalem {0} kütlesi dahil değil (kütle girilmemiş)
-UxSpOfAllFormat = malzemenin % {0} kadarı
-UxSpOfOrderFormat = sipariş edilen kütlenin % {0} kadarı
-UxSpPlatesFormat = saclar {0}
-UxSpProfilesFormat = profiller {0}
-UxSpSheetsFormat = levhalar {0}
-UxSpSteelAll = Çelik (sipariş ve stok)
-UxSpSteelOrder = Sipariş edilecek çelik
-UxSpSurface = İşlenecek yüzey
-UxSpWithGoods = Satın alınan parçalarla toplam
 UxSSAutoRowsNote = CutOptimizer'ın satın alma için kendiliğinden eklediği satırlar (standart uzunluktaki boylar) stok değildir ve taşınmaz.
 UxSSBrowse = Gözat…
 UxSSBusyFormat = Ortak stok şu anda {0} üzerinde değiştiriliyor; birazdan tekrar deneyin.
@@ -1643,18 +1695,6 @@ UxSSSaveFailedFormat = Değişiklik ortak stoğa kaydedilemedi ({0}). Bu bilgisa
 UxSSTipFolder = Firma lisansındaki tüm bilgisayarların yazabildiği ağ klasörü, ör. \\\\server\\share\\CutOptimizer. Boş = yalnızca bu bilgisayarın stoğu.
 UxSSampleValue = Örnek metin
 UxSTablesHint = … rapor tabloları …
-UxStepCheckFormat = , {0} kontrol edilecek
-UxStepComplex = çok sayıda yüzey, yalnızca dış ölçü
-UxStepCut = delikler veya kesikler, malzemenin %{0:0.#} kadarı
-UxStepCutsFormat = , {0} delikli veya kesikli
-UxStepFlat = düz sac değil (bükülmüş, işlenmiş veya içi boş), yalnızca dış ölçü
-UxStepLength = serbest eğri, uzunluk tahmini
-UxStepMatchFormat = STEP: {1} parçadan {0} tanesi uyuşuyor
-UxStepNoMaterial = modelde malzeme yok, çelik olarak hesaplandı (7850 kg/m³)
-UxStepRead = Okunan
-UxStepSection = kesit tanınmadı, yalnızca dış ölçü
-UxStepTitle = STEP modeline göre kontrol edilecek
-UxStepVolume = hacim profilden %{0:0.#} farklı
 UxSTipAutomatic = Alanlar alan listesinin sırasına göre 6'lık satırlarda akar (önceki gibi), genişlikler korunur.
 UxSTipCell = Taşımak için sürükleyin · genişlik ve seçenekler için sağ tıklayın
 UxSTipChip = Raporda değil - sayfaya sürükleyin veya çift tıklayın
@@ -1693,6 +1733,9 @@ UxSawTipMenuCsv = Son planın her kesimi kesim sırasıyla, boy boy: profil, iş
 UxSawTipMenuNc1 = Son plandaki her parça için bir DSTV NC1 dosyası (profil, uzunluk, kesit, kesim açıları, adet), testereler ve kiriş hatları için. Yuvarlak delikler ve oval delikler (BO bloğu), duvardan geçen kesimler (IK bloğu) ve uçlarında kesik olan parçaların dış konturu (AK bloğu) yazılır; eğik açıklıklar henüz dahil değildir.
 UxSawTipMenuNc1Mark = İşaretlendiğinde her NC1 dosyasına parça işareti (SI bloğu) ve üzerine kaynatılan her parçanın konturu (KO blokları: dış yüzeye değen berkitmeler, guseler, alın levhaları veya kirişler: aynı SOLIDWORKS parçasının gövdeleri ve montajda diğer dosyaların parçaları, Toolbox parçaları hariç) eklenir; testere veya delme hattının markalama ünitesi bunları profile yazar. Parça işareti ön görünüşe, 10 mm harfle, deliklerden, kesimlerden, kesilmiş uçlardan ve kaynatılan parçalardan uzağa yazılır. Markalama ünitesi olmayan makineler için işareti kaldırın.
 UxSawTipMenuNc1Preview = Seçilen NC1 dosyalarını (CutOptimizer'dan veya başka bir programdan) PDF olarak çizer, parça başına bir sayfa: dış kontur, kesimler, delikler, oval delikler, markalama çizgileri ve parça işareti ile ölçekli görünüşler ve tüm öğelerin listesi. Dosyayı hatta göndermeden önce kontrol edin.
+UxSelFollow = Seçilen parçayı listelerde göster
+UxSelGroup = SOLIDWORKS'te seçim
+UxSelTipFollow = Ağaçta veya grafik alanında seçilen parça, gövde veya yüz; Parçalar, Saclar veya Bileşenler sekmesindeki satırını seçer.
 UxSettingsSaveFailedFormat = Ayarlar kaydedilemedi: {0}
 UxShopAluminium = Alüminyum
 UxShopDies = Kalıpların V açıklıkları [mm]
@@ -1711,6 +1754,25 @@ UxShopStainless = Paslanmaz
 UxShopSteel = Çelik
 UxShopTitle = Atölye makineleri
 UxShowAllColumns = Tüm sütunları göster
+UxSpBarsFormat = boylar {0}
+UxSpColumnsHint = PDF'de tanım, açıklama ve not tek Ad sütununda yer alır. Boş sütunlar atlanır, tüm satırlarda aynı olan değer tablonun altında bir kez yazılır. Excel tüm sütunları korur.
+UxSpGoodsFormat = satın alınan parçalar {0} kg
+UxSpGoodsNoMass = satın alınan parçalar kütlesiz
+UxSpMaterialAll = Malzeme (sipariş ve stok)
+UxSpMaterialOrder = Sipariş edilecek malzeme
+UxSpName = Ad
+UxSpNetParts = Parçaların net kütlesi
+UxSpNetSteel = Çeliğin net kütlesi
+UxSpNoMassFormat = * Kalem {0} kütlesi dahil değil (kütle girilmemiş)
+UxSpOfAllFormat = malzemenin % {0} kadarı
+UxSpOfOrderFormat = sipariş edilen kütlenin % {0} kadarı
+UxSpPlatesFormat = saclar {0}
+UxSpProfilesFormat = profiller {0}
+UxSpSheetsFormat = levhalar {0}
+UxSpSteelAll = Çelik (sipariş ve stok)
+UxSpSteelOrder = Sipariş edilecek çelik
+UxSpSurface = İşlenecek yüzey
+UxSpWithGoods = Satın alınan parçalarla toplam
 UxStartDone = Tüm adımlar tamamlandı. Kendi modelinizi açın ve 2 ile 4 arasındaki adımları tekrarlayın.
 UxStartHiddenStatus = Başlarken paneli gizli. Ayarlar > Başlarken'i yeniden göster ile geri getirilir.
 UxStartHide = Bir daha gösterme
@@ -1743,8 +1805,20 @@ UxStartTitle = Başlarken
 UxStateLoaded = ● yüklendi
 UxStateOutdated = ○ sonuç güncel değil
 UxStepCheck = ② Kontrol et
+UxStepCheckFormat = , {0} kontrol edilecek
+UxStepComplex = çok sayıda yüzey, yalnızca dış ölçü
+UxStepCut = delikler veya kesikler, malzemenin %{0:0.#} kadarı
+UxStepCutsFormat = , {0} delikli veya kesikli
 UxStepExport = ③ Dışa aktar
+UxStepFlat = düz sac değil (bükülmüş, işlenmiş veya içi boş), yalnızca dış ölçü
+UxStepLength = serbest eğri, uzunluk tahmini
 UxStepLoad = ① Yükle
+UxStepMatchFormat = STEP: {1} parçadan {0} tanesi uyuşuyor
+UxStepNoMaterial = modelde malzeme yok, çelik olarak hesaplandı (7850 kg/m³)
+UxStepRead = Okunan
+UxStepSection = kesit tanınmadı, yalnızca dış ölçü
+UxStepTitle = STEP modeline göre kontrol edilecek
+UxStepVolume = hacim profilden %{0:0.#} farklı
 UxSurfGalvanizeFormat = galvaniz {0} kg ≈ {1}
 UxSurfGalvanizePrice = Sıcak daldırma galvaniz, kg fiyatı
 UxSurfGroup = Yüzey işlemi
@@ -1929,24 +2003,15 @@ UxUnNoBar = bu profil ve malzeme için boy yok
 UxUnTooFew = stokta yeterli boy yok
 UxUnTooLongFormat = en uzun boydan daha uzun ({0})
 UxUnassignedShortFormat = \sAtanmadı: {0} adet – {1}.
-# TODO
-UxV14FileName = File name of a part
-# TODO
-UxV14Folder = Folder for the DXF files of the parts
-# TODO
-UxV14FreeNote = Without a licence: one DXF per part with the cut contour and the bend lines. One DXF with all parts, engraving and the PDF cutting list are part of the licence.
-# TODO
-UxV14OnePerPart = One DXF per part (thickness, material and quantity in the file name)
-# TODO
-UxV14SavedFormat = Laser DXF saved: {0} files in {1}
-# TODO
-UxV14ThicknessFolders = One folder per thickness
-# TODO
+UxV14FileName = Bir parçanın dosya adı
+UxV14Folder = Parçaların DXF dosyaları için klasör
+UxV14FreeNote = Lisanssız: parça başına kesim konturu ve büküm çizgileriyle bir DXF. Tüm parçaları içeren tek DXF, gravür ve PDF kesim listesi lisansa dahildir.
+UxV14OnePerPart = Parça başına bir DXF (dosya adında kalınlık, malzeme ve miktar)
+UxV14SavedFormat = Lazer DXF kaydedildi: {1} klasöründe {0} dosya
+UxV14ThicknessFolders = Her kalınlık için bir klasör
 UxV14TipFileName = Template of the file name. Fields: {title} = the name from the engraving logic (drawing number and file name), {name} = file name, {drawing} = drawing number, {thickness}, {material}, {qty} = total quantity. Spaces become _, empty fields are left out, equal names get _2, _3. The line below shows the name of the first part.
-# TODO
-UxV14TipOnePerPart = Writes every part into its own DXF file with the part at 0,0: cut contour, bend lines and engraving on their layers, no label and no frame. You choose a folder instead of a file. The quantity is the total of the loaded model. The PDF cutting list, when ticked, is saved in the same folder.
-# TODO
-UxV14TipThicknessFolders = Puts the files into subfolders such as "3mm"; when one thickness comes in several materials, one folder per material ("3mm_S235JR").
+UxV14TipOnePerPart = Her parçayı, parça 0,0 noktasında olacak şekilde kendi DXF dosyasına yazar: kesim konturu, büküm çizgileri ve gravür kendi katmanlarında; etiket ve çerçeve yok. Dosya yerine bir klasör seçersiniz. Miktar, yüklenen modeldeki toplamdır. İşaretliyse PDF kesim listesi aynı klasöre kaydedilir.
+UxV14TipThicknessFolders = Dosyaları "3mm" gibi alt klasörlere koyar; bir kalınlık birkaç malzemede geliyorsa her malzeme için bir klasör oluşturur ("3mm_S235JR").
 UxWColDirection = Yön
 UxWColLength = Uzunluk [mm]
 UxWColMeasure = Dayama [mm]
@@ -1996,61 +2061,35 @@ UxWTipRemnantsToStock = Son yerleşimin kullanılabilir artıklarını levha sto
 UxWTipStages = Bir parçanın kaç kez çevrilip yeniden kesildiği. 2: levha şeritlere, her şerit de enine parçalara kesilir – en basit iş. 3: şeridin parçaları bir kez daha kesilebilir. Sınırsız: levhanın en iyi kullanımı, ama daha çok çevirme. Kendi parçasından küçük olan parça her durumda bir tıraş kesimi daha alır.
 UxWTipTrim = Parçalar kesilmeden önce levhanın dört kenarından kesilen şerit (temiz, gönyeli kenarlar). 0 = levha kenarları olduğu gibi kullanılır.
 UxWTrim = Kenar tıraşı [mm]
-# TODO
-UxWdBroken = The view is shortened (break); the dimensions are true lengths.
-# TODO
-UxWdCutOutsFormat = Cut-outs: {0}
-# TODO
-UxWdCutsFormat = Cut angles: end 1 {0}°, end 2 {1}°
-# TODO
-UxWdFileName = workshop_drawings
-# TODO
-UxWdGroup = Sub-assembly
-# TODO
-UxWdHoles = Holes
-# TODO
-UxWdLength = Length
-# TODO
-UxWdMarks = Blue dashed: where parts are welded on (marking lines).
-# TODO
-UxWdMassPiece = Mass / pc
-# TODO
-UxWdMassTotal = Total mass
-# TODO
-UxWdMenu = Workshop drawings of profiles (PDF)
-# TODO
-UxWdMenuMake = Make PDF…
-# TODO
-UxWdNoGeometry = Holes and contours not read from the model: only length, section and cut angles.
-# TODO
-UxWdNoGeometryFormat = {0} pieces without holes and contours (body not found in the open model).
-# TODO
-UxWdNoSection = section unknown
-# TODO
-UxWdNotes = Notes
-# TODO
-UxWdOverflow = The piece does not fit the sheet at 1:250: choose a larger sheet.
-# TODO
-UxWdPieces = pcs
-# TODO
-UxWdProfile = Profile
-# TODO
-UxWdProject = Project
-# TODO
-UxWdSavedFormat = Workshop drawings: {0} sheets saved in {1}.
-# TODO
-UxWdSectionFormat = Section {0}
-# TODO
-UxWdSheetFormat = Sheet {0}
+UxWdBroken = Görünüş kısaltılmıştır (koparılmış); ölçüler gerçek uzunluklardır.
+UxWdCutOutsFormat = Kesikler: {0}
+UxWdCutsFormat = Kesim açıları: uç 1 {0}°, uç 2 {1}°
+UxWdFileName = atolye_resimleri
+UxWdGroup = Alt montaj
+UxWdHoles = Delikler
+UxWdLength = Uzunluk
+UxWdMarks = Mavi kesikli çizgi: parçaların kaynaklanacağı yerler (markalama çizgileri).
+UxWdMassPiece = Kütle / adet
+UxWdMassTotal = Toplam kütle
+UxWdMenu = Profillerin atölye resimleri (PDF)
+UxWdMenuMake = PDF oluştur…
+UxWdNoGeometry = Delikler ve konturlar modelden okunmadı: yalnızca uzunluk, kesit ve kesim açıları.
+UxWdNoGeometryFormat = {0} parça delik ve konturlar olmadan (gövde açık modelde bulunamadı).
+UxWdNoSection = kesit bilinmiyor
+UxWdNotes = Notlar
+UxWdOverflow = Parça 1:250 ölçekte sayfaya sığmıyor: daha büyük bir sayfa seçin.
+UxWdPieces = adet
+UxWdProfile = Profil
+UxWdProject = Proje
+UxWdSavedFormat = Atölye resimleri: {0} sayfa {1} dosyasına kaydedildi.
+UxWdSectionFormat = Kesit {0}
+UxWdSheetFormat = Sayfa {0}
 UxWdShowSetting = Dışa Aktar menüsünde göster
-# TODO
-UxWdTipMenu = One drawing per piece of the last plan: views with holes, slots, cut-outs, notches and the places of welded parts, ordinate dimensions from end 1, the end section, cut angles and a title block. Drawn from the open model (as the NC1 files); the model is not changed and no SOLIDWORKS drawing is made.
+UxWdTipMenu = Son plandaki her parça için bir resim: delikli, oval delikli, kesikli ve çentikli görünüşler ile kaynaklanan parçaların yerleri, uç 1'den koordinat ölçüleri, uç kesiti, kesim açıları ve antet. Açık modelden çizilir (NC1 dosyaları gibi); model değiştirilmez ve SOLIDWORKS teknik resmi oluşturulmaz.
 UxWdTipShowSetting = Profillerin atölye çizimleri (PDF) Dışa Aktar > Testere, NC1 ve boru lazeri altında. Yalnızca seçtiğinizde oluşturulur; kullanmıyorsanız bunu kapatın. Yapay zeka ajanları bunları yine de oluşturabilir.
-# TODO
-UxWdTitle = Workshop drawing
+UxWdTitle = Atölye resmi
 UxWdTitleSetting = Atölye çizimleri
-# TODO
-UxWdUnits = Dimensions in mm; ordinates from end 1, across from the lower edge of each view.
+UxWdUnits = Ölçüler mm; koordinatlar uç 1'den, enine ölçüler her görünüşün alt kenarından.
 UxWeldAssembly = Parça başına montaj [min]
 UxWeldAssumedA = a varsayıldı (et kalınlığı bilinmiyor)
 UxWeldColJoints = Bağlantılar

@@ -1,0 +1,16 @@
+{
+  "name": "cutoptimizer",
+  "displayName": "CutOptimizer",
+  "version": "1.0.0",
+  "description": "Lets Claude work with the CutOptimizer add-in on your Windows computer: load the open SOLIDWORKS model, plan the bars and sheets to cut, and write the material list, laser DXF and saw files.",
+  "author": { "name": "Cadorix", "email": "licence@cadorix.com", "url": "https://cadorix.com" },
+  "homepage": "https://cadorix.com",
+  "repository": "https://github.com/cadorix/cutoptimizer",
+  "license": "MIT",
+  "keywords": ["cutting-plan", "cut-list", "nesting", "weldments", "steel-fabrication", "mcp"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://github.com/cadorix/cutoptimizer/blob/main/docs/mcp.md",
+  "supportUrl": "https://github.com/cadorix/cutoptimizer/issues",
+  "privacyPolicyUrl": "https://api.cadorix.com/privacy",
+  "termsOfServiceUrl": "https://api.cadorix.com/terms"
+}

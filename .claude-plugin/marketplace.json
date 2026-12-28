@@ -1,0 +1,12 @@
+{
+  "name": "cadorix",
+  "owner": { "name": "Cadorix", "email": "licence@cadorix.com" },
+  "description": "Plugins by Cadorix for engineers and workshops",
+  "plugins": [
+    {
+      "name": "cutoptimizer",
+      "source": "./plugins/cutoptimizer",
+      "description": "Cutting plans, sheet nesting and material lists from the CAD model that is open on your computer"
+    }
+  ]
+}

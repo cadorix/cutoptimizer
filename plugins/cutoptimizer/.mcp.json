@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cutoptimizer": {
+      "command": "${ProgramFiles:-C:/Program Files}/CutOptimizer/CutOptimizerMcp.exe",
+      "args": []
+    }
+  }
+}

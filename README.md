@@ -44,6 +44,13 @@ The full description is in the [user manual](docs/manual.md). What changed in ea
 claude mcp add cutoptimizer -- "C:\Program Files\CutOptimizer\CutOptimizerMcp.exe"
 ```
 
+Or install the Claude Code plugin from this repository, which adds the server and a short guide for Claude ([what it contains](plugins/cutoptimizer/README.md)):
+
+```
+/plugin marketplace add cadorix/cutoptimizer
+/plugin install cutoptimizer@cadorix
+```
+
 Claude Desktop, Cursor and other clients:
 
 ```json

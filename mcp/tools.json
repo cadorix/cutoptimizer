@@ -17,7 +17,8 @@
         "take_over_items_from": { "type": "string", "description": "Only after the user agreed: 'from' of saved_items_of_missing_model in an earlier answer. Copies the hand-typed purchased items and quantities saved for that renamed or moved model file to this one; the old record stays." }
       },
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": false }
   },
   {
     "name": "get_pieces",
@@ -53,7 +54,8 @@
       },
       "required": ["action"],
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true }
   },
   {
     "name": "get_stock",
@@ -88,7 +90,8 @@
       },
       "required": ["action"],
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": false }
   },
   {
     "name": "get_sheet_stock",
@@ -114,7 +117,8 @@
         "note": { "type": "string" }
       },
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true }
   },
   {
     "name": "set_sheet_stock",
@@ -140,7 +144,8 @@
         "certificate_type": { "type": "string", "description": "Type of the certificate: EN 10204 2.2, 3.1 or 3.2, or MTR (certified mill test report, ASME / ASTM)." }
       },
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": false }
   },
   {
     "name": "get_settings",
@@ -189,13 +194,15 @@
         "traceability_rule": { "type": "string", "enum": ["Record", "En1090", "Ped", "Asme"], "description": "What the material documents must show when cutting is confirmed (missing ones are listed for the user): Record = nothing checked; En1090 = heat, certificate 2.2 (S235 / S275) or 3.1 (S355 and higher, stainless, aluminium); Ped = PED 2014/68/EU, EN 13445, AD 2000: heat and 3.1 / 3.2, heat engraved by the laser; Asme = ASME VIII Div. 1 / B31.3: heat and mill test report (MTR) or 3.1 / 3.2, heat engraved. A model with a traceability record gets its last rule back when loaded." }
       },
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true }
   },
   {
     "name": "optimize",
     "title": "Compute the cutting plan",
     "description": "Computes the cutting plan (bars and sheet nesting) with the current pieces, stock and settings and returns the summary (same as get_result).",
-    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true }
   },
   {
     "name": "get_result",
@@ -225,7 +232,8 @@
         "overwrite": { "type": "boolean", "default": false }
       },
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true }
   },
   {
     "name": "export_laser_dxf",
@@ -245,7 +253,8 @@
         "overwrite": { "type": "boolean", "default": false }
       },
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true }
   },
   {
     "name": "export_saw",
@@ -263,7 +272,8 @@
         "overwrite": { "type": "boolean", "default": false }
       },
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true }
   },
   {
     "name": "export_traceability",
@@ -278,7 +288,8 @@
         "overwrite": { "type": "boolean", "default": false }
       },
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true }
   },
   {
     "name": "read_certificate",
@@ -309,7 +320,8 @@
         "overwrite": { "type": "boolean", "default": false }
       },
       "additionalProperties": false
-    }
+    },
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true }
   },
   {
     "name": "check_parts",
@@ -326,7 +338,7 @@
       },
       "additionalProperties": false
     },
-    "annotations": { "readOnlyHint": false }
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true }
   },
   {
     "name": "get_cut_list_items",
@@ -541,11 +553,7 @@
       },
       "additionalProperties": false
     },
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "idempotentHint": true
-    }
+    "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true }
   },
   {
     "name": "apply_property_rules",
@@ -703,7 +711,7 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": false,
+      "destructiveHint": true,
       "idempotentHint": true
     }
   },

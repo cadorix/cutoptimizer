@@ -1,5 +1,18 @@
 # Changelog
 
+## Version 2.22
+
+- **Simpler task pane:** *Export ▾* grouped by who receives the file, a new *Tools ▾* menu, project data in one line after loading, kerf and allowance directly visible, the important columns first in a narrow pane, a search box on *Pieces* and *Plates*, an *Actions ▾* button for the right-click menus, the key figures on top of the *Result* tab, one list of everything that needs a look under *② Check*, and keyboard shortcuts, see *Workflow*.
+- **Fixed: ends with a square and an oblique cut.** Such an end, e.g. the second of two overlapping diagonals, was shown as a plain 0° end, so the oblique cut could be missed. It is now read and shown with both angles (`0°/40°`) on the *Pieces* tab, the cutting plan, the labels, the PDF and Excel; the optimisation does not change, see *Mitred ends*. In Excel the angle cells of ends made of two cuts, also point ends, now hold a text with both angles instead of the first angle only.
+- **Fixed: narrow square cut beside an oblique one.** When only a few millimetres of the end are square and the rest is oblique, the end was still shown as 0°. It is now read with both angles (`0°/45°`), also on imported bodies.
+- **Fixed: length of members coped on a round tube.** For a saddle cut SOLIDWORKS writes a cut-list `LENGTH` that is longer than the body (e.g. 787.9 instead of 700 mm), and the plan used it. Such members are now measured on the body; all other members keep `LENGTH`.
+- **Fixed:** the *Sheet nesting* button on the trial card always answered that the model has no sheet metal parts; it now opens the sheet plan.
+- **Bars cut in bundles:** *Settings → Costs and time → Saw* has the number of bars of a profile the saw cuts at once, so the cutting time of thin bars is no longer counted bar by bar, see *Material price and cutting time*. AI agents set it with `saw_bundles`.
+- **File names:** when the project name already starts with the project number, the number is written only once (`CX-041 Machine stand_cutting_plan.pdf`). The traceability record next to the model keeps its name.
+- **Buy…** offers the yearly and the monthly subscription, for Single and for Company. The licence agreement names both, and the 7-day trial.
+- **Fixed: items typed by hand after a rename.** CutOptimizer remembers which model the purchased items and quantities typed by hand belong to, so it can offer them after the file was renamed or moved. Until now this record could not be read after an update to another version. From 2.22 it is kept; the first update to 2.22 starts a new record. The items themselves were never affected.
+- **AI agents:** `saw_bundles` in `set_settings`; `angle1b_deg` / `angle2b_deg` in `get_pieces` for an end made of two cuts.
+
 ## Version 2.21
 
 - **Revisions of the production package:** a revision with a reason, `Rev 1` in the file names, on the pages and on the labels, a PDF with the changes and the history of the issued revisions, see *Production package*.

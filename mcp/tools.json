@@ -23,7 +23,7 @@
   {
     "name": "get_pieces",
     "title": "List pieces and plates",
-    "description": "Profile pieces of the loaded model (id, profile, type, material, length_mm, cut angles, quantity, group, excluded; allowance_mm only for a piece with its own machining allowance, allowance_to_check when that piece changed in the model since) and the plates / sheet-metal parts. Paged with offset / limit.",
+    "description": "Profile pieces of the loaded model (id, profile, type, material, length_mm, cut angles (angle1b_deg / angle2b_deg = second cut of an end made of two cuts, e.g. 0 and 40), quantity, group, excluded; allowance_mm only for a piece with its own machining allowance, allowance_to_check when that piece changed in the model since) and the plates / sheet-metal parts. Paged with offset / limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -150,7 +150,7 @@
   {
     "name": "get_settings",
     "title": "Cutting settings",
-    "description": "Cutting and nesting settings of the task pane (all lengths in mm), what the reports show about prices, and the allowed values of the choice settings. galvanizing_price_per_kg null = unknown; cost_note \"\" = default text; cost_note_text = the note as the next report prints it; currency is read only. revision = the project field of the loaded model.",
+    "description": "Cutting and nesting settings of the task pane (all lengths in mm), what the reports show about prices, and the allowed values of the choice settings. galvanizing_price_per_kg null = unknown; cost_note \"\" = default text; cost_note_text = the note as the next report prints it; currency is read only. saw_bundles = bars cut at once by profile (time estimate), profiles not named are cut bar by bar. revision = the project field of the loaded model.",
     "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
     "annotations": { "readOnlyHint": true }
   },
@@ -190,6 +190,7 @@
         "cost_note": { "type": ["string", "null"], "description": "Note printed at the cost summary; empty = default text in the report language." },
         "price_date": { "type": ["string", "null"], "description": "Date of the prices, printed as given; empty = not printed." },
         "price_source": { "type": ["string", "null"], "description": "Where the prices come from (supplier, price list), printed as given; empty = not printed." },
+        "saw_bundles": { "type": "object", "additionalProperties": { "type": ["integer", "null"], "minimum": 1, "maximum": 100 }, "description": "Bars the saw cuts at once, by profile as in the stock, e.g. {\"SQ 16\": 6}; only for the estimated cutting time (status line, offer), the cutting plan stays the same. Changes only the named profiles; 1 or null = bar by bar. Bars share a bundle only with the same profile, material, cuts and angles." },
         "traceability": { "type": "boolean", "description": "v2.13 material traceability switch (Stock tab): heat / certificate columns, heats asked when cutting is confirmed, record next to the model." },
         "traceability_rule": { "type": "string", "enum": ["Record", "En1090", "Ped", "Asme"], "description": "What the material documents must show when cutting is confirmed (missing ones are listed for the user): Record = nothing checked; En1090 = heat, certificate 2.2 (S235 / S275) or 3.1 (S355 and higher, stainless, aluminium); Ped = PED 2014/68/EU, EN 13445, AD 2000: heat and 3.1 / 3.2, heat engraved by the laser; Asme = ASME VIII Div. 1 / B31.3: heat and mill test report (MTR) or 3.1 / 3.2, heat engraved. A model with a traceability record gets its last rule back when loaded." }
       },

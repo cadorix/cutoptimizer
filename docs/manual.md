@@ -1,4 +1,4 @@
-# CutOptimizer user manual (v2.22)
+# CutOptimizer user manual (v2.23)
 
 CutOptimizer is a 64-bit C# COM add-in for SOLIDWORKS 2023, 2024, 2025 and 2026 (developed and tested on 2026). It reads weldment cut lists, or the plain solid-body geometry of imported (for example STEP) models, from the active part or assembly, manages stock and purchased bar lengths, optimizes one-dimensional cutting, and exports PDF and Excel reports.
 
@@ -726,15 +726,31 @@ traceable to the heat (cast) and the certificate of the material it was cut from
   dates, sizes, material numbers and chemical analysis, and joins variants of one heat that the recognition read differently
   (`2SSLOS05` → `25SL0505`). A certificate with several heats (several items) offers them for choice; a heat already typed is
   only replaced after asking. Always compare the result with the certificate: the status bar says what was read.
+- **Heats of purchased material…** (button next to *Confirm cutting…*, shown with the switch on): the heat and certificate of the
+  material the plan buys, entered after the calculation and before the cutting, one row per purchased bar length and per sheet
+  size. The heats are then on the cutting plan, the labels and the laser engraving; the plan itself does not change. A PDF or a plan
+  on the phone made before has to be exported again.
+  - After a new calculation a heat stays with the same profile (or thickness), material and size. When the plan now needs more bars or
+    sheets than the heat was entered for, it stays too, but the row is marked *entered for 3* and *To check* lists it: the additional
+    material may be from another heat. Saving the window settles that. New material starts empty.
+  - The heats are kept per model (`%APPDATA%\CutOptimizer\purchaseheats.xml`), also after SOLIDWORKS is closed, until the cutting is
+    confirmed. A renamed or moved model starts without them.
+  - All purchased bars of one row have one heat; a delivery of several heats cannot be split yet.
 - **Confirm cutting** with the switch on asks, after the usual question, for the heat and certificate of the material the plan
-  buys (one row per purchased bar length and per sheet size, the number of bars / sheets beside it); empty means unknown. Bars and
+  buys, filled in with what was entered before (it can still be changed); empty means unknown. Bars and
   sheets taken from Inventory rows bring their own heat. Bar remnants and sheet offcuts added to the stock keep the heat and
   certificate of the bar or sheet they come from, so a remnant used months later is still traced.
 - **Record:** each confirmation adds an entry (date, Windows user, pieces and plates with mark, profile or thickness, material,
   length, quantity, heat, certificate, bar P / sheet L of the plan) to `<number>_<name>_traceability.xml` next to the model.
 - **Export → Customer and documents → Material traceability (EN 1090)…** writes the record as PDF and Excel (same name) and copies the certificate PDFs
   into a `Certificates` folder beside them, ready to hand over with the documentation. Before any cutting is confirmed it shows the
-  current plan as a preview (heats from the Inventory rows, purchased material unknown).
+  current plan as a preview (heats from the stock rows and those entered for purchased material).
+- **Heat on the cutting plan:** with the switch on, the PDF and Excel cutting plan, the sheet plan and the plan on the phone show
+  the heat of every bar and sheet. Bars of different heats are separate positions (`P1`, `P2` …) even when they are cut the same.
+  An unknown heat is an empty box in the PDF, to be filled in by hand at the saw, and *unknown* on the phone. When a usable remnant
+  goes back to the stock, the plan says *Before cutting, copy the heat onto the remnant too*, because the marking is often on the
+  end that is cut off. A long heat gets a smaller font and then more lines; it is never shortened. A heat typed or changed later
+  is on the plan after the next export. The package for an outside workshop has no heats, it cuts its own material.
 - **Labels:** with the switch on, piece and plate labels carry the line *Heat …* (labels of different heats are not merged).
 - **Heat engraved by the laser (transfer of the marking):** *Laser DXF → Engraving* has the field **Heat (traceability)**. With
   traceability on, a plate cut only from sheets of one heat gets that heat engraved next to its mark (also in the DXF of the nested

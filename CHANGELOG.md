@@ -1,5 +1,15 @@
 # Changelog
 
+## Version 2.23
+
+- **Heats on the cutting plan** (with *Traceability* on): every bar and sheet shows its heat in the PDF, in the Excel report and in the plan on the phone, and a usable remnant has the instruction to copy the heat onto it before the cut. A heat that is not known yet is an empty box to fill in by hand (on the phone: *unknown*). Bars of different heats are separate positions of the plan. See *Material traceability (EN 1090)*.
+- **Heats of purchased material before the cutting:** *Stock → Heats of purchased material…* takes the heat and the certificate of the bars and sheets the plan buys, as soon as they are delivered. They are printed on the cutting plan and the labels, *Confirm cutting* has them filled in, and the plan stays valid. See *Material traceability (EN 1090)*.
+- **Fixed: offcuts without a heat.** Sheet offcuts put on the stock with *Offcuts → stock* before the cutting was confirmed had no heat; now they keep the heat of their sheet, as after the confirmation.
+- **Fixed: traceability record not written.** With the local stock (no shared folder) *Confirm cutting* took the bars off the stock, but the record next to the model was not written. Cuttings confirmed that way are missing in the record.
+- **Fixed: equal bars from several stock rows.** When the plan used equal bars of two or more rows, *Confirm cutting* took them all off the first row. Each row now gives what it has; with traceability on, only rows of the same heat are used.
+- **Fixed: a damaged traceability record was written over.** When `*_traceability.xml` cannot be read, *Confirm cutting* now asks before anything is changed: restore an older version first, or start a new record and keep the damaged file next to it (`.damaged`). A record that is open in another program stops the confirmation, and the traceability report is no longer made as if nothing had been cut.
+- **AI agents:** `heat` in every cutting pattern of `get_result` with `details`, when traceability is on.
+
 ## Version 2.22
 
 - **Simpler task pane:** *Export ▾* grouped by who receives the file, a new *Tools ▾* menu, project data in one line after loading, kerf and allowance directly visible, the important columns first in a narrow pane, a search box on *Pieces* and *Plates*, an *Actions ▾* button for the right-click menus, the key figures on top of the *Result* tab, one list of everything that needs a look under *② Check*, and keyboard shortcuts, see *Workflow*.
